@@ -351,8 +351,20 @@ document.addEventListener('DOMContentLoaded', () => {
               scrub: 1,
               snap: 1 / (totalPanels - 1),
               start: 'top-=120 top',
-              end: '+=' + window.innerHeight * (totalPanels - 1)
+              // function end so it recomputes on refresh
+              end: () => '+=' + window.innerHeight * (totalPanels - 1),
+              invalidateOnRefresh: true
             }
+          });
+
+          // Recompute pin start/end once lazy content above has settled.
+          // Without this the trigger is created against a shorter page and pins at the wrong offset.
+          ScrollTrigger.refresh();
+          window.addEventListener('load', () => ScrollTrigger.refresh());
+          let _rt;
+          window.addEventListener('resize', () => {
+            clearTimeout(_rt);
+            _rt = setTimeout(() => ScrollTrigger.refresh(), 200);
           });
         }
 
