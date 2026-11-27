@@ -1165,10 +1165,62 @@
         "collection_6": ""
       }
     },
-    "custom_liquid_HicgWV": {
-      "type": "custom-liquid",
-      "name": "t:names.custom_liquid",
-      "settings": {}
+    "experience_scroll_main": {
+      "type": "experience-scroll",
+      "name": "Experience Scroll",
+      "settings": {
+        "bg_image": "shopify://shop_images/Rectangle_42405.png",
+        "heading": "The Grest Experience",
+        "feature_text": "<p><strong>50+</strong> Quality Checks</p><p><strong>Upto 12 Months </strong>Warranty*</p><p><strong>100% Certified </strong>Quality </p><p>Hassle- <strong>Free Replacement<br/>Free </strong>Shipping</p>",
+        "mobile_image": "shopify://shop_images/Rectangle_42406.png",
+        "trust_text": "<p>Trusted By Over <strong>2 Lakh+ </strong></p><p><strong>Happy Customers</strong></p>",
+        "mobile_banner_image": "shopify://shop_images/Frame_1296721775.png",
+        "mobile_banner_alt": "iPhone Collection Banner",
+        "mobile_banner_link": ""
+      },
+      "block_order": [
+        "panel_nC8iJ6",
+        "panel_nEHXrY",
+        "panel_cNFjPz"
+      ],
+      "blocks": {
+        "panel_nC8iJ6": {
+          "type": "panel",
+          "settings": {
+            "badge_icon": "shopify://shop_images/Group_1296720593_1.png",
+            "product_image": "shopify://shop_images/Rectangle_125.png",
+            "heading": "Upto 12 Months Warranty*",
+            "sub_text": "For Complete Peace Of Mind",
+            "side_text": "Peace of mind with every purchase.",
+            "button_label": "Know More",
+            "button_link": "shopify://pages/warranty"
+          }
+        },
+        "panel_nEHXrY": {
+          "type": "panel",
+          "settings": {
+            "badge_icon": "shopify://shop_images/Group_1296720596_4.png",
+            "product_image": "shopify://shop_images/Rectangle_127_1.png",
+            "heading": "50+ Quality checks",
+            "sub_text": "Zero Compromises",
+            "side_text": "Ensuring performance, durability, and reliability.",
+            "button_label": "Know More",
+            "button_link": "shopify://pages/50-check-points"
+          }
+        },
+        "panel_cNFjPz": {
+          "type": "panel",
+          "settings": {
+            "badge_icon": "shopify://shop_images/Group_1296720597_2.png",
+            "product_image": "shopify://shop_images/Rectangle_129.png",
+            "heading": "100%  Certified",
+            "sub_text": "Data | Sanitized | Erase 100% Secure",
+            "side_text": "Tested against global quality standards.",
+            "button_label": "Know More",
+            "button_link": ""
+          }
+        }
+      }
     },
     "instant_wm_xw_wo_xvhf_gp_mk_xf_bgB7RQ": {
       "type": "affiliate",
@@ -1637,7 +1689,7 @@
     "section_rYyGV8",
     "home_hot_deals_UxTpt6",
     "collection_products_QAmqam",
-    "custom_liquid_HicgWV",
+    "experience_scroll_main",
     "instant_wm_xw_wo_xvhf_gp_mk_xf_bgB7RQ",
     "videobanner_wyLtrq",
     "instant_f9m_did8_so_el_y4lb_h_7etP66",

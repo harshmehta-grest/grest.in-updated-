@@ -1,0 +1,472 @@
+<section class="experience-scroll" id="experience-scroll-{{ section.id }}">
+  <style>
+    /* ================= MOBILE BANNER ONLY ================= */
+
+    .mobile-banner-section {
+    display: none !important;
+    }
+
+    .mobile-banner-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    }
+
+    .mobile-banner-link img {
+    width: 100%;
+    height: auto;
+    display: block;
+    }
+
+    /* DESKTOP: HIDE BANNER */
+    @media (min-width: 1025px) {
+    .mobile-banner-section {
+    display: none !important;
+    }
+    }
+
+    /* MOBILE: SHOW BANNER */
+    @media (max-width: 1024px) {
+    .mobile-banner-section {
+    display: block !important;
+    }
+    }
+
+    /* ================= BASE ================= */
+
+    .experience-scroll {
+    position: relative;
+    height: 85vh;
+    background: #f8f8f8;
+    }
+
+    .experience-inner {
+    display: flex;
+    height: 100%;
+    }
+
+    /* ================= LEFT SIDE ================= */
+
+    .experience-left {
+    width: 50%;
+    height: auto;
+    position: relative;
+    padding: 7rem;
+    padding-left: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-size: cover;
+    background-position: center;
+    }
+
+    .experience-left-content {
+    position: relative;
+    top: -6rem;
+    z-index: 2;
+    }
+
+    .experience-left h1 {
+    font-size: 64px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    }
+
+    .experience-features {
+    font-size: 22px;
+    margin-bottom: 40px;
+    }
+
+    .experience-features p {
+    margin: 0 !important;
+    }
+
+    .experience-features strong {
+    color: #3d3d9c;
+    font-weight: bolder;
+    }
+
+    .experience-mobile-img {
+    position: absolute;
+    right: -19rem;
+    top: 10rem;
+    }
+
+    .experience-mobile-img img {
+    width: 65%;
+    }
+
+    .experience-trust {
+    margin-top: 12rem;
+    font-size: 22px;
+    }
+
+    .experience-trust p {
+    margin: 0 !important;
+    }
+
+    .experience-trust strong {
+    color: #3d3d9c;
+    font-weight: bolder;
+    }
+
+    /* ================= RIGHT SIDE ================= */
+
+    .experience-right {
+    width: 50%;
+    position: relative;
+    background: white;
+    }
+
+    .experience-panel {
+    height: 36vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 80px;
+    gap: 3rem;
+    }
+
+    /* CARD */
+
+    .experience-card {
+    position: relative;
+    background: #ffffff;
+    padding: 5px;
+    border-radius: 24px;
+    display: flex;
+    bottom: 30px;
+    justify-content: center;
+    width: 250px;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+    flex-direction: column;
+    }
+
+    .card-header {
+    display: grid;
+    grid-template-columns: 30% 60%;
+    }
+
+    .card-badge {
+    height: 3rem;
+    width: 3.5rem;
+    margin-left: auto;
+    }
+
+    .card-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.1;
+    }
+
+    .card-subtitle {
+    padding-top: 4px;
+    font-size: 14px;
+    max-width: 8rem;
+    margin-left: 4.5rem;
+    }
+
+    .card-product {
+    position: absolute;
+    right: -5rem;
+    bottom: -5rem;
+    }
+
+    .card-product img {
+    width: 12rem;
+    height: 12rem;
+    object-fit: contain;
+    }
+
+    /* SIDE CONTENT */
+
+    .panel-side-content {
+    max-width: 260px;
+    }
+
+    .panel-side-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    }
+
+    .panel-side-content .button {
+    background: #3d3d9c;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    }
+
+    .panel-side-content .button:hover {
+    background: #eb2652;
+    color: #fff !important;
+    }
+
+    /* ================= TABLET + MOBILE (≤1024px) ================= */
+
+    @media (max-width: 1024px) {
+    /* HIDE DESKTOP, SHOW MOBILE BANNER */
+    .experience-inner {
+    display: none;
+    }
+
+    .experience-scroll {
+    height: auto;
+    background: #ffffff;
+    }
+    }
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 480px) {
+    .mobile-banner-link img {
+    width: 100%;
+    }
+    }
+  </style>
+
+  <div class="experience-inner">
+    <!-- LEFT SIDE -->
+    <div
+      class="experience-left"
+      style="background-image:url({{ section.settings.bg_image | image_url: width: 1600 }});"
+    >
+      <div class="experience-left-content">
+        <h1>{{ section.settings.heading }}</h1>
+
+        <div class="experience-features">
+          {{ section.settings.feature_text }}
+        </div>
+
+        {% if section.settings.mobile_image %}
+          <div class="experience-mobile-img">
+            {{ section.settings.mobile_image | image_url: width: 800 | image_tag }}
+          </div>
+        {% endif %}
+
+        <div class="experience-trust">
+          {{ section.settings.trust_text }}
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="experience-right">
+      <div class="experience-panels">
+        {% for block in section.blocks %}
+          <div class="experience-panel" {{ block.shopify_attributes }}>
+            <!-- CARD -->
+            <div class="experience-card">
+              <div class="card-header">
+                {% if block.settings.badge_icon %}
+                  <div class="card-badge">
+                    {{ block.settings.badge_icon | image_url: width: 200 | image_tag }}
+                  </div>
+                {% endif %}
+
+                <div class="card-title">
+                  {{ block.settings.heading }}
+                </div>
+              </div>
+              <div class="card-subtitle">
+                {{ block.settings.sub_text }}
+              </div>
+
+              {% if block.settings.product_image %}
+                <div class="card-product">
+                  {{ block.settings.product_image | image_url: width: 600 | image_tag }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- OUTSIDE TEXT + BUTTON -->
+            <div class="panel-side-content">
+              <p>{{ block.settings.side_text }}</p>
+
+              {% if block.settings.button_label %}
+                <a href="{{ block.settings.button_link }}" class="button">
+                  {{ block.settings.button_label }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BANNER -->
+  {% if section.settings.mobile_banner_image %}
+    <a href="{{ section.settings.mobile_banner_link }}" class="mobile-banner-section mobile-banner-link" title="{{ section.settings.mobile_banner_alt }}">
+      {{ section.settings.mobile_banner_image | image_url: width: 800 | image_tag: alt: section.settings.mobile_banner_alt }}
+    </a>
+  {% endif %}
+
+  <!-- GSAP -->
+  {% comment %} <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+  <script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script> {% endcomment %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const section = document.querySelector('#experience-scroll-{{ section.id }}');
+
+  if (!section || window.innerWidth <= 768) return;
+
+  const observer = new IntersectionObserver(async (entries) => {
+
+    if (!entries[0].isIntersecting) return;
+
+    observer.disconnect();
+
+    // Load GSAP
+    const gsapScript = document.createElement('script');
+    gsapScript.src = "{{ 'gsap.min.js' | asset_url }}";
+
+    gsapScript.onload = () => {
+
+      const stScript = document.createElement('script');
+      stScript.src = "{{ 'ScrollTrigger.min.js' | asset_url }}";
+
+      stScript.onload = () => {
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        const panels = gsap.utils.toArray(
+          section.querySelectorAll('.experience-panel')
+        );
+
+        const totalPanels = panels.length - 1;
+
+        if (totalPanels > 1) {
+          gsap.to(panels, {
+            yPercent: -100 * (totalPanels - 1),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              pin: true,
+              scrub: 1,
+              snap: 1 / (totalPanels - 1),
+              start: 'top-=120 top',
+              end: '+=' + window.innerHeight * (totalPanels - 1)
+            }
+          });
+        }
+
+      };
+
+      document.body.appendChild(stScript);
+    };
+
+    document.body.appendChild(gsapScript);
+
+  }, {
+    rootMargin: '200px'
+  });
+
+  observer.observe(section);
+
+});
+</script>
+  {% comment %} <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof gsap === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const section = document.querySelector('#experience-scroll-{{ section.id }}');
+      const panels = gsap.utils.toArray(section.querySelectorAll('.experience-panel'));
+      const totalPanels = panels.length - 1;
+
+      function initScrollAnimation() {
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === section) st.kill();
+        });
+
+        if (window.innerWidth > 768 && totalPanels > 1) {
+          gsap.to(panels, {
+            yPercent: -100 * (totalPanels - 1),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              pin: true,
+              scrub: 1,
+              snap: 1 / (totalPanels - 1),
+              start: 'top-=120 top',
+              end: '+=' + window.innerHeight * (totalPanels - 1),
+            },
+          });
+        } else {
+          gsap.set(panels, { clearProps: 'all' });
+        }
+      }
+
+      initScrollAnimation();
+
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          ScrollTrigger.refresh();
+          initScrollAnimation();
+        }, 250);
+      });
+    });
+  </script> {% endcomment %}
+</section>
+
+{% schema %}
+{
+  "name": "Experience Scroll",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop Settings"
+    },
+    { "type": "image_picker", "id": "bg_image", "label": "Left Background Image" },
+    { "type": "text", "id": "heading", "label": "Main Heading" },
+    { "type": "richtext", "id": "feature_text", "label": "Feature List Text" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile Product Image" },
+    { "type": "richtext", "id": "trust_text", "label": "Bottom Trust Text" },
+    {
+      "type": "header",
+      "content": "Mobile Banner Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_banner_image",
+      "label": "Mobile Banner Image"
+    },
+    {
+      "type": "text",
+      "id": "mobile_banner_alt",
+      "label": "Mobile Banner Alt Text",
+      "default": "iPhone Collection Banner"
+    },
+    {
+      "type": "url",
+      "id": "mobile_banner_link",
+      "label": "Mobile Banner Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Right Panel",
+      "settings": [
+        { "type": "image_picker", "id": "badge_icon", "label": "Badge Icon" },
+        { "type": "image_picker", "id": "product_image", "label": "Floating Product Image" },
+        { "type": "text", "id": "heading", "label": "Main Heading" },
+        { "type": "text", "id": "sub_text", "label": "Small Subtitle" },
+        { "type": "text", "id": "side_text", "label": "Right Side Text" },
+        { "type": "text", "id": "button_label", "label": "Button Label" },
+        { "type": "url", "id": "button_link", "label": "Button Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Experience Scroll Section" }]
+}
+{% endschema %}
