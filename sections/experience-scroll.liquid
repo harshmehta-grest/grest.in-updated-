@@ -341,12 +341,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const totalPanels = panels.length - 1;
 
+        // This theme can scroll an inner container (.page-wrapper) instead of the
+        // window. ScrollTrigger watches the window by default, so point it at the
+        // real scrollable ancestor or the pin computes against a scroll that never moves.
+        const getScroller = (el) => {
+          let n = el.parentElement;
+          while (n && n !== document.body && n !== document.documentElement) {
+            const oy = getComputedStyle(n).overflowY;
+            if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight) return n;
+            n = n.parentElement;
+          }
+          return window;
+        };
+        const scroller = getScroller(section);
+
         if (totalPanels > 1) {
           gsap.to(panels, {
             yPercent: -100 * (totalPanels - 1),
             ease: 'none',
             scrollTrigger: {
               trigger: section,
+              scroller: scroller,
               pin: true,
               scrub: 1,
               snap: 1 / (totalPanels - 1),
@@ -379,7 +394,14 @@ document.addEventListener('DOMContentLoaded', () => {
     rootMargin: '200px'
   });
 
-  observer.observe(section);
+  // Only start observing (and pinning) once all images above have loaded, so the
+  // section is at its real offset. Observing earlier pins against a collapsed page
+  // and locks scrolling at the top.
+  if (document.readyState === 'complete') {
+    observer.observe(section);
+  } else {
+    window.addEventListener('load', () => observer.observe(section), { once: true });
+  }
 
 });
 </script>
