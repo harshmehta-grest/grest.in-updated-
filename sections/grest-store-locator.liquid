@@ -1,0 +1,615 @@
+{% comment %} Store Locator with Repeatable Blocks {% endcomment %}
+
+{%- capture store_data_json -%}
+{
+  {% for block in section.blocks %}
+    "{{ block.settings.store_key }}": {
+      "title": "{{ block.settings.store_name | escape }}",
+      "address": "{{ block.settings.address | escape }}",
+      "contact": "{{ block.settings.contact | escape }}",
+      "contact_link": "{{ block.settings.contact_link | escape }}",
+      "timing": "{{ block.settings.timing | escape }}",
+      "btn_link": "{{ block.settings.btn_link | escape }}"
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+}
+{%- endcapture -%}
+
+<section
+  id="grest-store-{{ section.id }}"
+  class="grest-store"
+  {% for block in section.blocks %}
+    data-store-{{ block.settings.store_key }}="{{ block.settings.image | image_url: width: 2000 }}"
+  {% endfor %}
+  style="
+    --gs-maxw: {{ section.settings.max_width }}px;
+    --gs-pad-top: {{ section.settings.padding_top }}px;
+    --gs-pad-bot: {{ section.settings.padding_bottom }}px;
+    --gs-pad-x: {{ section.settings.padding_x }}px;
+
+    --gs-bg: {{ section.settings.section_bg }};
+    --gs-title: {{ section.settings.title_color }};
+    --gs-subtitle: {{ section.settings.subtitle_color }};
+    --gs-text: {{ section.settings.text_color }};
+
+    --gs-card-bg: {{ section.settings.card_bg }};
+    --gs-card-border: {{ section.settings.card_border }};
+    --gs-radius: {{ section.settings.radius }}px;
+
+    --gs-btn-bg: {{ section.settings.btn_bg }};
+    --gs-btn-text: {{ section.settings.btn_text }};
+    --gs-btn-bg-hover: {{ section.settings.btn_bg_hover }};
+
+    --gs-img-radius: {{ section.settings.image_radius }}px;
+  "
+>
+  <div class="grest-store__container">
+    {% if section.settings.heading != blank or section.settings.subheading != blank %}
+      <div class="grest-store__header">
+        {% if section.settings.heading != blank %}
+          <h2 class="grest-store__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.subheading != blank %}
+          <p class="grest-store__subheading">
+            {{ section.settings.subheading }}
+          </p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      {% assign first_block = section.blocks.first %}
+      <div class="grest-store__images">
+        <div class="grest-store__imgwrap">
+          {% if first_block.settings.image != blank %}
+            {{
+              first_block.settings.image
+              | image_url: width: 2000
+              | image_tag:
+                class: 'grest-store__img',
+                loading: 'lazy',
+                alt: first_block.settings.store_name | escape
+            }}
+          {% else %}
+            <div class="grest-store__imgplaceholder">No Image Available for Selected Store</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grest-store__card">
+        <div class="grest-store__cardleft">
+          {% if first_block.settings.store_name != blank %}
+            <h3 class="grest-store__storetitle">
+              {{ first_block.settings.store_name }}
+            </h3>
+          {% else %}
+            <h3 class="grest-store__storetitle" style="color: #999;">
+              [Store Title Not Configured]
+            </h3>
+          {% endif %}
+
+          <ul class="grest-store__list">
+            {% if first_block.settings.address != blank %}
+              <li class="grest-store__item">
+                {% if section.settings.show_icons %}
+                  <span class="grest-store__icon" aria-hidden="true">
+                    {% if section.settings.address_icon != blank %}
+                      {{
+                        section.settings.address_icon
+                        | image_url: width: 100
+                        | image_tag:
+                          class: 'grest-store__icon-img',
+                          alt: 'Address icon'
+                      }}
+                    {% else %}
+                      <!-- location icon -->
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 22s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        />
+                        <path
+                          d="M12 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        />
+                      </svg>
+                    {% endif %}
+                  </span>
+                {% endif %}
+
+                <div class="grest-store__text">
+                  <span class="grest-store__label">
+                    Address -
+                  </span>
+                  <span class="grest-store__value">
+                    {{ first_block.settings.address }}
+                  </span>
+                </div>
+              </li>
+            {% else %}
+              <li class="grest-store__item" style="color: #ccc;">
+                <span class="grest-store__label">[Address Not Configured]</span>
+              </li>
+            {% endif %}
+
+            {% if first_block.settings.contact != blank %}
+              <li class="grest-store__item">
+                {% if section.settings.show_icons %}
+                  <span class="grest-store__icon" aria-hidden="true">
+                    {% if section.settings.contact_icon != blank %}
+                      {{
+                        section.settings.contact_icon
+                        | image_url: width: 100
+                        | image_tag:
+                          class: 'grest-store__icon-img',
+                          alt: 'Contact icon'
+                      }}
+                    {% else %}
+                      <!-- phone icon -->
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6A2 2 0 0 1 22 16.9Z"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    {% endif %}
+                  </span>
+                {% endif %}
+
+                <div class="grest-store__text">
+                  <span class="grest-store__label">
+                    Contact No -
+                  </span>
+
+                  <span class="grest-store__value">
+                    {% if first_block.settings.contact_link != blank %}
+                      <a class="grest-store__link" href="{{ first_block.settings.contact_link }}">
+                        {{ first_block.settings.contact }}
+                      </a>
+                    {% else %}
+                      {{ first_block.settings.contact }}
+                    {% endif %}
+                  </span>
+                </div>
+              </li>
+            {% endif %}
+
+            {% if first_block.settings.timing != blank %}
+              <li class="grest-store__item">
+                {% if section.settings.show_icons %}
+                  <span class="grest-store__icon" aria-hidden="true">
+                    {% if section.settings.timing_icon != blank %}
+                      {{
+                        section.settings.timing_icon
+                        | image_url: width: 100
+                        | image_tag:
+                          class: 'grest-store__icon-img',
+                          alt: 'Timing icon'
+                      }}
+                    {% else %}
+                      <!-- clock icon -->
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        />
+                        <path
+                          d="M12 6v6l4 2"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    {% endif %}
+                  </span>
+                {% endif %}
+
+                <div class="grest-store__text">
+                  <span class="grest-store__label">
+                    Store timing -
+                  </span>
+                  <span class="grest-store__value">
+                    {{ first_block.settings.timing }}
+                  </span>
+                </div>
+              </li>
+            {% endif %}
+          </ul>
+
+          {% if section.settings.btn_text_label != blank and first_block.settings.btn_link != blank %}
+            <a class="grest-store__btn" href="{{ first_block.settings.btn_link }}">
+              {{ section.settings.btn_text_label }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="grest-store__placeholder">
+        <p style="text-align: center; padding: 40px; color: #999;">
+          👆 Add store blocks to get started 👆
+        </p>
+      </div>
+    {% endif %}
+  </div>
+
+  <style>
+    #grest-store-{{ section.id }} {
+      background: var(--gs-bg);
+      padding: var(--gs-pad-top) 0 var(--gs-pad-bot);
+    }
+
+    #grest-store-{{ section.id }} .grest-store__container {
+      max-width: 100%;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__header {
+      margin-bottom: 30px;
+      padding-left: 113px;
+      padding-right: var(--gs-pad-x);
+    }
+
+    #grest-store-{{ section.id }} .grest-store__heading {
+      margin: 0 0 6px 0;
+      color: var(--gs-title);
+      font-weight: 800;
+      line-height: 1.15;
+      font-size: {{ section.settings.heading_size }}px;
+      letter-spacing: -0.2px;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__subheading {
+      margin: 0;
+      color: var(--gs-subtitle);
+      font-size: {{ section.settings.subheading_size }}px;
+      line-height: 1.5;
+    }
+
+    /* IMAGES */
+    #grest-store-{{ section.id }} .grest-store__images {
+      display: block;
+      margin: 16px 0 18px 0;
+      width: 100%;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__imgwrap {
+      border-radius: var(--gs-img-radius);
+      overflow: hidden;
+      background: #f4f4f4;
+      min-height: {{ section.settings.image_min_height }}px;
+      width: 100%;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__imgplaceholder {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      min-height: {{ section.settings.image_min_height }}px;
+      color: #666;
+      font-size: 14px;
+      border: 1px dashed #cfcfcf;
+      border-radius: var(--gs-img-radius);
+      background: #fafafa;
+    }
+
+    /* CARD */
+    #grest-store-{{ section.id }} .grest-store__card {
+      background: var(--gs-card-bg);
+      border: none;
+      border-radius: var(--gs-radius);
+      padding: {{ section.settings.card_padding }}px;
+      margin-left: 113px;
+      margin-right: var(--gs-pad-x);
+    }
+
+    #grest-store-{{ section.id }} .grest-store__storetitle {
+      margin: 0 0 12px 0;
+      font-size: {{ section.settings.store_title_size }}px;
+      line-height: 1.2;
+      color: var(--gs-title);
+      font-weight: 800;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gs-text);
+    }
+
+    #grest-store-{{ section.id }} .grest-store__icon {
+      width: 31px;
+      height: 31px;
+      flex-shrink: 0;
+      color: var(--gs-text);
+    }
+
+    #grest-store-{{ section.id }} .grest-store__icon svg {
+      width: 31px;
+      height: 31px;
+      display: block;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__text {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__label {
+      font-weight: 600;
+      font-size: 23px;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__value {
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    #grest-store-{{ section.id }} .grest-store__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: {{ section.settings.btn_pad_y }}px {{ section.settings.btn_pad_x }}px;
+      border-radius: {{ section.settings.btn_radius }}px;
+      background: var(--gs-btn-bg);
+      color: var(--gs-btn-text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.15s ease, background 0.15s ease;
+      width: fit-content;
+      min-width: {{ section.settings.btn_min_width }}px;
+    }
+
+    #grest-store-{{ section.id }} .grest-store__btn:hover {
+      background: var(--gs-btn-bg-hover);
+      transform: translateY(-1px);
+    }
+
+    #grest-store-{{ section.id }} .grest-store__placeholder {
+      padding: 40px;
+      text-align: center;
+      color: #ccc;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      #grest-store-{{ section.id }} .grest-store__imgwrap {
+        min-height: {{ section.settings.image_min_height_mobile }}px;
+      }
+
+      #grest-store-{{ section.id }} .grest-store__heading {
+        font-size: {{ section.settings.heading_size_mobile }}px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #grest-store-{{ section.id }} .grest-store__header {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      #grest-store-{{ section.id }} .grest-store__card {
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      #grest-store-{{ section.id }} .grest-store__header {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      #grest-store-{{ section.id }} .grest-store__card {
+        padding: {{ section.settings.card_padding_mobile }}px;
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+    }
+  </style>
+
+  <script>
+    (function() {
+      // Store data embedded from Liquid
+      const storeData = {{ store_data_json }};
+      const section = document.getElementById('grest-store-{{ section.id }}');
+      
+      // Get URL parameter for store selection (default to first store)
+      const params = new URLSearchParams(window.location.search);
+      const storeParam = params.get('store') || Object.keys(storeData)[0];
+      const currentStore = storeData[storeParam];
+      
+      if (currentStore) {
+        // Update title
+        const titleEl = section.querySelector('.grest-store__storetitle');
+        if (titleEl) titleEl.textContent = currentStore.title;
+        
+        // Update list items
+        const listItems = section.querySelectorAll('.grest-store__list li');
+        if (listItems[0]) {
+          const valEl = listItems[0].querySelector('.grest-store__value');
+          if (valEl) valEl.textContent = currentStore.address;
+        }
+        
+        if (listItems[1]) {
+          const valEl = listItems[1].querySelector('.grest-store__value');
+          if (valEl) {
+            if (currentStore.contact_link) {
+              valEl.innerHTML = '<a class="grest-store__link" href="' + currentStore.contact_link + '">' + currentStore.contact + '</a>';
+            } else {
+              valEl.textContent = currentStore.contact;
+            }
+          }
+        }
+        
+        if (listItems[2]) {
+          const valEl = listItems[2].querySelector('.grest-store__value');
+          if (valEl) valEl.textContent = currentStore.timing;
+        }
+        
+        // Update button
+        const btnEl = section.querySelector('.grest-store__btn');
+        if (btnEl && currentStore.btn_link) {
+          btnEl.href = currentStore.btn_link;
+        }
+        
+        // Update image
+        const imgEl = section.querySelector('.grest-store__img');
+        if (imgEl) {
+          const imageUrl = section.getAttribute('data-store-' + storeParam);
+          if (imageUrl) {
+            imgEl.src = imageUrl;
+            imgEl.removeAttribute('srcset');
+          }
+        }
+      }
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Grest Multi-Store Locator",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "min": 900, "max": 1600, "step": 10, "default": 1400, "label": "Max width (px)" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "default": 40, "label": "Padding top (px)" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "default": 40, "label": "Padding bottom (px)" },
+    { "type": "range", "id": "padding_x", "min": 0, "max": 60, "step": 2, "default": 20, "label": "Side padding (px)" },
+
+    { "type": "header", "content": "Header Text" },
+    { "type": "text", "id": "heading", "default": "Trusted by 2 Lakh+ Customers", "label": "Heading" },
+    { "type": "text", "id": "subheading", "default": "Experience the quality visit us now", "label": "Subheading" },
+    { "type": "range", "id": "heading_size", "min": 18, "max": 60, "step": 1, "default": 40, "label": "Heading size (desktop px)" },
+    { "type": "range", "id": "heading_size_mobile", "min": 18, "max": 44, "step": 1, "default": 30, "label": "Heading size (mobile px)" },
+    { "type": "range", "id": "subheading_size", "min": 12, "max": 28, "step": 1, "default": 16, "label": "Subheading size (px)" },
+
+    { "type": "header", "content": "Common Settings" },
+    { "type": "checkbox", "id": "show_icons", "default": true, "label": "Show icons (location/phone/clock)" },
+
+    { "type": "header", "content": "Icons (Optional)" },
+    { "type": "image_picker", "id": "address_icon", "label": "Address Icon" },
+    { "type": "image_picker", "id": "contact_icon", "label": "Contact Icon" },
+    { "type": "image_picker", "id": "timing_icon", "label": "Timing Icon" },
+
+    { "type": "header", "content": "Styling" },
+    { "type": "range", "id": "image_radius", "min": 0, "max": 30, "step": 1, "default": 10, "label": "Image corner radius (px)" },
+    { "type": "range", "id": "image_min_height", "min": 180, "max": 700, "step": 10, "default": 320, "label": "Image min height (desktop px)" },
+    { "type": "range", "id": "image_min_height_mobile", "min": 160, "max": 520, "step": 10, "default": 220, "label": "Image min height (mobile px)" },
+    { "type": "range", "id": "store_title_size", "min": 16, "max": 40, "step": 1, "default": 22, "label": "Store title size (px)" },
+    { "type": "range", "id": "card_padding", "min": 12, "max": 50, "step": 1, "default": 22, "label": "Card padding (desktop px)" },
+    { "type": "range", "id": "card_padding_mobile", "min": 12, "max": 40, "step": 1, "default": 18, "label": "Card padding (mobile px)" },
+    { "type": "range", "id": "radius", "min": 0, "max": 30, "step": 1, "default": 12, "label": "Card corner radius (px)" },
+
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "btn_text_label", "default": "Get Direction", "label": "Button text" },
+    { "type": "range", "id": "btn_pad_x", "min": 12, "max": 40, "step": 1, "default": 18, "label": "Button padding X (px)" },
+    { "type": "range", "id": "btn_pad_y", "min": 8, "max": 24, "step": 1, "default": 10, "label": "Button padding Y (px)" },
+    { "type": "range", "id": "btn_radius", "min": 0, "max": 30, "step": 1, "default": 8, "label": "Button radius (px)" },
+    { "type": "range", "id": "btn_min_width", "min": 80, "max": 240, "step": 10, "default": 120, "label": "Button min width (px)" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "section_bg", "default": "#ffffff", "label": "Section background" },
+    { "type": "color", "id": "title_color", "default": "#0b0b0b", "label": "Heading/title color" },
+    { "type": "color", "id": "subtitle_color", "default": "#5a5a5a", "label": "Subheading color" },
+    { "type": "color", "id": "text_color", "default": "#111111", "label": "Body text color" },
+    { "type": "color", "id": "card_bg", "default": "#ffffff", "label": "Card background" },
+    { "type": "color", "id": "card_border", "default": "#e9e9e9", "label": "Card border" },
+    { "type": "color", "id": "btn_bg", "default": "#1f2a6d", "label": "Button background" },
+    { "type": "color", "id": "btn_bg_hover", "default": "#162052", "label": "Button hover background" },
+    { "type": "color", "id": "btn_text", "default": "#ffffff", "label": "Button text color" }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        { "type": "header", "content": "Store Info" },
+        { "type": "text", "id": "store_key", "label": "Store Key (url param)", "default": "store-1", "placeholder": "e.g., mg-road, sector-12" },
+        { "type": "text", "id": "store_name", "label": "Store Name", "default": "Store Name" },
+        { "type": "image_picker", "id": "image", "label": "Store Image" },
+        { "type": "textarea", "id": "address", "label": "Address", "default": "Store address here" },
+        { "type": "text", "id": "contact", "label": "Contact Number", "default": "+91 " },
+        { "type": "url", "id": "contact_link", "label": "Contact Link (tel:+...)" },
+        { "type": "text", "id": "timing", "label": "Store Timing", "default": "10 AM - 9 PM" },
+        { "type": "url", "id": "btn_link", "label": "Button Link (Google Maps)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grest Multi-Store Locator",
+      "blocks": [
+        {
+          "type": "store",
+          "settings": {
+            "store_key": "mg-road",
+            "store_name": "Grest - MG Road Store",
+            "address": "MG Road Metro Station Gate No. 2, Gurugram Haryana",
+            "contact": "+91 9311146778",
+            "timing": "10 AM - 9 PM"
+          }
+        },
+        {
+          "type": "store",
+          "settings": {
+            "store_key": "ina",
+            "store_name": "Grest - INA Store",
+            "address": "INA Market, New Delhi",
+            "contact": "+91 9876543210",
+            "timing": "10 AM - 8 PM"
+          }
+        },
+        {
+          "type": "store",
+          "settings": {
+            "store_key": "ctst",
+            "store_name": "Grest - CTST Store",
+            "address": "CTST Mall, Mumbai",
+            "contact": "+91 8765432109",
+            "timing": "11 AM - 9 PM"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

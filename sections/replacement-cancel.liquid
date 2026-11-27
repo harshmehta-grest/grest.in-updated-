@@ -1,0 +1,512 @@
+{% comment %}
+  Section: Returns, Refund & Cancellation Policy
+  Design: Matches Privacy Policy (harsh4.liquid) layout
+{% endcomment %}
+
+<div class="rrc-policy-section" data-section-id="{{ section.id }}">
+  {%- style -%}
+    .rrc-policy-section {
+      --primary: #eb2652;
+      --neutral: #e7e7e7;
+      --white: #ffffff;
+      --black: #000000;
+      --text-light: #333333;
+      --text-secondary: #666666;
+      --border-light: #f0f0f0;
+
+      background: var(--white);
+      color: var(--text-light);
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 20px;
+      line-height: 1.8;
+    }
+
+    @media screen and (min-width: 769px) {
+      .rrc-policy-section {
+        padding: {{ section.settings.padding_top }}px 60px {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    /* ===== Container ===== */
+    .rrc-policy-section .rrc-container {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+
+    /* ===== Header ===== */
+    .rrc-policy-section .rrc-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding-bottom: 40px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .rrc-policy-section .rrc-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--black);
+      letter-spacing: -1px;
+    }
+
+    .rrc-policy-section .rrc-header p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 20px;
+      font-weight: 300;
+    }
+
+    .rrc-policy-section .rrc-meta {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 2;
+    }
+
+    .rrc-policy-section .rrc-meta strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .rrc-policy-section .rrc-meta a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ===== Layout ===== */
+    .rrc-policy-section .rrc-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media screen and (min-width: 1024px) {
+      .rrc-policy-section .rrc-content {
+        grid-template-columns: 280px 1fr;
+        gap: 50px;
+      }
+    }
+
+    /* ===== Sidebar ===== */
+    .rrc-policy-section .rrc-nav {
+      position: sticky;
+      top: 135px;
+      height: fit-content;
+      background: var(--border-light);
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--neutral);
+      margin-top: 20px;
+    }
+
+    .rrc-policy-section .rrc-nav h3 {
+      font-size: 0.95rem;
+      color: var(--black);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .rrc-policy-section .rrc-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .rrc-policy-section .rrc-nav li {
+      margin-bottom: 6px;
+    }
+
+    .rrc-policy-section .rrc-nav li::before {
+      content: attr(data-number) ". ";
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .rrc-policy-section .rrc-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s ease;
+      padding: 5px 10px;
+      display: inline;
+      border-radius: 4px;
+    }
+
+    .rrc-policy-section .rrc-nav a:hover {
+      color: var(--black);
+    }
+
+    /* ===== Main ===== */
+    .rrc-policy-section .rrc-main {
+      min-width: 0;
+    }
+
+    .rrc-policy-section .rrc-section {
+      margin-bottom: 50px;
+      scroll-margin-top: 180px;
+    }
+
+    .rrc-policy-section .rrc-section h2 {
+      font-size: 1.9rem;
+      color: var(--black);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--neutral);
+      font-weight: 700;
+    }
+
+    .rrc-policy-section .rrc-section h3 {
+      font-size: 1.3rem;
+      color: var(--black);
+      margin-top: 25px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .rrc-policy-section .rrc-section p {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .rrc-policy-section .rrc-section ul,
+    .rrc-policy-section .rrc-section ol {
+      margin: 18px 0 18px 30px;
+      padding: 0;
+    }
+
+    .rrc-policy-section .rrc-section li {
+      margin-bottom: 14px;
+      color: var(--text-light);
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    .rrc-policy-section .rrc-section strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .rrc-policy-section .rrc-section a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .rrc-policy-section .rrc-section a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Address box ===== */
+    .rrc-policy-section .rrc-address {
+      background: var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin: 16px 0 20px;
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    .rrc-policy-section .rrc-address strong {
+      color: var(--black);
+    }
+
+    /* ===== Note box ===== */
+    .rrc-policy-section .rrc-note {
+      background: #fff8f9;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* ===== Contact box ===== */
+    .rrc-policy-section .contact-box {
+      background: transparent;
+      border: none;
+      border-left: 4px solid var(--primary);
+      padding: 30px 0 30px 30px;
+      margin-top: 40px;
+    }
+
+    .rrc-policy-section .contact-box h3 {
+      color: var(--black);
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .rrc-policy-section .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+
+    .rrc-policy-section .contact-info a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .rrc-policy-section .contact-info a:hover {
+      color: var(--black);
+      text-decoration: underline;
+    }
+
+    /* ===== Footer ===== */
+    .rrc-policy-section .last-updated {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 50px;
+      padding-top: 25px;
+      border-top: 1px solid var(--neutral);
+      text-align: center;
+      font-weight: 300;
+    }
+
+    /* ===== Responsive ===== */
+    @media screen and (max-width: 768px) {
+      .rrc-policy-section .rrc-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .rrc-policy-section .rrc-section h2 {
+        font-size: 1.5rem;
+      }
+
+      .rrc-policy-section .rrc-section h3 {
+        font-size: 1.15rem;
+      }
+
+      .rrc-policy-section .rrc-section {
+        scroll-margin-top: 20px;
+      }
+
+      .rrc-policy-section .rrc-nav {
+        position: relative;
+        top: 0;
+      }
+
+      .rrc-policy-section .rrc-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="rrc-container">
+
+    <!-- Header -->
+    <div class="rrc-header">
+      <h1>Replacement &amp; Cancellation Policy</h1>
+      <p>How replacements, cancellations and rejected deliveries are handled at Grest.</p>
+      <div class="rrc-meta">
+        <strong>Last Effective Date:</strong> April 01, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> June 23, 2026<br>
+        <strong>Operated by:</strong> Radical Retail Private Limited (trading as Grest)<br>
+        <strong>Registered Office:</strong> Khasra No. 34/22, Ground Floor, NK Tower, Kanhai Road, Sector-45, Gurugram, Haryana – 122003, India<br>
+        <strong>Customer Support:</strong>
+        <a href="tel:+918800901200">+91 8800901200</a> |
+        <a href="mailto:care@grest.in">care@grest.in</a>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="rrc-content">
+
+      <!-- Sidebar -->
+      <div class="rrc-nav">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#rrc-intro">Introduction</a></li>
+          <li data-number="1"><a href="#rrc-replacement">Replacement Policy</a></li>
+          <li data-number="2"><a href="#rrc-cancellation">Cancellation Policy</a></li>
+          <li data-number="3"><a href="#rrc-rejected">Rejected Deliveries</a></li>
+          <li data-number="4"><a href="#rrc-inspection">Inspection &amp; Final Decision</a></li>
+          <li data-number="5"><a href="#rrc-contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Main -->
+      <div class="rrc-main">
+
+        <!-- Introduction -->
+        <div class="rrc-section" id="rrc-intro">
+          <h2>Introduction</h2>
+          <p>This Replacement &amp; Cancellation Policy governs purchases made through the Grest website and retail channels. Grest is operated by Radical Retail Private Limited ("Grest", "we", "our", or "us").</p>
+        </div>
+
+        <!-- 1. Replacement Policy -->
+        <div class="rrc-section" id="rrc-replacement">
+          <h2>1. Replacement Policy</h2>
+          <p>At Grest, customer satisfaction is our priority. If you experience a qualifying functional issue with your purchased device, you may request a replacement subject to the terms below (See Section 1.2).</p>
+
+          <h3>1.1 Replacement Window</h3>
+          <p>Customers may request a replacement within <strong>seven (7) business days</strong> from the date of delivery or in-store purchase.</p>
+
+          <h3>1.2 Eligibility for Replacement</h3>
+          <p>Replacement requests will only be considered if:</p>
+          <ul>
+            <li>The issue is a functional issue covered under the applicable warranty.</li>
+            <li>The original purchase invoice/bill is provided.</li>
+            <li>The original box and packaging are available.</li>
+            <li>The device has not been physically damaged, tampered with, modified, misused, or exposed to liquid damage after delivery.</li>
+          </ul>
+
+          <h3>1.3 Replacement Options</h3>
+          <p>Approved replacement requests may be fulfilled through either:</p>
+          <ul>
+            <li><strong>(a) Exchange</strong> for the same model or another available device, subject to availability and any applicable price difference.</li>
+            <li><strong>(b) Full Store Credit</strong> equivalent to the original purchase value. Store credit is non-transferable, non-cash redeemable, and may only be used for future purchases from Grest.</li>
+          </ul>
+
+          <h3>1.4 Replacement Process</h3>
+          <p>To initiate a replacement request, customers must follow the process below:</p>
+          <ol>
+            <li>Send an email to <a href="mailto:care@grest.in">care@grest.in</a>. The email must include:
+              <ul>
+                <li>Order details</li>
+                <li>Description of the issue faced</li>
+                <li>Reason for requesting the replacement</li>
+                <li>Supporting images or videos, if applicable</li>
+              </ul>
+            </li>
+            <li>Our support team will review and validate the concern.</li>
+            <li>Once the request is approved, a reverse pickup will be scheduled for the device.</li>
+            <li>After the device is picked up, a support ticket will be generated and the customer will be updated regarding the replacement process.</li>
+            <li>After the device reaches us, it undergoes Quality Control (QC) inspection and fault verification.</li>
+            <li>Replacement eligibility is confirmed and approval is processed.</li>
+            <li>The replacement device or store credit is issued to the customer.</li>
+          </ol>
+          <span><strong> OR </strong></span>
+
+          <p>Customers may visit a Grest store with the device, the original invoice and the original box. Requests will be processed after QC verification.</p>
+
+          <h3>1.5 Situations Not Covered</h3>
+          <p>Replacement requests may be rejected if:</p>
+          <ul>
+            <li>The request is submitted after the 7-day period.</li>
+            <li>The original invoice or box is unavailable.</li>
+            <li>The device has physical or liquid damage or has been tampered with.</li>
+            <li>The reported issue cannot be verified during inspection.</li>
+          </ul>
+        </div>
+
+        <!-- 2. Cancellation Policy -->
+        <div class="rrc-section" id="rrc-cancellation">
+          <h2>2. Cancellation Policy</h2>
+          <p>Any order may be cancelled within <strong>12 hours of purchase</strong> or <strong>before dispatch</strong>, whichever occurs earlier.</p>
+
+          <h3>2.1 How to Cancel</h3>
+          <p>Customers may request cancellation by calling <a href="tel:+918800901200">+91 8800901200</a> or emailing <a href="mailto:care@grest.in">care@grest.in</a> with their order details.</p>
+
+          <h3>2.2 Refund Timeline</h3>
+          <p>For approved cancellations, refunds will be initiated within <strong>7 business days</strong> from the date of cancellation approval. Actual credit timelines depend on the customer's bank or payment provider.</p>
+        </div>
+
+        <!-- 3. Rejected Deliveries -->
+        <div class="rrc-section" id="rrc-rejected">
+          <h2>3. Rejected Deliveries</h2>
+          <p>A delivery is considered rejected when the customer refuses to accept the order after dispatch.</p>
+
+          <h3>3.1 COD Orders</h3>
+          <p>For dispatched orders rejected at delivery, <strong>no refund</strong> shall be applicable for any booking amount, shipping charges, handling charges, or other fees paid in advance.</p>
+
+          <h3>3.2 Prepaid Orders</h3>
+          <p>For dispatched prepaid orders rejected at delivery, <strong>up to 50% of the order value</strong> may be refunded. The remaining amount may be retained toward logistics, packaging, reverse logistics, payment gateway fees and operational costs.</p>
+        </div>
+
+        <!-- 4. Inspection & Final Decision -->
+        <div class="rrc-section" id="rrc-inspection">
+          <h2>4. Inspection &amp; Final Decision</h2>
+          <p>All replacement, exchange, cancellation, and refund requests are subject to verification and approval by Grest. Grest reserves the right to conduct inspections, request additional documentation, reject fraudulent claims and make the final determination regarding eligibility under this Policy.</p>
+        </div>
+
+        <!-- 5. Contact Us -->
+        <div class="rrc-section" id="rrc-contact">
+          <h2>5. Contact Us</h2>
+          <div class="contact-box">
+            <h3>Grest Customer Care</h3>
+            <div class="contact-info">
+              <div>
+                <strong>Phone:</strong><br>
+                <a href="tel:+918800901200">+91 8800901200</a>
+              </div>
+              <div>
+                <strong>Time:</strong><br>
+                10:00 AM – 7:00 PM (Monday–Saturday)
+              </div>
+              <div>
+                <strong>Email:</strong><br>
+                <a href="mailto:care@grest.in">care@grest.in</a>
+              </div>
+              <div>
+                <strong>Registered Office:</strong><br>
+                Khasra No. 34/22, Ground Floor, NK Tower,<br>
+                Kanhai Road, Sector-45, Gurugram, Haryana – 122003, India
+              </div>
+            </div>
+          </div>
+          <div class="rrc-note">
+            By placing an order with Grest, you acknowledge that you have read, understood and agreed to this Replacement &amp; Cancellation Policy.
+          </div>
+        </div>
+
+        <!-- Last Updated -->
+        <div class="last-updated">
+          <p><strong>Last Updated: June 23, 2026</strong></p>
+          <p>© 2026 Radical Retail Private Limited. All rights reserved.</p>
+          <p style="margin-top: 15px; font-size: 0.9rem;">This policy is effective immediately and supersedes all previous replacement, refund and cancellation policies.</p>
+        </div>
+
+      </div><!-- /rrc-main -->
+    </div><!-- /rrc-content -->
+  </div><!-- /rrc-container -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</div>
+
+{% schema %}
+{
+  "name": "Replacement & Cancel",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "presets": [{ "name": "Replacement & Cancellation Policy" }]
+}
+{% endschema %}

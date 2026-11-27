@@ -1,0 +1,475 @@
+{% comment %} Value Prop Section - No third-party dependencies {% endcomment %}
+
+<section class="vp-section" id="vp-section-{{ section.id }}">
+  <style>
+    #vp-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 769px) {
+      #vp-section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    .vp-section *,
+    .vp-section *::before,
+    .vp-section *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+    }
+
+    .vp-section {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .vp-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      margin: 32px 0;
+      row-gap: 32px;
+      column-gap: 32px;
+      position: relative;
+    }
+
+    .vp-grid {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: flex-start;
+      align-content: flex-start;
+      width: 1200px;
+      max-width: 100%;
+      row-gap: 8px;
+      column-gap: 8px;
+    }
+
+    .vp-card-outer {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+      flex: 1 1 0%;
+      min-width: 0;
+      height: 120px;
+      max-height: 120px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .vp-card {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: flex-start;
+      background: #f2f2f2;
+      border-radius: 14px;
+      padding: 20px;
+      column-gap: 20px;
+      row-gap: 20px;
+      min-height: 120px;
+      width: 100%;
+      position: relative;
+    }
+
+    .vp-icon-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      align-self: stretch;
+      justify-content: flex-start;
+      row-gap: 32px;
+      column-gap: 32px;
+      width: auto;
+      position: relative;
+    }
+
+    .vp-icon {
+      display: block;
+      width: 32px;
+      height: auto;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    .vp-icon--wide {
+      width: 44px;
+    }
+
+    .vp-text-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      align-self: stretch;
+      justify-content: flex-start;
+      flex: 1 1 0%;
+      min-width: 0;
+      row-gap: 10px;
+      column-gap: 10px;
+      position: relative;
+    }
+
+    .vp-title {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      color: #000;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      text-align: start;
+      max-width: 100%;
+      position: relative;
+    }
+
+    .vp-title h3 {
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+    }
+
+    .vp-desc {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      color: #000;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.5;
+      text-align: start;
+      max-width: 100%;
+      position: relative;
+    }
+
+    .vp-desc p {
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .vp-wrapper {
+        align-self: stretch;
+      }
+
+      .vp-card-outer {
+        flex: 1 1 0%;
+        min-width: 0;
+      }
+
+      .vp-card {
+        height: 140px;
+        min-height: 140px;
+      }
+    }
+
+    /* Mobile landscape */
+    @media (max-width: 768px) {
+      .vp-wrapper {
+        align-self: stretch;
+        margin: 0;
+        padding: 32px;
+      }
+
+      .vp-grid {
+        flex-direction: row;
+        height: auto;
+      }
+
+      .vp-card-outer {
+        flex: 1 1 0%;
+        min-width: 250px;
+      }
+    }
+
+    /* Mobile portrait */
+    @media (max-width: 575px) {
+      .vp-wrapper {
+        padding: 10px;
+      }
+
+      .vp-grid {
+        height: auto;
+      }
+
+      .vp-card-outer {
+        flex: 1 1 48px;
+        height: auto;
+        padding: 20px;
+      }
+
+      .vp-card {
+        height: 120px;
+        min-height: 120px;
+        margin: 0;
+      }
+    }
+  </style>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+
+  {%- liquid
+    assign loading = 'eager'
+    assign fetchpriority = 'auto'
+    if section.location == 'footer'
+      assign loading = 'lazy'
+    elsif section.location == 'header'
+      assign fetchpriority = 'high'
+    elsif section.location == 'template'
+      if section.index == 1
+        assign fetchpriority = 'high'
+      elsif section.index > 2
+        assign loading = 'lazy'
+      endif
+    endif
+  -%}
+
+  <div class="vp-wrapper">
+    <div class="vp-grid">
+
+      {% comment %} Card 1: Authenticity Guaranteed {% endcomment %}
+      <div class="vp-card-outer">
+        <div class="vp-card">
+          <div class="vp-icon-wrap">
+            {%- if section.settings.image_t3YAkAjSaJhYnlWV and section.settings.image_t3YAkAjSaJhYnlWV != blank -%}
+              {{ section.settings.image_t3YAkAjSaJhYnlWV | image_url: width: 64 | image_tag: class: 'vp-icon', alt: section.settings.image_t3YAkAjSaJhYnlWV.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- else -%}
+              <img
+                src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/ju0S4Owceme2pxvA/authenticity-guranteed.png?width=64"
+                alt="Authenticity Guaranteed"
+                class="vp-icon"
+                width="32"
+                height="32"
+                loading="{{ loading }}"
+                fetchpriority="{{ fetchpriority }}"
+                decoding="async"
+              >
+            {%- endif -%}
+          </div>
+          <div class="vp-text-wrap">
+            <div class="vp-title">{{ section.settings.text_lHBCIlvQ8hMCaBHf }}</div>
+            <div class="vp-desc">{{ section.settings.text_yv1Ex9F87zEnwV1l }}</div>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Card 2: Easy Finance Options {% endcomment %}
+      <div class="vp-card-outer">
+        <div class="vp-card">
+          <div class="vp-icon-wrap">
+            {%- if section.settings.image_DZQIMk61uZxSlbrm and section.settings.image_DZQIMk61uZxSlbrm != blank -%}
+              {{ section.settings.image_DZQIMk61uZxSlbrm | image_url: width: 70 | image_tag: class: 'vp-icon', alt: section.settings.image_DZQIMk61uZxSlbrm.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- else -%}
+              <img
+                src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/4Sp69SkbCo3f6yjC/easy-finance-option.png?width=64"
+                alt="Easy Finance Options"
+                class="vp-icon"
+                width="32"
+                height="35"
+                loading="{{ loading }}"
+                fetchpriority="{{ fetchpriority }}"
+                decoding="async"
+              >
+            {%- endif -%}
+          </div>
+          <div class="vp-text-wrap">
+            <div class="vp-title">{{ section.settings.text_bd09tnCRELOZ0iPc }}</div>
+            <div class="vp-desc">{{ section.settings.text_JpSMoBegnFsZXti0 }}</div>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Card 3: Hassle Free Shipping {% endcomment %}
+      <div class="vp-card-outer">
+        <div class="vp-card">
+          <div class="vp-icon-wrap">
+            {%- if section.settings.image_YVkwt91DJuf1lUPP and section.settings.image_YVkwt91DJuf1lUPP != blank -%}
+              {{ section.settings.image_YVkwt91DJuf1lUPP | image_url: width: 88 | image_tag: class: 'vp-icon vp-icon--wide', alt: section.settings.image_YVkwt91DJuf1lUPP.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- else -%}
+              <img
+                src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/N78zLPUnopkq3sgz/hassle-free-shipping.png?width=88"
+                alt="Hassle Free Shipping"
+                class="vp-icon vp-icon--wide"
+                width="52"
+                height="26"
+                loading="{{ loading }}"
+                fetchpriority="{{ fetchpriority }}"
+                decoding="async"
+              >
+            {%- endif -%}
+          </div>
+          <div class="vp-text-wrap">
+            <div class="vp-title">{{ section.settings.text_1GHgIvGIlkeyzBeN }}</div>
+            <div class="vp-desc">{{ section.settings.text_LR2kKtSak1eVnt0c }}</div>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Card 4: Planet First Choice {% endcomment %}
+      <div class="vp-card-outer">
+        <div class="vp-card">
+          <div class="vp-icon-wrap">
+            {%- if section.settings.image_jTK5ZgswWqWb0C7J and section.settings.image_jTK5ZgswWqWb0C7J != blank -%}
+              {{ section.settings.image_jTK5ZgswWqWb0C7J | image_url: width: 64 | image_tag: class: 'vp-icon', alt: section.settings.image_jTK5ZgswWqWb0C7J.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- else -%}
+              <img
+                src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/02nv6kEeUpmFsLCw/4.png?width=64"
+                alt="Planet First Choice"
+                class="vp-icon"
+                width="36"
+                height="36"
+                loading="{{ loading }}"
+                fetchpriority="{{ fetchpriority }}"
+                decoding="async"
+              >
+            {%- endif -%}
+          </div>
+          <div class="vp-text-wrap">
+            <div class="vp-title">{{ section.settings.text_6uRFnPotPB86sY5Y }}</div>
+            <div class="vp-desc">{{ section.settings.text_6Nmbmu0A3l95J7SL }}</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "value-prop",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_t3YAkAjSaJhYnlWV",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_lHBCIlvQ8hMCaBHf",
+      "label": "Text",
+      "default": "<h3>Authenticity Guranteed</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_yv1Ex9F87zEnwV1l",
+      "label": "Text",
+      "default": "<p>Each device is certified &amp; undergoes  50+ quality checks</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_DZQIMk61uZxSlbrm",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_bd09tnCRELOZ0iPc",
+      "label": "Text",
+      "default": "<h3>Easy Finance Options</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_JpSMoBegnFsZXti0",
+      "label": "Text",
+      "default": "<p>Flexible EMIs available at checkout, or choose COD  at your doorstep on delivery</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_YVkwt91DJuf1lUPP",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_1GHgIvGIlkeyzBeN",
+      "label": "Text",
+      "default": "<h3>Hassle Free Shipping</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_LR2kKtSak1eVnt0c",
+      "label": "Text",
+      "default": "<p>Dispatch within 24-48 hours, PAN india</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_jTK5ZgswWqWb0C7J",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_6uRFnPotPB86sY5Y",
+      "label": "Text",
+      "default": "<h3>Planet First Choice</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_6Nmbmu0A3l95J7SL",
+      "label": "Text",
+      "default": "<p>Using a refurbished device  contributes upto 70% less CO2 Emission</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "value-prop",
+      "settings": {
+        "text_lHBCIlvQ8hMCaBHf": "<h3>Authenticity Guranteed</h3>",
+        "text_yv1Ex9F87zEnwV1l": "<p>Each device is certified &amp; undergoes  50+ quality checks</p>",
+        "text_bd09tnCRELOZ0iPc": "<h3>Easy Finance Options</h3>",
+        "text_JpSMoBegnFsZXti0": "<p>Flexible EMIs available at checkout, or choose COD  at your doorstep on delivery</p>",
+        "text_1GHgIvGIlkeyzBeN": "<h3>Hassle Free Shipping</h3>",
+        "text_LR2kKtSak1eVnt0c": "<p>Dispatch within 24-48 hours, PAN india</p>",
+        "text_6uRFnPotPB86sY5Y": "<h3>Planet First Choice</h3>",
+        "text_6Nmbmu0A3l95J7SL": "<p>Using a refurbished device  contributes upto 70% less CO2 Emission</p>"
+      }
+    }
+  ]
+}
+{% endschema %}

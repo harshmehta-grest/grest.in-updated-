@@ -1,0 +1,11 @@
+{%- doc -%}
+ @param {object} product
+
+{%- enddoc -%}
+
+{% assign first_available_variant = product.variants | where: "available", true | first %}
+{% if first_available_variant == blank %}
+  {% assign first_available_variant = product.variants.first %}
+{% endif %}
+{{ first_available_variant }}
+

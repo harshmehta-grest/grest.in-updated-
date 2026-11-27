@@ -1,0 +1,308 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .pw-root {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 769px) {
+    #shopify-section-{{ section.id }} .pw-root {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .pw-root { background: #fff; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .pw-outer { background: #f7f7f7; display: flex; flex-direction: column; align-items: center; }
+  .pw-header { max-width: 1200px; width: 100%; padding: 20px; box-sizing: border-box; }
+  .pw-heading { color: #a30000; font-size: 30px; font-weight: 700; font-family: Inter, system-ui, sans-serif; }
+  .pw-heading h1, .pw-heading h2, .pw-heading h3, .pw-heading h4, .pw-heading h5, .pw-heading h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+  .pw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1200px; width: 100%; padding: 12px; box-sizing: border-box; }
+  .pw-card { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; background: #fff; border-radius: 8px; box-shadow: 3px 3px 0 2px rgba(0,0,0,0.11); padding: 10px; width: 100%; box-sizing: border-box; }
+  .pw-card-icon { flex-shrink: 0; display: block; }
+  .pw-card-icon img { display: block; width: auto; height: auto; max-width: 100%; }
+  .pw-card-body { display: flex; flex-direction: column; gap: 6px; }
+  .pw-card-title { color: #a30000; font-size: 18px; font-weight: 700; font-family: Inter, system-ui, sans-serif; }
+  .pw-card-title h1, .pw-card-title h2, .pw-card-title h3, .pw-card-title h4, .pw-card-title h5, .pw-card-title h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+  .pw-card-desc { color: #000; font-size: 12px; font-weight: 400; line-height: 1.34; font-family: Inter, system-ui, sans-serif; }
+  .pw-card-desc h1, .pw-card-desc h2, .pw-card-desc h3, .pw-card-desc h4, .pw-card-desc h5, .pw-card-desc h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+  @media (max-width: 575px) {
+    .pw-grid { grid-template-columns: 1fr; }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign loading = 'eager'
+  assign fetchpriority = 'auto'
+  if section.location == 'footer'
+    assign loading = 'lazy'
+  elsif section.location == 'header'
+    assign fetchpriority = 'high'
+  elsif section.location == 'template'
+    if section.index == 1
+      assign fetchpriority = 'high'
+    elsif section.index > 2
+      assign loading = 'lazy'
+    endif
+  endif
+-%}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="pw-root">
+  <div class="pw-outer">
+    <div class="pw-header">
+      <div class="pw-heading">{{ section.settings.text_X6l49EmY8kZAoIc4 }}</div>
+    </div>
+    <div class="pw-grid">
+
+      <div class="pw-card">
+        <div class="pw-card-icon">
+          {%- if section.settings.image_2ouc2KU8ki3Cbj8y and section.settings.image_2ouc2KU8ki3Cbj8y != blank -%}
+            {{ section.settings.image_2ouc2KU8ki3Cbj8y | image_url: width: 68 | image_tag: alt: section.settings.image_2ouc2KU8ki3Cbj8y.alt, loading: loading, fetchpriority: fetchpriority, decoding: 'async' }}
+          {%- else -%}
+            <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/9QOgtWinbFi6Gzdy/6-months-warranty.png?width=68" width="34" height="34" alt="" loading="{{ loading }}" fetchpriority="{{ fetchpriority }}" decoding="async">
+          {%- endif -%}
+        </div>
+        <div class="pw-card-body">
+          <div class="pw-card-title">{{ section.settings.text_P7BoiUgj2BJkysRO }}</div>
+          <div class="pw-card-desc">{{ section.settings.text_KRCjJrTkTZkJ1LAc }}</div>
+        </div>
+      </div>
+
+      <div class="pw-card">
+        <div class="pw-card-icon">
+          {%- if section.settings.image_EEOwCy3oYpG2jkax and section.settings.image_EEOwCy3oYpG2jkax != blank -%}
+            {{ section.settings.image_EEOwCy3oYpG2jkax | image_url: width: 68 | image_tag: alt: section.settings.image_EEOwCy3oYpG2jkax.alt, loading: loading, fetchpriority: fetchpriority, decoding: 'async' }}
+          {%- else -%}
+            <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/5dpcCtzA4QQcIaRx/quality-checks.png?width=68" width="31" height="32" alt="" loading="{{ loading }}" fetchpriority="{{ fetchpriority }}" decoding="async">
+          {%- endif -%}
+        </div>
+        <div class="pw-card-body">
+          <div class="pw-card-title">{{ section.settings.text_kF4MrVvPQCeSUfk0 }}</div>
+          <div class="pw-card-desc">{{ section.settings.text_l5mWx0vkV7LO2FNo }}</div>
+        </div>
+      </div>
+
+      <div class="pw-card">
+        <div class="pw-card-icon">
+          {%- if section.settings.image_Umet42zHjtwO82YA and section.settings.image_Umet42zHjtwO82YA != blank -%}
+            {{ section.settings.image_Umet42zHjtwO82YA | image_url: width: 68 | image_tag: alt: section.settings.image_Umet42zHjtwO82YA.alt, loading: loading, fetchpriority: fetchpriority, decoding: 'async' }}
+          {%- else -%}
+            <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/Q0OuYoh7PGX0p6uk/7-days-easy-returns.png?width=68" width="34" height="34" alt="" loading="{{ loading }}" fetchpriority="{{ fetchpriority }}" decoding="async">
+          {%- endif -%}
+        </div>
+        <div class="pw-card-body">
+          <div class="pw-card-title">{{ section.settings.text_jvlad1c5uplBUbm9 }}</div>
+          <div class="pw-card-desc">{{ section.settings.text_W05LVn62B3ZmyyA4 }}</div>
+        </div>
+      </div>
+
+      <div class="pw-card">
+        <div class="pw-card-icon">
+          {%- if section.settings.image_E46JAShnv8yozKPM and section.settings.image_E46JAShnv8yozKPM != blank -%}
+            {{ section.settings.image_E46JAShnv8yozKPM | image_url: width: 68 | image_tag: alt: section.settings.image_E46JAShnv8yozKPM.alt, loading: loading, fetchpriority: fetchpriority, decoding: 'async' }}
+          {%- else -%}
+            <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/cqJsf7Hpqb9O8HVo/tested-certified.png?width=68" width="34" height="34" alt="" loading="{{ loading }}" fetchpriority="{{ fetchpriority }}" decoding="async">
+          {%- endif -%}
+        </div>
+        <div class="pw-card-body">
+          <div class="pw-card-title">{{ section.settings.text_9MpPLQkgigUxN6oq }}</div>
+          <div class="pw-card-desc">{{ section.settings.text_VJptWbxgcSqX8M4r }}</div>
+        </div>
+      </div>
+
+      <div class="pw-card">
+        <div class="pw-card-icon">
+          {%- if section.settings.image_4bJfB7ACN35nbDxf and section.settings.image_4bJfB7ACN35nbDxf != blank -%}
+            {{ section.settings.image_4bJfB7ACN35nbDxf | image_url: width: 122 | image_tag: alt: section.settings.image_4bJfB7ACN35nbDxf.alt, loading: loading, fetchpriority: fetchpriority, decoding: 'async' }}
+          {%- else -%}
+            <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/BN5pI00c8rgHudWj/free-shipping.png?width=122" width="61" height="40" alt="" loading="{{ loading }}" fetchpriority="{{ fetchpriority }}" decoding="async">
+          {%- endif -%}
+        </div>
+        <div class="pw-card-body">
+          <div class="pw-card-title">{{ section.settings.text_nfKbyufg0VKYrhdC }}</div>
+          <div class="pw-card-desc">{{ section.settings.text_lO8Xy9vCVrLFVo3T }}</div>
+        </div>
+      </div>
+
+      <div class="pw-card">
+        <div class="pw-card-icon">
+          {%- if section.settings.image_8SYQ5aHXLsb6pN2C and section.settings.image_8SYQ5aHXLsb6pN2C != blank -%}
+            {{ section.settings.image_8SYQ5aHXLsb6pN2C | image_url: width: 122 | image_tag: alt: section.settings.image_8SYQ5aHXLsb6pN2C.alt, loading: loading, fetchpriority: fetchpriority, decoding: 'async' }}
+          {%- else -%}
+            <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/BN5pI00c8rgHudWj/free-shipping.png?width=122" width="61" height="40" alt="" loading="{{ loading }}" fetchpriority="{{ fetchpriority }}" decoding="async">
+          {%- endif -%}
+        </div>
+        <div class="pw-card-body">
+          <div class="pw-card-title">{{ section.settings.text_GcblKiQssYHwAkUR }}</div>
+          <div class="pw-card-desc">{{ section.settings.text_DmuSNicnlad6Ley3 }}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "partner-with-us",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ]
+  },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text_X6l49EmY8kZAoIc4",
+      "label": "Text",
+      "default": "<h3><strong>Why become a Grest Partner?</strong></h3>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2ouc2KU8ki3Cbj8y",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_P7BoiUgj2BJkysRO",
+      "label": "Text",
+      "default": "<h3><strong>Proven success</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_KRCjJrTkTZkJ1LAc",
+      "label": "Text",
+      "default": "<h3><strong>Join our business with a track record of success and established market presence. Benefit from a proven business model that has already shown success.</strong></h3>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_EEOwCy3oYpG2jkax",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_kF4MrVvPQCeSUfk0",
+      "label": "Text",
+      "default": "<h3><strong>Choose your leads</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_l5mWx0vkV7LO2FNo",
+      "label": "Text",
+      "default": "<h3><strong>Select leads from the locations that suit you the best. Generate over 1000 leads on the marketplace every day</strong></h3>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_Umet42zHjtwO82YA",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_jvlad1c5uplBUbm9",
+      "label": "Text",
+      "default": "<h3><strong>Marketing assistance</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_W05LVn62B3ZmyyA4",
+      "label": "Text",
+      "default": "<h3><strong>Benefit from collective marketing efforts and campaigns arranged. Leverage shared resources for advertising, promotions, and brand-building activities.</strong></h3>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_E46JAShnv8yozKPM",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_9MpPLQkgigUxN6oq",
+      "label": "Text",
+      "default": "<h3>Tested and Certified by E<strong>Boost your inventory &amp; profits</strong>xperts</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_VJptWbxgcSqX8M4r",
+      "label": "Text",
+      "default": "<h3><strong>Select from a wide range of devices. Choose the devices that work best for you.</strong></h3>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4bJfB7ACN35nbDxf",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_nfKbyufg0VKYrhdC",
+      "label": "Text",
+      "default": "<h3><strong>We handle everything</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_lO8Xy9vCVrLFVo3T",
+      "label": "Text",
+      "default": "<h3><strong>Our powerful algorithm creates device reports and calculates prices automatically. Your only task is to choose the devices.</strong></h3>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8SYQ5aHXLsb6pN2C",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_GcblKiQssYHwAkUR",
+      "label": "Text",
+      "default": "<h3><strong>Save money, earn more</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_DmuSNicnlad6Ley3",
+      "label": "Text",
+      "default": "<h3><strong>Enjoy hassle-free payments with minimal commissions on transactions. Get more out of your earnings.</strong></h3>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "partner-with-us",
+      "settings": {
+        "text_X6l49EmY8kZAoIc4": "<h3><strong>Why become a Grest Partner?</strong></h3>",
+        "text_P7BoiUgj2BJkysRO": "<h3><strong>Proven success</strong></h3>",
+        "text_KRCjJrTkTZkJ1LAc": "<h3><strong>Join our business with a track record of success and established market presence. Benefit from a proven business model that has already shown success.</strong></h3>",
+        "text_kF4MrVvPQCeSUfk0": "<h3><strong>Choose your leads</strong></h3>",
+        "text_l5mWx0vkV7LO2FNo": "<h3><strong>Select leads from the locations that suit you the best. Generate over 1000 leads on the marketplace every day</strong></h3>",
+        "text_jvlad1c5uplBUbm9": "<h3><strong>Marketing assistance</strong></h3>",
+        "text_W05LVn62B3ZmyyA4": "<h3><strong>Benefit from collective marketing efforts and campaigns arranged. Leverage shared resources for advertising, promotions, and brand-building activities.</strong></h3>",
+        "text_9MpPLQkgigUxN6oq": "<h3>Tested and Certified by E<strong>Boost your inventory &amp; profits</strong>xperts</h3>",
+        "text_VJptWbxgcSqX8M4r": "<h3><strong>Select from a wide range of devices. Choose the devices that work best for you.</strong></h3>",
+        "text_nfKbyufg0VKYrhdC": "<h3><strong>We handle everything</strong></h3>",
+        "text_lO8Xy9vCVrLFVo3T": "<h3><strong>Our powerful algorithm creates device reports and calculates prices automatically. Your only task is to choose the devices.</strong></h3>",
+        "text_GcblKiQssYHwAkUR": "<h3><strong>Save money, earn more</strong></h3>",
+        "text_DmuSNicnlad6Ley3": "<h3><strong>Enjoy hassle-free payments with minimal commissions on transactions. Get more out of your earnings.</strong></h3>"
+      }
+    }
+  ]
+}
+{% endschema %}

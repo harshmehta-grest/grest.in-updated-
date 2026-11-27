@@ -1,0 +1,411 @@
+<style>
+  #section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 769px) {
+    #section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Experience Section Styles */
+  .experience-section {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .experience {
+    width: 100%;
+    background-color: #f5f5f5;
+  }
+
+  .experience-banner {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .banner-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .experience-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .feature-text {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .feature-text h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .featured-product {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .product-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .product-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .features-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .feature-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .feature-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .feature-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0.5rem 0;
+    color: #333;
+  }
+
+  .feature-link {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+    align-self: flex-start;
+  }
+
+  .feature-link:hover {
+    background-color: #0056b3;
+  }
+
+  /* Responsive */
+  @media (min-width: 768px) {
+    .experience-content {
+      padding: 3rem;
+    }
+
+    .featured-product {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .product-image {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .product-text {
+      flex: 1;
+      text-align: left;
+    }
+
+    .features-section {
+      grid-template-columns: repeat(3, 1fr);
+      padding: 3rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .experience-content {
+      padding: 1rem;
+    }
+
+    .features-section {
+      grid-template-columns: 1fr;
+      padding: 1rem;
+      gap: 1rem;
+    }
+  }
+</style>
+<div id="section-{{ section.id }}" class="experience-section">
+    {%- liquid
+      assign loading = 'eager'
+      assign fetchpriority = 'auto'
+      if section.location == 'footer'
+        assign loading = 'lazy'
+      elsif section.location == 'header'
+        assign fetchpriority = 'high'
+      elsif section.location == 'template'
+        if section.index == 1
+          assign fetchpriority = 'high'
+        elsif section.index > 2
+          assign loading = 'lazy'
+        endif
+      endif
+    -%}
+    <div class="experience" id="experience-main">
+      <div class="experience-banner">
+        {%- if section.settings.image_rc1xq9wbmQ95azgk and section.settings.image_rc1xq9wbmQ95azgk != blank -%}
+          {{ section.settings.image_rc1xq9wbmQ95azgk | image_url: width: 1280 | image_tag: class: 'banner-image', alt: section.settings.image_rc1xq9wbmQ95azgk.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+        {%- else -%}
+          <img alt="" sizes="(max-width: 1280px) 100vw, 1280px" srcset="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=1080 1080w, https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=828 828w, https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=750 750w, https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=640 640w, https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=360 360w, https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=1280 1280w" src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=1280" width="658" height="558" class="banner-image" decoding="async" fetchpriority="{{ fetchpriority }}" loading="{{ loading }}">
+        {%- endif -%}
+      </div>
+
+      <div class="experience-content">
+        <div class="feature-text">
+          {{ section.settings.text_q9jUIT8XvzEf1wI6 }}
+          {{ section.settings.text_vG8HmSaR01Wsm0Qe }}
+          {{ section.settings.text_8DrdfhNKaDS8U3ib }}
+        </div>
+
+        <div class="featured-product">
+          {%- if section.settings.image_TMHHxHomHyznh2aq and section.settings.image_TMHHxHomHyznh2aq != blank -%}
+            {{ section.settings.image_TMHHxHomHyznh2aq | image_url: width: 1280 | image_tag: class: 'product-image', alt: section.settings.image_TMHHxHomHyznh2aq.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img alt="" sizes="(max-width: 1280px) 100vw, 1280px" src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/placeholder.png" width="332" height="351" class="product-image" decoding="async" fetchpriority="{{ fetchpriority }}" loading="{{ loading }}">
+          {%- endif -%}
+          <div class="product-text">{{ section.settings.text_LGFqL9mQgV4VXPtr }}</div>
+        </div>
+      </div>
+
+      <div class="features-section">
+        <div class="feature-card">
+          {%- if section.settings.image_8aj0xH1SE5QYSp8v and section.settings.image_8aj0xH1SE5QYSp8v != blank -%}
+            {{ section.settings.image_8aj0xH1SE5QYSp8v | image_url: width: 1280 | image_tag: class: 'feature-image', alt: section.settings.image_8aj0xH1SE5QYSp8v.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img alt="" sizes="(max-width: 1280px) 100vw, 1280px" src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_162.png?v=1765442419&width=1280" width="356" height="274" class="feature-image" decoding="async" loading="{{ loading }}">
+          {%- endif -%}
+          <h3>{{ section.settings.text_GP8mos4rvsRLQZoN }}</h3>
+          <a href="{{ section.settings.url_LRsGMIIBNJ7cc26a | default: '#' }}" class="feature-link">{{ section.settings.text_U9xLAXVAdku0gr7N }}</a>
+        </div>
+
+        <div class="feature-card">
+          {%- if section.settings.image_DT4JXeoRQI1eD7gV and section.settings.image_DT4JXeoRQI1eD7gV != blank -%}
+            {{ section.settings.image_DT4JXeoRQI1eD7gV | image_url: width: 1280 | image_tag: class: 'feature-image', alt: section.settings.image_DT4JXeoRQI1eD7gV.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img alt="" sizes="(max-width: 1280px) 100vw, 1280px" src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/group-160.png?width=1280" width="363" height="281" class="feature-image" decoding="async" loading="{{ loading }}">
+          {%- endif -%}
+          <h3>{{ section.settings.text_2tWCYqrJRf07hQIQ }}</h3>
+          <a href="{{ section.settings.url_Q9LiRaOHpUyfxBhr | default: '#' }}" class="feature-link">{{ section.settings.text_iX1p4gYQ0FQ3vHlk }}</a>
+        </div>
+
+        <div class="feature-card">
+          {%- if section.settings.image_MRKQuvJvSCxkkMxt and section.settings.image_MRKQuvJvSCxkkMxt != blank -%}
+            {{ section.settings.image_MRKQuvJvSCxkkMxt | image_url: width: 1280 | image_tag: class: 'feature-image', alt: section.settings.image_MRKQuvJvSCxkkMxt.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img alt="" sizes="(max-width: 1280px) 100vw, 1280px" src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/group-1296720279.png?width=1280" width="364" height="284" class="feature-image" decoding="async" loading="{{ loading }}">
+          {%- endif -%}
+          <h3>{{ section.settings.text_LbLtEuK5f1sfklVd }}</h3>
+          <a href="{{ section.settings.url_XzNfqdddyutAKQ6b | default: '#' }}" class="feature-link">{{ section.settings.text_lBaQW4YMl2AT5O8M }}</a>
+        </div>
+      </div>
+    </div>
+{% schema %}
+{
+  "name": "Experience",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_rc1xq9wbmQ95azgk",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_q9jUIT8XvzEf1wI6",
+      "label": "The Grest",
+      "default": "<p>The Grest</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_vG8HmSaR01Wsm0Qe",
+      "label": "The Grest",
+      "default": "<p>Experience</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_8DrdfhNKaDS8U3ib",
+      "label": "Text",
+      "default": "<p>50+ Quality Checks</p><p>6 Months Warranty</p><p>100% Certified Quality </p><p>Hassle- Free Returns</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_TMHHxHomHyznh2aq",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text_LGFqL9mQgV4VXPtr",
+      "label": "Text",
+      "default": "<p>Like new, but smarter on</p><p>your pocket.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8aj0xH1SE5QYSp8v",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8aj0xH1SE5QYSp8v_laptop",
+      "label": "Image laptop"
+    },
+    {
+      "type": "richtext",
+      "id": "text_GP8mos4rvsRLQZoN",
+      "label": "Text",
+      "default": "<h3>Peace of mind with every purchase.</h3>"
+    },
+    {
+      "type": "url",
+      "id": "url_LRsGMIIBNJ7cc26a",
+      "label": "Button URL"
+    },
+    {
+      "type": "richtext",
+      "id": "text_U9xLAXVAdku0gr7N",
+      "label": "Text",
+      "default": "<p>Know More</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_DT4JXeoRQI1eD7gV",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_DT4JXeoRQI1eD7gV_laptop",
+      "label": "Image laptop"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2tWCYqrJRf07hQIQ",
+      "label": "Text",
+      "default": "<h3>Ensuring performance, durability, and reliability.</h3>"
+    },
+    {
+      "type": "url",
+      "id": "url_Q9LiRaOHpUyfxBhr",
+      "label": "Button URL"
+    },
+    {
+      "type": "richtext",
+      "id": "text_iX1p4gYQ0FQ3vHlk",
+      "label": "Text",
+      "default": "<p>Know More</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_MRKQuvJvSCxkkMxt",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_MRKQuvJvSCxkkMxt_laptop",
+      "label": "Image laptop"
+    },
+    {
+      "type": "richtext",
+      "id": "text_LbLtEuK5f1sfklVd",
+      "label": "Text",
+      "default": "<h3>Tested against global quality standards.</h3>"
+    },
+    {
+      "type": "url",
+      "id": "url_XzNfqdddyutAKQ6b",
+      "label": "Button URL"
+    },
+    {
+      "type": "richtext",
+      "id": "text_lBaQW4YMl2AT5O8M",
+      "label": "Text",
+      "default": "<p>Know More</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Experience",
+      "settings": {
+        "text_q9jUIT8XvzEf1wI6": "<p>The Grest</p>",
+        "text_vG8HmSaR01Wsm0Qe": "<p>Experience</p>",
+        "text_8DrdfhNKaDS8U3ib": "<p>50+ Quality Checks</p><p>6 Months Warranty</p><p>100% Certified Quality </p><p>Hassle- Free Returns</p>",
+        "text_LGFqL9mQgV4VXPtr": "<p>Like new, but smarter on</p><p>your pocket.</p>",
+        "text_GP8mos4rvsRLQZoN": "<h3>Peace of mind with every purchase.</h3>",
+        "text_U9xLAXVAdku0gr7N": "<p>Know More</p>",
+        "text_2tWCYqrJRf07hQIQ": "<h3>Ensuring performance, durability, and reliability.</h3>",
+        "text_iX1p4gYQ0FQ3vHlk": "<p>Know More</p>",
+        "text_LbLtEuK5f1sfklVd": "<h3>Tested against global quality standards.</h3>",
+        "text_lBaQW4YMl2AT5O8M": "<p>Know More</p>"
+      }
+    }
+  ]
+}
+{% endschema %}

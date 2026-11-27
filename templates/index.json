@@ -1,0 +1,1651 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "instant_6tqu_lvk7o_cq_v7154_htCTFN": {
+      "type": "hero-slider",
+      "disabled": true,
+      "name": "Hero Slider",
+      "settings": {
+        "text_cqJFffvJRygwQqRL": "<h3>Hello Legend.</h3>",
+        "text_1wPeaorlB7awEHvl": "<h3>Your Smart Choice Starts Here</h3>",
+        "text_BXsIXvoKq05fqxdv": "<p>Buy Now</p>",
+        "url_GpkWqfU7oljcrdEA": "",
+        "text_XOViHm2HcIFS4RrN": "<p>Major Milestones</p>",
+        "text_aTDLdGvKUzuBZ1sD": "<h3>₹ 16  CRORE</h3>",
+        "text_cAl84WRcHDFnEU8W": "<p>Funding Secured</p>",
+        "text_X4Iq2VKwxWD9OPtZ": "<p></p><p>Empowering the next generation of innovation at Grest. This investment accelerates our mission to transform the refurbished tech industry.</p>",
+        "text_EMlLDbeq9s5utkQf": "<h3>Bestsellers</h3>",
+        "text_XR57GSe9gAB2DWzL": "<p>Discover the bestsellers that have captured the hearts of our customers with their perfect blend of functionality and style.</p>",
+        "url_0grhQX53XiWmdSuN": "",
+        "text_xhl2YbHGzjbN8tiU": "<p>Shop Now</p>",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "home_main_banner_C9WC7h": {
+      "type": "home-main-banner",
+      "blocks": {
+        "banner_slide_7h6a68": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Banner_1.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_banner_1_a927700f-deab-43fb-94f0-eba91eb0b2cb.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "https://grest.in/pages/black-friday",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_agWKbx": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/website_banner_2_37752d64-89e9-4f92-8314-ec67ce254230.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_banner_2_e610dedc-d6b8-4b6c-b47e-4273aa618431.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/certified-refurbished-iphones",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_jEGwyp": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296722299.webp",
+            "banner_image_mobile": "shopify://shop_images/Frame_1296722298.webp",
+            "banner_video": "shopify://collections/certified-refurbished-iphones",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/certified-refurbished-iphones",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_kaa3he": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/website_banner_2_3d11fee6-f3fc-4939-ab98-99f4881bdae1.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_banner_2.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all-products",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_RQdCRK": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/website_banner_1_409ccd1a-be54-4b2a-bf75-02008af05eda.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_banner_1.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/certified-refurbished-iphones",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_YYqYBJ": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_aTEBtm": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/website_banner_e48a1812-57f1-4afa-b66f-255f1c0323c1.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_banner.png",
+            "banner_video": "shopify://collections/certified-refurbished-iphones",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_bw93eT": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296722106.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_version_8c46b8e0-d2d7-4321-bae8-c121ad0bf0f2.png",
+            "banner_video": "shopify://collections/certified-refurbished-ipads",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_Xd9rEH": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296722098_33b3e293-641f-4cdb-b49c-4d45d832c307.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_version_0dc29e81-d5d2-48f8-b0ad-482553e7db85.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_RYXWTX": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296721830_9c255b41-32eb-45c0-8483-da3ae920b146.png",
+            "banner_image_mobile": "shopify://shop_images/Frame_1296721829_f6bd31c6-fa89-4b73-9b37-3cee9560757d.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://products/ipad-air-m3-a3268",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_dFj9mP": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/website_banner_3_1.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_version_1_8311ae91-e466-43b4-871f-ce00c0562e2b.png",
+            "banner_video": "shopify://products/macbook-air-m5",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://products/macbook-air-m5",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_mGYQRC": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/website_banner_4_1.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_version-1_1.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://products/macbook-neo-13-inch",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_WKjm9C": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296721830_1e129b58-0f11-4ca6-a199-caceca6e0d5b.png",
+            "banner_image_mobile": "shopify://shop_images/2_97a90f95-03fc-4584-ab84-99e4071038c9.png",
+            "banner_video": "shopify://collections/cameras",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/cameras",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_ByKqd7": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296721819_1.webp",
+            "banner_image_mobile": "shopify://shop_images/Frame_1296721820_395ccce5-78ad-428f-83c1-5d46cf10fd14.webp",
+            "banner_video": "shopify://collections/certified-refurbished-iphones",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/certified-refurbished-iphones",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_9BD9Py": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296722299.png",
+            "banner_image_mobile": "shopify://shop_images/Frame_1296722298_58188543-9a69-4403-bafb-05b5751497eb.png",
+            "banner_video": "shopify://collections/certified-refurbished-iphones",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/certified-refurbished-iphones",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_jkdwhx": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296721821-2.webp",
+            "banner_image_mobile": "shopify://shop_images/Frame_1296721822.webp",
+            "banner_video": "https://grest.in/collections/iphones",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://products/iphone-16-pro",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_eNVbXU": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_1296721827.webp",
+            "banner_image_mobile": "shopify://shop_images/Frame_1296721826.webp",
+            "banner_video": "shopify://products/iphone-16-pro-max",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://products/iphone-16-pro-max",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_w4hdxg": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_pE6ceV": {
+          "type": "banner_slide",
+          "disabled": true,
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Holi_Banner_1.png",
+            "banner_image_mobile": "shopify://shop_images/Mobile_version_2.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://pages/holi",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        },
+        "banner_slide_46qdTY": {
+          "type": "banner_slide",
+          "settings": {
+            "banner_type": "image",
+            "banner_image": "shopify://shop_images/Frame_105_b66db8c0-b9c5-421d-b770-dea3a269c2c4.png",
+            "banner_image_mobile": "shopify://shop_images/Frame_1296721831_1.png",
+            "banner_video": "",
+            "show_overlay": false,
+            "heading": "",
+            "desc": "",
+            "btn_text": "",
+            "btn_link": "shopify://collections/certified-refurbished-iphones",
+            "text_color": "#ffffff",
+            "btn_color": "#000000",
+            "btn_bg": "#ffffff",
+            "vpos": "center",
+            "hpos": "center",
+            "heading_size": 36,
+            "heading_size_mobile": 22,
+            "desc_size": 16,
+            "desc_size_mobile": 14
+          }
+        }
+      },
+      "block_order": [
+        "banner_slide_7h6a68",
+        "banner_slide_agWKbx",
+        "banner_slide_jEGwyp",
+        "banner_slide_kaa3he",
+        "banner_slide_RQdCRK",
+        "banner_slide_YYqYBJ",
+        "banner_slide_aTEBtm",
+        "banner_slide_bw93eT",
+        "banner_slide_Xd9rEH",
+        "banner_slide_RYXWTX",
+        "banner_slide_dFj9mP",
+        "banner_slide_mGYQRC",
+        "banner_slide_WKjm9C",
+        "banner_slide_ByKqd7",
+        "banner_slide_9BD9Py",
+        "banner_slide_jkdwhx",
+        "banner_slide_eNVbXU",
+        "banner_slide_w4hdxg",
+        "banner_slide_pE6ceV",
+        "banner_slide_46qdTY"
+      ],
+      "custom_css": [
+        "@media (max-width: 768px) {.swiper-pagination {bottom: 15px; left: 50% !important; transform: translateX(-50%) !important; justify-content: center; } .swiper-pagination-bullet {width: 8px; height: 8px; }}"
+      ],
+      "name": "main-banner",
+      "settings": {}
+    },
+    "timer_KnLBfa": {
+      "type": "timer",
+      "disabled": true,
+      "name": "Coming Soon Countdown",
+      "settings": {
+        "title": "FLASH SALE ENDS IN",
+        "launch_date": "2026-06-28 21:00",
+        "show_seconds": true
+      }
+    },
+    "slideshow_Twp8pN": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_wPRKje": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/banner_6c2b0552-7b7e-4d3d-8b80-658e00e13479.jpg",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_Pi9xJD": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "space-between",
+                "gap": 0,
+                "width": "fill",
+                "custom_width": 95,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "rgba(0,0,0,0)",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 20,
+                "padding-block-end": 0,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {
+                "text_FxzJef": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Hello Legend</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "3rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 10,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_MJ3eJg": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Your Smart Choice Starts Here</strong></p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h1",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 30,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "button_dJXBTz": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Buy Now",
+                    "link": "shopify://collections/all",
+                    "open_in_new_tab": false,
+                    "style_class": "button-custom",
+                    "custom_button_background": "{{ settings.color_palette.color1 }}",
+                    "custom_button_text": "{{ settings.color_palette.foreground }}",
+                    "custom_button_border": "{{ settings.color_palette.color1 }}",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "custom",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_FxzJef",
+                "text_MJ3eJg",
+                "button_dJXBTz"
+              ]
+            }
+          },
+          "block_order": [
+            "group_Pi9xJD"
+          ]
+        },
+        "slide_NUJNVT": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/banner1_8c1f24a6-ae4e-4a94-878e-1dce37b9ccfd.jpg",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_jWKKgR": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "width": "fill",
+                "custom_width": 44,
+                "width_mobile": "fill",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "rgba(0,0,0,0)",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 100,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {
+                "text_6E9HE6": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Bestsellers</h2>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_XtBgaG": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Discover the bestsellers that have captured the hearts of our customers with their perfect blend of functionality and style.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 20,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "button_nAgCMW": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "shopify://collections/all",
+                    "open_in_new_tab": false,
+                    "style_class": "button-custom",
+                    "custom_button_background": "{{ settings.color_palette.color1 }}",
+                    "custom_button_text": "{{ settings.color_palette.foreground }}",
+                    "custom_button_border": "{{ settings.color_palette.color1 }}",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_6E9HE6",
+                "text_XtBgaG",
+                "button_nAgCMW"
+              ]
+            }
+          },
+          "block_order": [
+            "group_jWKKgR"
+          ]
+        },
+        "slide_T3jYwb": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/banner_1660a34d-a678-4836-a42d-a73562013713.png",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_zRgPC9": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "width": "fill",
+                "custom_width": 44,
+                "width_mobile": "fill",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "rgba(0,0,0,0)",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 100,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_zRgPC9"
+          ]
+        },
+        "slide_Q6eyUn": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/Frame_1296721683.png",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_QW6Tdk": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "width": "fill",
+                "custom_width": 44,
+                "width_mobile": "fill",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "rgba(0,0,0,0)",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 100,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_QW6Tdk"
+          ]
+        },
+        "slide_4fAUJ4": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/Frame_1296721684.png",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_Ckcy4V": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "width": "fill",
+                "custom_width": 44,
+                "width_mobile": "fill",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "rgba(0,0,0,0)",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 100,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_Ckcy4V"
+          ]
+        }
+      },
+      "block_order": [
+        "slide_wPRKje",
+        "slide_NUJNVT",
+        "slide_T3jYwb",
+        "slide_Q6eyUn",
+        "slide_4fAUJ4"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".group-block-content .text-block > *:last-child {}",
+        ".group-block-content .slide__image-container img {object-fit: cover; object-position: center bottom;}",
+        " {background: #eb2652;}",
+        ".size-style.button.button--AYmxrSXJuY3lJU1RBL__button_8RjxYM {background: #eb2652; color: #fff; padding: 10px 40px; border: 1px solid #fff; font-size: 18px;}"
+      ],
+      "name": "t:names.slideshow",
+      "settings": {
+        "section_width": "full-width",
+        "slide_height": "small",
+        "background_color": "{{ settings.color_palette.background }}",
+        "icons_style": "arrows_large",
+        "slideshow_controls_style": "dots",
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "announcement_marquee_3iYWCW": {
+      "type": "announcement-marquee",
+      "name": "Announcement Marquee",
+      "settings": {
+        "text": "India's most trusted premium refurbished device brand",
+        "speed": 40,
+        "font_size": 16,
+        "padding_vertical": 10,
+        "text_gap": 80,
+        "text_color": "#ffffff",
+        "bg_color": "#000000",
+        "border_color": "#444444"
+      }
+    },
+    "value_props_JmUeJT": {
+      "type": "value-props",
+      "custom_css": [
+        "h3 {font-size: 21px; font-weight: 600; color: #000000;}",
+        ".value-props-grid-template--20473250742503__instant_6_bof4tv_nu_q_uh_f4m_m_pJNJzt {gap: 10px;}",
+        ".value-card-template--20473250742503__instant_6_bof4tv_nu_q_uh_f4m_m_pJNJzt {padding: 10px 2px;}",
+        ".card-content-template--20473250742503__instant_6_bof4tv_nu_q_uh_f4m_m_pJNJzt {display: initial;}",
+        ".see-more-button-template-19950295711975__value_props_JmUeJT {border: 1px solid #8f8989 !important; color: #374151 !important;}"
+      ],
+      "name": "Value Props with Modals",
+      "settings": {
+        "image_1": "shopify://shop_images/Guarantee.png",
+        "title_1": "50+ Quality<br>Checks",
+        "title_2": "Upto 12 Months<br>Warranty*",
+        "title_3": "No Cost EMI<br>Available",
+        "image_4": "shopify://shop_images/Replace.png",
+        "title_4": "7 Days<br>Replacement",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "section_rYyGV8": {
+      "type": "section",
+      "disabled": true,
+      "custom_css": [
+        "section section--full-width color-scheme-1 {background: #f2f2f2;}"
+      ],
+      "name": "t:names.pull_quote",
+      "settings": {}
+    },
+    "home_hot_deals_UxTpt6": {
+      "type": "home-hot-deals",
+      "blocks": {
+        "deal_card_38CDXd": {
+          "type": "deal_card",
+          "settings": {
+            "image": "shopify://shop_images/60a36c0f312c4cb88bb7612ad7e583e8.avif",
+            "link": ""
+          }
+        },
+        "deal_card_wRXFbw": {
+          "type": "deal_card",
+          "settings": {
+            "image": "shopify://shop_images/60a36c0f312c4cb88bb7612ad7e583e8.avif",
+            "link": ""
+          }
+        },
+        "deal_card_L3H9aR": {
+          "type": "deal_card",
+          "settings": {
+            "image": "shopify://shop_images/60a36c0f312c4cb88bb7612ad7e583e8.avif",
+            "link": ""
+          }
+        },
+        "deal_card_6idM4N": {
+          "type": "deal_card",
+          "settings": {
+            "image": "shopify://shop_images/60a36c0f312c4cb88bb7612ad7e583e8.avif",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "deal_card_38CDXd",
+        "deal_card_wRXFbw",
+        "deal_card_L3H9aR",
+        "deal_card_6idM4N"
+      ],
+      "disabled": true,
+      "name": "Hot Deals Section",
+      "settings": {
+        "main_heading": "Hot Deals",
+        "sub_heading": "Exciting offers for more value"
+      }
+    },
+    "collection_products_QAmqam": {
+      "type": "collection-products",
+      "custom_css": [
+        ".collection-row {padding: 10px 25px;}",
+        ".collection-card {padding: 10px 25px; border-radius: 10px;}",
+        ".collection-card.active {background: #2e2f81; color: #fff; box-shadow: 3px 3px 0 #eee;}",
+        ".collection-card img {object-fit: contain; border: none; width: 100%; margin: 0px auto 0; background: #ebebeb; margin-bottom: 5px; border-radius: 10px;}",
+        ".product-item p {text-align: left;}",
+        ".products-grid .product-item {}",
+        ".products-grid {gap: 10px;}",
+        "@media screen and (min-width: 1px) and (max-width: 768px) {.products-grid {grid-template-columns: repeat(2, 1fr); }}"
+      ],
+      "name": "Collection Products Grid",
+      "settings": {
+        "section_title": "Discover Our Products",
+        "show_marquee": true,
+        "marquee_label": "Today's Top Sellers",
+        "marquee_speed": 50,
+        "marquee_count": 5,
+        "marquee_tag": "",
+        "collection_1": "certified-refurbished-iphones",
+        "collection_2": "macbook",
+        "collection_3": "certified-refurbished-ipads",
+        "collection_4": "air-pods",
+        "collection_5": "wearables-1",
+        "collection_6": ""
+      }
+    },
+    "custom_liquid_HicgWV": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {}
+    },
+    "instant_wm_xw_wo_xvhf_gp_mk_xf_bgB7RQ": {
+      "type": "affiliate",
+      "custom_css": [
+        ".__instant.iWMXwWoXvhfGpMkXF .instant-image.instant-image__main {}"
+      ],
+      "name": "Affliate",
+      "settings": {
+        "text_6codFH3B7wwIiKQ9": "",
+        "text_biUylMtvULcqpBBY": "<h3>As seen on</h3>",
+        "text_bxySYnnoju2EbW9m": "",
+        "image_WLBpE27twEyltYqo": "shopify://shop_images/68296-business-media-company-inc42-startup-marketing_1.png",
+        "url_WLBpE27twEyltYqo": "https://www.linkedin.com/posts/inc42_grest-techdisruption-startupsuccess-activity-7274452204881633280-sSzt?utm_source=share&utm_medium=member_desktop",
+        "image_lZ2TXlhVrgQ2NCe9": "shopify://shop_images/Hindustan_Times_logo.svg_1.png",
+        "url_lZ2TXlhVrgQ2NCe9": "https://www.hindustantimes.com/business/refurbished-tech-mkt-booms-as-gadgets-get-expensive-101734169191704-amp.html",
+        "image_kYOcdb3n6HBeu1sZ": "shopify://shop_images/YourStory-Logo-Vector.svg-_1.png",
+        "url_kYOcdb3n6HBeu1sZ": "https://yourstory.com/2025/01/grest-wants-to-show-refurbished-phones-can-be-as-good-as-new",
+        "image_SrwLAStYilFoToQh": "shopify://shop_images/et-logo4px_1.png",
+        "url_SrwLAStYilFoToQh": "https://economictimes.indiatimes.com/industry/cons-products/electronics/second-hand-becomes-first-choice-as-indians-go-bargain-hunting-for-5g-devices/articleshow/117610233.cms?from=mdr",
+        "image_1hKmCjPdwWFHDE98": "shopify://shop_images/Screenshot_2026-03-10_at_3.26.15_PM_1.png",
+        "url_1hKmCjPdwWFHDE98": "https://www.business-standard.com/amp/companies/news/refurbished-smartphone-sellers-record-strong-growth-for-premium-devices-124092600982_1.html",
+        "url_OU2MHCE6tNPxVomr": "",
+        "url_u9ASe7iK1G5H4i0P": "",
+        "url_pwsMQybgGXFc7Fbi": "",
+        "url_2Jq6SnJrC5OMPP0v": "",
+        "url_wobBmO6VJ8PruGWi": "",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "videobanner_wyLtrq": {
+      "type": "videobanner",
+      "name": "mobiVideo banner",
+      "settings": {
+        "top_heading": "What are our refurbished phones?",
+        "top_heading_color": "#000000",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/1fe81473d5874b548088b95c3e1af7b6.webm",
+        "video_height": 600,
+        "video_height_mobile": 300,
+        "overlay_heading": "",
+        "overlay_paragraph": "",
+        "text_color": "#ffffff",
+        "overlay_paragraph_color": "#ffffff",
+        "button_text": "",
+        "button_url": ""
+      }
+    },
+    "instant_f9m_did8_so_el_y4lb_h_7etP66": {
+      "type": "experience",
+      "disabled": true,
+      "custom_css": [],
+      "name": "Experience",
+      "settings": {
+        "text_q9jUIT8XvzEf1wI6": "<p>The Grest</p>",
+        "text_vG8HmSaR01Wsm0Qe": "<p>Experience</p>",
+        "text_8DrdfhNKaDS8U3ib": "<p>50+ Quality Checks</p><p>12 Month Warranty*</p><p>7-days, hassle-free replacement</p><p>Flexible payment options<br/></p>",
+        "text_LGFqL9mQgV4VXPtr": "<p></p><p></p><p>Trusted by 2 lakh+ Customers, pan-India</p>",
+        "text_GP8mos4rvsRLQZoN": "<h3>Each device is backed by a peace of mind 12 Month Warranty*</h3>",
+        "url_LRsGMIIBNJ7cc26a": "",
+        "text_U9xLAXVAdku0gr7N": "<p>Know More</p>",
+        "text_2tWCYqrJRf07hQIQ": "<h3>Each device undergoes rigorous 50+ quality checks</h3>",
+        "url_Q9LiRaOHpUyfxBhr": "",
+        "text_iX1p4gYQ0FQ3vHlk": "<p>Know More</p>",
+        "text_LbLtEuK5f1sfklVd": "<p>Each device is certified  using a military standard data sanitisation process</p>",
+        "url_XzNfqdddyutAKQ6b": "",
+        "text_lBaQW4YMl2AT5O8M": "<p>Book a free call</p>",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "home_blog_j476MC": {
+      "type": "home-blog",
+      "name": "Recent News",
+      "settings": {
+        "blog": ""
+      }
+    },
+    "instant_d_cmsghzf_kh9_rl_rjb_dgKqVj": {
+      "type": "planet-two-panel-fade",
+      "blocks": {
+        "panel_one_kTBcDM": {
+          "type": "panel_one",
+          "settings": {
+            "tree_image": "shopify://shop_images/background-removed.png",
+            "main_heading": "<p>1,20,000+</p><p>Devices Given a</p><p>Second Life.</p>",
+            "main_subheading": "",
+            "card_heading_1": "<p><strong>7,20,000 m²</strong></p>",
+            "card_text_1": "<p>of Land Preserved</p>",
+            "card_subtext_1": "<p>Mining for one new phone destroys nearly 15 m² of land. We stop that cycle.</p>",
+            "card_icon_1": "shopify://shop_images/Mark_Generation_23.webp",
+            "card_heading_2": "<p><strong>56,00,00,000</strong></p>",
+            "card_text_2": "<p>Litres of Water Saved</p>",
+            "card_subtext_2": "<p>Around 11 tonnes of water go into producing a single new device. With Grest</p>",
+            "card_icon_2": "shopify://shop_images/Image_2.webp",
+            "card_heading_3": "<p><strong>38,00,00 Kgs of CO₂</strong></p>",
+            "card_text_3": "<p>Emissions Avoided</p>",
+            "card_subtext_3": "<p>Each new phone releases 75 kg of CO₂ into the air. We cut that impact.</p>",
+            "card_icon_3": "shopify://shop_images/Image_3_1.webp"
+          }
+        },
+        "panel_two_DTAaTx": {
+          "type": "panel_two",
+          "settings": {
+            "heading": "<p><strong>Powers the planet</strong></p>",
+            "description": "<p>Buy your next phone from Grest and become an environment champion. Did you know, 80% of a phone’s lifetime carbon footprint comes from production than daily use.</p>",
+            "button_label": "View More",
+            "button_link": "",
+            "image": "shopify://shop_images/Image_2_2_2_1.png",
+            "image_text": "<p><strong>Restore </strong></p><p>the Earth</p>"
+          }
+        }
+      },
+      "block_order": [
+        "panel_one_kTBcDM",
+        "panel_two_DTAaTx"
+      ],
+      "name": "planet",
+      "settings": {}
+    },
+    "1775219164f19013b3": {
+      "type": "_blocks",
+      "blocks": {
+        "appio_google_reviews_grid2_iQPyig": {
+          "type": "shopify://apps/appio-google-reviews/blocks/grid2/25437a0d-2feb-4f5f-b07d-e313afa21656",
+          "settings": {
+            "title_type": "h2",
+            "show_business_summary": true,
+            "show_business_summary_rating": true,
+            "show_business_summary_total_review": true,
+            "show_business_summary_summary_rating": true,
+            "business_summary_background": "rgba(0,0,0,0)",
+            "business_summary_color": "#3a454f",
+            "card_background_color": "#f8f8f8",
+            "card_text_color": "#747171",
+            "star_color": "#fbbc05",
+            "max_line_review_content": 4,
+            "review_per_page_mobile": "100",
+            "show_reviewer_avatar": true,
+            "show_reviewer_name_detail": true,
+            "show_review_date": true,
+            "show_verified_badge": true,
+            "show_review_photos": true,
+            "show_leave_review_button": true,
+            "button_color": "#ffffff",
+            "button_background": "#4285f4"
+          }
+        }
+      },
+      "block_order": [
+        "appio_google_reviews_grid2_iQPyig"
+      ],
+      "custom_css": [
+        ".agrs__widget-title {color: black;}"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 50,
+        "padding-block-end": 0
+      }
+    },
+    "video_shorts_eURnDJ": {
+      "type": "video-shorts",
+      "disabled": true,
+      "custom_css": [
+        ".saleassist-video-shorts-root-container {width: 1200px; margin: 30px auto;}",
+        "@media screen and (max-width: 1100px) and (min-width: 1px) {.saleassist-video-shorts-root-container {width: 100%; }}"
+      ],
+      "name": "SaleAssist Video Shorts",
+      "settings": {
+        "widget_id": "0a88bda5-1edb-4e05-9efa-1eba1096df5d",
+        "width": "225px",
+        "height": "400px",
+        "border_radius": "rounded"
+      }
+    },
+    "media_with_content_fcMpAV": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/planet_d31f8a12-91a6-4fa1-a412-3e2a3678f82b.png",
+            "link": "",
+            "video_loop": true,
+            "video_autoplay": false,
+            "image_position": "contain",
+            "video_position": "cover"
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 24
+          },
+          "blocks": {
+            "text_WDKedi": {
+              "type": "text",
+              "name": "t:names.caption",
+              "settings": {
+                "text": "<p>What you save</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-accent--family)",
+                "font_size": "1.25rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "group_gTCLAE": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_3HWQbn": {
+                  "type": "text",
+                  "name": "t:names.heading",
+                  "settings": {
+                    "text": "<p>Powers the planet</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_m6Gre6": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Buy your next phone from Grest and become an environment champion. Did you know, 80% of a phone’s lifetime carbon footprint comes from production rather than daily use.</p>",
+                    "width": "fit-content",
+                    "max_width": "narrow",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_3HWQbn",
+                "text_m6Gre6"
+              ]
+            },
+            "button_Vpkba3": {
+              "type": "button",
+              "settings": {
+                "label": "Know More",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button-custom",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.color1 }}",
+                "custom_button_border": "{{ settings.color_palette.color9 }}",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_WDKedi",
+            "group_gTCLAE",
+            "button_Vpkba3"
+          ]
+        }
+      },
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:names.editorial",
+      "settings": {
+        "media_position": "right",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "section_width": "page-width",
+        "extend_media": false,
+        "background_color": "{{ settings.color_palette.color8 }}",
+        "padding-block-start": 20,
+        "padding-block-end": 20
+      }
+    },
+    "trending_pWHkNk": {
+      "type": "trending",
+      "blocks": {
+        "video_card_zjWhkK": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Premium Apple Deals! - VEED Export.mp4",
+            "views_count": "4.7K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_Dw6Ncn": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Nikhil grest 3 reel final.mp4",
+            "views_count": "4.1K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_arpfTK": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Grest Reel 2_9.mp4",
+            "views_count": "2.3K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_wmtam7": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Grest reel 1_7.mp4",
+            "views_count": "1.5K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_xA4Ypf": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Grest 4_6.mp4",
+            "views_count": "1.4K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_JGJE7d": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/What’s up New Delhi .mp4",
+            "views_count": "1.2K",
+            "title": "",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_zjWhkK",
+        "video_card_Dw6Ncn",
+        "video_card_arpfTK",
+        "video_card_wmtam7",
+        "video_card_xA4Ypf",
+        "video_card_JGJE7d"
+      ],
+      "name": "Video Reel Carousel",
+      "settings": {
+        "title": "Our Reels",
+        "subtitle": "",
+        "background_color": "#ffffff",
+        "title_color": "#111111",
+        "subtitle_color": "#888888",
+        "accent_color": "#111111",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "instant_6tqu_lvk7o_cq_v7154_htCTFN",
+    "home_main_banner_C9WC7h",
+    "timer_KnLBfa",
+    "slideshow_Twp8pN",
+    "announcement_marquee_3iYWCW",
+    "value_props_JmUeJT",
+    "section_rYyGV8",
+    "home_hot_deals_UxTpt6",
+    "collection_products_QAmqam",
+    "custom_liquid_HicgWV",
+    "instant_wm_xw_wo_xvhf_gp_mk_xf_bgB7RQ",
+    "videobanner_wyLtrq",
+    "instant_f9m_did8_so_el_y4lb_h_7etP66",
+    "home_blog_j476MC",
+    "instant_d_cmsghzf_kh9_rl_rjb_dgKqVj",
+    "1775219164f19013b3",
+    "video_shorts_eURnDJ",
+    "media_with_content_fcMpAV",
+    "trending_pWHkNk"
+  ]
+}

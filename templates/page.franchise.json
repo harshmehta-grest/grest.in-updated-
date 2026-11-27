@@ -1,0 +1,121 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "franchise_JBVncg": {
+      "type": "franchise",
+      "blocks": {
+        "stat_DtDQTN": {
+          "type": "stat",
+          "settings": {
+            "icon": "store",
+            "icon_image": "shopify://shop_images/Stores_bc5aef5d-98a9-4486-b723-e537bf7103bf.png",
+            "extra": "",
+            "value": "6+",
+            "title": "Stores",
+            "label": "Across Delhi NCR"
+          }
+        },
+        "stat_zJ9WDx": {
+          "type": "stat",
+          "settings": {
+            "icon": "people",
+            "icon_image": "shopify://shop_images/Customers_6906ff23-9ba8-4504-a146-f0905e8cb4b6.png",
+            "extra": "",
+            "value": "2 Lakh+",
+            "title": "Happy",
+            "label": "Customers"
+          }
+        },
+        "stat_m4V6AB": {
+          "type": "stat",
+          "settings": {
+            "icon": "hands",
+            "icon_image": "shopify://shop_images/Trust_0bf1f246-a032-4d12-9116-4ed2b15c4e4c.png",
+            "extra": "Since",
+            "value": "2018",
+            "title": "",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_DtDQTN",
+        "stat_zJ9WDx",
+        "stat_m4V6AB"
+      ],
+      "name": "Franchise Landing",
+      "settings": {
+        "hero_title_pre": "Bring",
+        "hero_title_highlight": "Grest",
+        "hero_title_post": "To Your City.",
+        "hero_lead": "An Opportunity to Collaborate with India's Top Emerging Re-Commerce Brand",
+        "hero_cta_text": "Apply Now",
+        "hero_image": "shopify://shop_images/Grest_Store_Image_20a06920-dc7f-45f2-a844-940de57452b8.jpg",
+        "form_title": "<p>START YOUR JOURNEY WITH<strong> GREST</strong></p>",
+        "form_sub": "Fill in your details and our team will connect with you",
+        "form_submit_text": "Apply Now",
+        "success_message": "Thanks for your application — our team will be in touch shortly.",
+        "contact_email": "Franchise@grest.in"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "franchise_JBVncg"
+  ]
+}

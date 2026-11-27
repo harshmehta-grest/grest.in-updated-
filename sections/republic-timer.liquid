@@ -1,0 +1,428 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Ephesis&display=swap" rel="stylesheet">
+{% style %}
+    /* ===== OUTER SECTION ===== */
+    .coming-soon-section {
+      position: relative;
+      width: 100%;
+    }
+
+    /* ===== BACKGROUND IMAGE ===== */
+    .coming-soon-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 6;
+      opacity:26%;
+      top:0%;
+    }
+
+    /* ===== CONTENT WRAPPER ===== */
+    .coming-soon-wrap {
+      position: relative;
+      z-index: 7;
+      text-align: center;
+      padding: 35px 20px 60px;
+      /* margin-top: -11%; */
+    }
+
+    /* ===== TITLE ===== */
+    .coming-soon-title {
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      font-family: "Berkshire Swash", cursive !important ;
+      background: linear-gradient(220.01deg, #1B743E 13.38%, #5E0A17 67.05%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top:0;
+      text-align:center;
+      }
+
+    /* ===== COUNTDOWN ===== */
+    .countdown-box {
+    display: inline-flex;
+    gap: 22px;
+    background-image: url('https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Rectangle_42430.png?v=1772289084');
+    background-size: auto;
+    background-position: center;
+    background-repeat: repeat;
+    padding: 14px 20px;
+    border-radius: 30px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    margin-bottom: 8%; }
+
+    @media (max-width: 768px) {
+      .celebrate {
+          font-size: 32px;
+          margin-top: 15%;
+      }
+    }
+    .countdown-item { /* background: #fff; */ border-radius: 10px; padding: 8px 14px; min-width: 70px; } .countdown-number { font-size: 48px; font-weight: 800; color: #B80F2C; line-height: 1; width: 80px; height: 65px; background: white; display: flex; justify-content: center; align-items: center; border-radius: 12px; } .countdown-label { font-size: 23px; font-weight: 400; color: white; margin-top: 4px; line-height:normal; }
+
+    .colon{ margin-top:-7px; color:white; border-radius:50%;font-size:58px }
+    /* ===== CORNER IMAGE ===== */
+    .countdown-corner-img { position: absolute; top: 86px; left: 27%; width: 203px; height: auto; z-index: 2; pointer-events: none; }
+    /* ===== EMI IMAGE ===== */
+    .emi-image-wrapper {
+      display: flex;
+      justify-content: center;
+      position: absolute;
+    }
+
+    .emi-image {
+      max-width: 760px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ===== GREEN BAR ===== */
+    .emi-green-bar-wrapper{
+        justify-content: center;
+      align-items: center;
+      display: flex;
+      position: relative;
+    }
+    .green-bar-wrapper {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 0 12px;
+      z-index:10;
+    }
+
+    .green-bar-image {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .celebrate{
+        font-family: 'Berkshire Swash', cursive !important;
+        font-weight: 400;
+        font-size: 55.6px;
+        line-height: 100%;
+        letter-spacing: 0%;
+        text-align: center;
+        width: 100%;
+        margin: 10% auto 0;
+
+        background: linear-gradient(
+            220deg,
+            #2E2F81 0%,
+            #CC285A 50%,
+            #DF4236 100%
+        );
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        background-clip: text;
+        color: transparent;
+    }
+    .imags{
+    display:flex;align-items:center;
+    position: absolute;
+        top: -25%;
+    }
+
+
+    .heart1{
+       width: auto;
+      height: 299px;
+      /* left: 1%; */
+      top: 3%;
+      position: absolute;
+      transform: rotate(-13deg);
+      z-index: 100;
+      /* box-shadow: -4px 7px 19px 0px #F17285;*/
+
+    }
+    .heart2{
+      width: auto;
+      height: 24rem;
+      position: absolute;
+      left: 2%;
+      transform: rotate(23deg);
+      /* box-shadow: -4px 7px 19px 0px #F17285; */
+      top: -7%;
+      z-index: 200;
+
+    }
+
+
+    .imge1, .imge2, .imge3{
+        height:220px; width:731px;
+    }
+
+    .flow1{
+    width:auto;
+    height:380px;
+    position:absolute;
+    right:10%;
+    bottom:29%;
+    z-index:99;
+    }
+    .flow2{
+    width:129px;
+    height:248px;
+        bottom: 36%;
+        right: 20%;
+        position: absolute;
+        transform: rotate(21deg);
+    }
+    .flow3{
+    width:130px;
+    height:132px;
+    right: 12%;
+        position: absolute;
+        bottom: 61%;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+
+      .coming-soon-wrap {
+        margin-top: 0;
+        padding: 0px 8px 40px;
+      }
+
+      .coming-soon-title {
+        font-size: 22px;
+      }
+
+      .countdown-number {
+        font-size: 32px;
+        width: 55px;
+        height: 55px;
+      }
+
+      .countdown-label {
+        font-size: 14px;
+      }
+
+      .colon {
+        /* font-size: 22px; */
+      }
+      .heart3, .heart2, .heart1, .flow1, .flow2, .flow3{
+        display:none;
+      }
+
+      .countdown-corner-img {
+        width: 140px;
+        top: 48px;
+        left: -16px;
+      }
+
+      .emi-image {
+        max-width: 485px;
+      }
+      .countdown-box{
+        padding:6px 20px;
+        gap:10px;
+        margin-bottom:13%;
+      }
+      .emi-image-wrapper{
+    top:35.5%;
+    left:0;
+      }
+      .imge2, .imge3{
+        display:none;
+      }
+      .celebrate{
+        width:100%;
+        font-size:30px;
+        margin-top:15%;
+      }
+      .imags{
+        top:-10%;
+      }
+
+    .imge1{
+        height:110px;
+    }
+    .coming-soon-bg-img{
+        height:80%;
+    }
+    }
+    .bf-gift{ position:absolute; pointer-events:none; z-index:3; height:auto; }
+    .bf-gift--tl{ left:3%; top:3%; width:128px; transform:rotate(-6deg); }
+    .bf-gift--tr{ right:1%; top:46%; width:140px; transform:rotate(8deg); }
+    .bf-gift--bl{ left:3%; bottom:9%; width:122px; transform:rotate(-7deg); }
+    @media (max-width:768px){
+      .bf-gift--tl{ width:56px; left:1%; }
+      .bf-gift--tr{ width:74px; right:0; top:40%; }
+      .bf-gift--bl{ width:62px; left:2%; }
+    }
+    /* Black Friday heading — Figma SF Pro Bold, uppercase (not cursive) */
+    .celebrate-bf{
+      font-family:-apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif !important;
+      font-weight:700 !important;
+      text-transform:uppercase !important;
+      letter-spacing:.5px;
+    }
+    /* Black Friday "Valid Till" countdown — exact Figma spec (node 1:367) */
+    .cs-bf .coming-soon-title{ font-family:"Spline Sans",sans-serif !important; font-weight:700 !important; font-size:30px; }
+    .cs-bf .countdown-box{ background:linear-gradient(180deg,#140e1d 13%,#083071 107%) !important; border-radius:31px !important; box-shadow:3px 7px 7px rgba(88,83,84,.28); padding:16px 26px; }
+    .cs-bf .countdown-number{ color:#141414 !important; background:#fff; border-radius:13px; box-shadow:3.4px 3.4px 0 #3181ff; width:88px; height:74px; font-size:48px; }
+    .cs-bf .countdown-label{ color:#fff; font-weight:600; }
+    .cs-bf .colon{ color:#fff; }
+    /* Gold star clusters — Figma new addition (3822 right-upper, 3821 left-mid) */
+    .bf-star{ position:absolute; pointer-events:none; z-index:2; height:auto; }
+    .bf-star--tr{ right:2%; top:2%; width:175px; }
+    .bf-star--lm{ left:7%; top:56%; width:112px; }
+    @media (max-width:768px){ .bf-star--tr{ width:96px; } .bf-star--lm{ width:66px; left:3%; } }
+
+    /* Black Friday countdown — fit on phones (prevents horizontal overflow) */
+    @media (max-width:768px){
+      .coming-soon-section{ overflow-x:hidden; }
+      .cs-bf .coming-soon-title{ font-size:22px; }
+      .cs-bf .countdown-box{ padding:10px 14px; gap:8px; max-width:100%; }
+      .cs-bf .countdown-item{ min-width:0; padding:4px 6px; }
+      .cs-bf .countdown-number{ width:58px; height:58px; font-size:30px; }
+      .cs-bf .countdown-label{ font-size:13px; }
+      .cs-bf .colon{ font-size:34px; margin-top:-4px; }
+    }
+    @media (max-width:400px){
+      .cs-bf .countdown-box{ gap:5px; padding:8px 10px; }
+      .cs-bf .countdown-number{ width:48px; height:50px; font-size:24px; }
+      .cs-bf .countdown-label{ font-size:11px; }
+      .cs-bf .colon{ font-size:26px; }
+    }
+{% endstyle %}
+
+<div class="coming-soon-section{% if section.settings.show_gifts %} cs-bf{% endif %}">
+  <img src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/image_3415.png?v=1772293893" class="heart1">
+  <img src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/image_3416.png?v=1772293894" class="heart2">
+  {% if section.settings.show_gifts %}
+    <img src="{{ 'bf-gift-box.png' | asset_url }}" class="bf-gift bf-gift--tr" alt="" loading="lazy">
+    <img src="{{ 'bf-gift-box.png' | asset_url }}" class="bf-gift bf-gift--tl" alt="" loading="lazy">
+    <img src="{{ 'bf-shopping-bag.png' | asset_url }}" class="bf-gift bf-gift--bl" alt="" loading="lazy">
+    <img src="{{ 'bf-stars.png' | asset_url }}" class="bf-star bf-star--tr" alt="" loading="lazy">
+    <img src="{{ 'bf-stars.png' | asset_url }}" class="bf-star bf-star--lm" alt="" loading="lazy">
+  {% endif %}
+
+  {% if section.settings.bg_image %}
+    <img
+      src="{{ section.settings.bg_image | image_url: width: 2000 }}"
+      alt=""
+      class="coming-soon-bg-img"
+      loading="lazy"
+    >
+  {% endif %}
+
+  {% comment %}
+    <div class="imags">
+      <img src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/fin.png?v=1768898635" style="" class="imge1">
+      <img src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/fin.png?v=1768898635" style="height:220px; width:731px;" class="imge2">
+      <img src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/fin.png?v=1768898635" style="height:220px; width:731px;" class="imge3">
+    </div>
+  {% endcomment %}
+  <div class="coming-soon-wrap">
+    <div class="coming-soon-title">
+      {{ section.settings.title }}
+    </div>
+
+    <div class="countdown-box" data-countdown="{{ section.settings.launch_date }}">
+      {% if section.settings.countdown_corner_image %}
+        <img
+          src="{{ section.settings.countdown_corner_image | image_url: width: 300 }}"
+          alt=""
+          class="countdown-corner-img"
+        >
+      {% endif %}
+
+      <div class="countdown-item">
+        <div class="countdown-number" data-days>00</div>
+        <div class="countdown-label">Days</div>
+      </div>
+
+      <div class="colon">:</div>
+
+      <div class="countdown-item">
+        <div class="countdown-number" data-hours>00</div>
+        <div class="countdown-label">Hours</div>
+      </div>
+
+      <div class="colon">:</div>
+
+      <div class="countdown-item">
+        <div class="countdown-number" data-minutes>00</div>
+        <div class="countdown-label">Minutes</div>
+      </div>
+    </div>
+
+    <img src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Rectangle_42591.png?v=1772293894" class="flow1">
+    {% if section.settings.show_gifts %}
+      {% render 'bf-trust' %}
+    {% else %}
+    <div class="emi-green-bar-wrapper">
+      {% if section.settings.emi_pill_image %}
+        <div class="emi-image-wrapper">
+          <img
+            src="{{ section.settings.emi_pill_image | image_url: width: 800 }}"
+            alt="Card Less EMI"
+            class="emi-image"
+          >
+        </div>
+      {% endif %}
+
+      {% if section.settings.green_bar_image %}
+        <div class="green-bar-wrapper">
+          <img
+            src="{{ section.settings.green_bar_image | image_url: width: 1600 }}"
+            alt="Benefits"
+            class="green-bar-image"
+          >
+        </div>
+      {% endif %}
+    </div>
+    {% endif %}
+    <h1 class="celebrate{% if section.settings.show_gifts %} celebrate-bf{% endif %}" style="padding: 0 clamp(16px, 6vw, 120px)">{% if section.settings.show_gifts %}{{ section.settings.celebrate_text | replace: ', ', ',<br>' }}{% else %}{{ section.settings.celebrate_text | default: 'Celebrate Holi with Grest — where every purchase feels like a celebration' }}{% endif %}</h1>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const box = document.querySelector('[data-countdown]');
+    if (!box) return;
+
+    const target = new Date(box.dataset.countdown).getTime();
+
+    function tick() {
+      const now = new Date().getTime();
+      const diff = target - now;
+      if (diff <= 0) return;
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+
+      box.querySelector('[data-days]').textContent = String(d).padStart(2, '0');
+      box.querySelector('[data-hours]').textContent = String(h).padStart(2, '0');
+      box.querySelector('[data-minutes]').textContent = String(m).padStart(2, '0');
+    }
+
+    tick();
+    setInterval(tick, 60000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Coming Soon Republic",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+    { "type": "image_picker", "id": "countdown_corner_image", "label": "Countdown corner image" },
+    { "type": "image_picker", "id": "emi_pill_image", "label": "EMI image" },
+    { "type": "image_picker", "id": "green_bar_image", "label": "Green bar image" },
+    { "type": "text", "id": "title", "label": "Title", "default": "COMING SOON" },
+    { "type": "text", "id": "launch_date", "label": "Launch date (YYYY-MM-DD HH:MM)", "default": "2025-01-01 00:00" },
+    { "type": "text", "id": "celebrate_text", "label": "Celebrate heading", "default": "Celebrate Holi with Grest — where every purchase feels like a celebration" },
+    { "type": "checkbox", "id": "show_gifts", "label": "Show gift/bag decorations", "default": false }
+  ],
+  "presets": [{ "name": "Coming Soon Countdown republic" }]
+}
+{% endschema %}

@@ -1,0 +1,234 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "laxmi_nagar_rqkWce": {
+      "type": "laxmi-nagar",
+      "blocks": {
+        "model_card_bLNBK4": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/Frame_28_7595c782-a19f-4c97-ab2f-74b5b28239a0.png",
+            "model_name": "iPhone 17 Pro",
+            "model_price": "From ₹111,099",
+            "model_badge": "Best Value",
+            "model_link": "shopify://products/iphone-17-pro-1"
+          }
+        },
+        "model_card_JNkrJ9": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/Frame_17_78288c8d-0a98-41bb-88bc-13eb8b5aeea8.png",
+            "model_name": "iPhone 17",
+            "model_price": "From ₹71,999",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-17"
+          }
+        },
+        "model_card_mWmBeb": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/16.webp",
+            "model_name": "iPhone 16",
+            "model_price": "From ₹52,399",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-16"
+          }
+        },
+        "model_card_pVD8Dr": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/15.webp",
+            "model_name": "iPhone 15",
+            "model_price": "From ₹43,099",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-15"
+          }
+        },
+        "model_card_TwerJ3": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/14.webp",
+            "model_name": "iPhone 14",
+            "model_price": "From ₹31,799",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-14"
+          }
+        },
+        "model_card_YKkDE3": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/13.webp",
+            "model_name": "iPhone 13",
+            "model_price": "From ₹27,699",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-13"
+          }
+        },
+        "local_section_card_modal_XDKc4P": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/15.webp",
+            "local_section_card_modal_name": "Parents Go To Pick",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/parents-go-to-pick"
+          }
+        },
+        "local_section_card_modal_EGrtG3": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/16_pro.webp",
+            "local_section_card_modal_name": "Best Selling Products",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/best-selling-products"
+          }
+        },
+        "local_section_card_modal_bK84z7": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/Frame_24_37dbae45-5e72-4402-88a5-7d7a6c11f6b9.png",
+            "local_section_card_modal_name": "Consumer's Choice",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/consumers-choice"
+          }
+        },
+        "local_section_card_modal_6pXcbA": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/Frame_29_fbf7a30b-e8d1-4b91-905c-dd0f8a3de6a8.png",
+            "local_section_card_modal_name": "Built For Creators",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/built-for-creators"
+          }
+        },
+        "local_section_card_modal_i7wi8r": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/13.webp",
+            "local_section_card_modal_name": "iPhone 13",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/iphone-13"
+          }
+        },
+        "local_section_card_modal_JJfWbA": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/14.webp",
+            "local_section_card_modal_name": "iPhone 14",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/iphone-14"
+          }
+        },
+        "local_section_card_modal_rtBThR": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/Frame_12_7198ef12-104e-404a-aa14-856e139e178e.png",
+            "local_section_card_modal_name": "iPhone 12",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/iphone-12-refurbished"
+          }
+        },
+        "local_section_card_modal_LzjprG": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/Frame_1_11_4a2c9292-dae8-4e49-a95c-036b83411948.png",
+            "local_section_card_modal_name": "iPhone 11",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/refurbished-apple-iphone-11"
+          }
+        }
+      },
+      "block_order": [
+        "model_card_bLNBK4",
+        "model_card_JNkrJ9",
+        "model_card_mWmBeb",
+        "model_card_pVD8Dr",
+        "model_card_TwerJ3",
+        "model_card_YKkDE3",
+        "local_section_card_modal_XDKc4P",
+        "local_section_card_modal_EGrtG3",
+        "local_section_card_modal_bK84z7",
+        "local_section_card_modal_6pXcbA",
+        "local_section_card_modal_i7wi8r",
+        "local_section_card_modal_JJfWbA",
+        "local_section_card_modal_rtBThR",
+        "local_section_card_modal_LzjprG"
+      ],
+      "name": "Grest Laxmi Nagar Store",
+      "settings": {
+        "seo_title": "Buy Refurbished iPhone in Laxmi Nagar Delhi | Grest Store",
+        "seo_description": "Buy refurbished iPhones in Laxmi Nagar, East Delhi with warranty & 50+ quality checks. Visit Grest store for instant pickup near Laxmi Nagar Metro.",
+        "hero_image": "shopify://shop_images/Image_1_4_2.png",
+        "local_section_image": "shopify://shop_images/WhatsApp_Image_2026-05-18_at_17.07.07.jpg",
+        "hero_heading": "Buy Certified Refurbished iPhones in Laxmi Nagar, Delhi",
+        "hero_subtitle": "Premium refurbished iPhones with 50+ quality checks, battery health assurance & up to\n12-month warranty, now available for instant pickup at Laxmi Nagar, East Delhi.",
+        "store_address": "A-138/3, Gali No.3, Main, Vikas Marg, Shakarpur, New Delhi, Delhi 110092",
+        "store_phone": "+91 9667773139",
+        "store_hours": "Mon - Sun: 10:00 AM - 9:00 PM",
+        "nearest_metro": "Laxmi Nagar Metro Station (Blue Line)",
+        "store_lat": "28.6329",
+        "store_lng": "77.2777",
+        "google_maps_embed": "https://www.google.com/maps?q=J7JJ%2BV4%20New%20Delhi%2C%20Delhi&output=embed",
+        "whatsapp_number": "919311146778"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    }
+  },
+  "order": [
+    "laxmi_nagar_rqkWce",
+    "main"
+  ]
+}

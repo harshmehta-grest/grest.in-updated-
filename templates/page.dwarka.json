@@ -1,0 +1,196 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "dwarka_page_AyPEKN": {
+      "type": "dwarka-page",
+      "blocks": {
+        "local_section_card_modal_xjAqtw": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/16_pro.webp",
+            "local_section_card_modal_name": "Best Selling Products",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/best-selling-products",
+            "local_section_card_modal_button_text": "Buy Now"
+          }
+        },
+        "local_section_card_modal_ffNdqV": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/15.webp",
+            "local_section_card_modal_name": "Consumer's Choice",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/consumers-choice",
+            "local_section_card_modal_button_text": "Buy Now"
+          }
+        },
+        "local_section_card_modal_tcMY66": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/13.webp",
+            "local_section_card_modal_name": "Beginner Friendly",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/beginner-friendly",
+            "local_section_card_modal_button_text": "Buy Now"
+          }
+        },
+        "local_section_card_modal_rw9KEJ": {
+          "type": "local_section_card_modal",
+          "settings": {
+            "local_section_card_modal_image": "shopify://shop_images/Frame_28_7595c782-a19f-4c97-ab2f-74b5b28239a0.png",
+            "local_section_card_modal_name": "Built For Creators",
+            "local_section_card_modal_badge": "Best Value",
+            "local_section_card_modal_link": "shopify://collections/built-for-creators",
+            "local_section_card_modal_button_text": "Buy Now"
+          }
+        },
+        "model_card_GFRqKr": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/Frame_28_7595c782-a19f-4c97-ab2f-74b5b28239a0.png",
+            "model_name": "iPhone 17",
+            "model_price": "From ₹55,199",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-17"
+          }
+        },
+        "model_card_PKqXRq": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/16_pro.webp",
+            "model_name": "iPhone 16",
+            "model_price": "From ₹53,199",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-16"
+          }
+        },
+        "model_card_eWMePN": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/15.webp",
+            "model_name": "iPhone 15",
+            "model_price": "From ₹43,199",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-15"
+          }
+        },
+        "model_card_eUwJGm": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/14.webp",
+            "model_name": "iPhone 14",
+            "model_price": "From ₹32,099",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-14"
+          }
+        },
+        "model_card_xFhRRR": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/13.webp",
+            "model_name": "iPhone 13",
+            "model_price": "From ₹28,199",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-13"
+          }
+        },
+        "model_card_wyinWY": {
+          "type": "model_card",
+          "settings": {
+            "model_image": "shopify://shop_images/Frame_29aa294b-7222-4b91-966e-5c697cce1a5b.png",
+            "model_name": "iPhone 12",
+            "model_price": "From ₹19,299",
+            "model_badge": "Best Value",
+            "model_link": "shopify://collections/iphone-12-refurbished"
+          }
+        }
+      },
+      "block_order": [
+        "local_section_card_modal_xjAqtw",
+        "local_section_card_modal_ffNdqV",
+        "local_section_card_modal_tcMY66",
+        "local_section_card_modal_rw9KEJ",
+        "model_card_GFRqKr",
+        "model_card_PKqXRq",
+        "model_card_eWMePN",
+        "model_card_eUwJGm",
+        "model_card_xFhRRR",
+        "model_card_wyinWY"
+      ],
+      "name": "Grest Dwarka Landing Page",
+      "settings": {
+        "hero_image": "shopify://shop_images/Image_1_4_2.png",
+        "local_section_image": "shopify://shop_images/IMG_4296_JPG.jpg",
+        "hero_heading": "Buy Certified Refurbished iPhones in Delhi",
+        "hero_subtitle": "Buy premium refurbished iPhones in Delhi with 50+ quality checks, battery health assurance, EMI options, and 6–12 month warranty from Grest.",
+        "store_address": "Ground Floor, Ramphal Chowk, Shop No. 404/1, Sector 7, Dwarka, Delhi - 110045",
+        "store_phone": "+91 9289991882",
+        "store_hours": "Mon - Sun: 10:00 AM - 9:00 PM",
+        "nearest_metro": "Dwarka Sector 7 Metro Station, Blue Line",
+        "store_lat": "28.590394761001047",
+        "store_lng": "77.04673145666007",
+        "google_maps_embed": "https://www.google.com/maps?q=H3PC%2B4F%20Dwarka%2C%20Delhi&output=embed",
+        "whatsapp_number": "919289991882"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "dwarka_page_AyPEKN"
+  ]
+}

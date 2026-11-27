@@ -1,0 +1,383 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .witb-root {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 769px) {
+    #shopify-section-{{ section.id }} .witb-root {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign preload = true
+  if section.location == 'footer'
+    assign preload = false
+  elsif section.location == 'template' and section.index > 2
+    assign preload = false
+  endif
+
+  assign loading = 'eager'
+  assign fetchpriority = 'auto'
+  if section.location == 'footer'
+    assign loading = 'lazy'
+  elsif section.location == 'header'
+    assign fetchpriority = 'high'
+  elsif section.location == 'template'
+    if section.index == 1
+      assign fetchpriority = 'high'
+    elsif section.index > 2
+      assign loading = 'lazy'
+    endif
+  endif
+-%}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+.witb-root { align-items: center; background: #fff; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; position: relative; }
+.witb-root *, .witb-root *::before, .witb-root *::after { box-sizing: border-box; margin: 0; }
+
+/* ── Heading ── */
+.witb-heading-wrap { align-items: flex-start; display: flex; flex-direction: row; justify-content: flex-start; margin: 20px 0 0; padding: 0 50px; position: relative; width: 1200px; max-width: 100%; }
+.witb-heading-inner { align-items: flex-start; display: flex; flex-direction: column; gap: 32px; justify-content: flex-start; max-width: 100%; width: 100%; }
+.witb-heading { color: #a30000; font-family: Inter, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.2; }
+.witb-heading * { color: inherit; font: inherit; }
+
+/* ── Main row: image left, items right ── */
+.witb-main-row { align-items: center; display: flex; flex-direction: row; justify-content: center; margin: 20px 0; padding: 0 50px; position: relative; width: 1200px; max-width: 100%; gap: 0; }
+
+/* Image column */
+.witb-img-col { align-items: flex-start; display: flex; flex-direction: column; gap: 32px; justify-content: flex-start; max-width: 100%; position: relative; width: auto; }
+.witb-main-img { border-radius: 20px; max-width: 100%; object-fit: cover; position: relative; width: 500px; display: block; }
+.witb-main-img img { width: 100%; height: auto; border-radius: 20px; object-fit: cover; display: block; }
+
+/* Badges floating card */
+.witb-badges-card { align-items: center; background: #fff; border: 1px solid #e2e2e2; border-radius: 15px; bottom: -32px; box-shadow: 5px 0 5px 0 rgba(0,0,0,0.1); display: flex; flex-direction: row; justify-content: center; gap: 32px; left: 10%; min-height: 80px; padding: 10px; position: absolute; width: 80%; }
+.witb-badge { align-items: center; display: flex; flex-basis: 0%; flex-direction: column; flex-grow: 1; flex-shrink: 1; justify-content: center; min-width: 0; position: relative; }
+.witb-badge img { max-width: 100%; object-fit: cover; width: auto; display: block; }
+.witb-badge__text { color: #000; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; text-align: center; max-width: 100%; }
+.witb-badge__text * { color: inherit; font: inherit; text-align: inherit; }
+
+/* Items list */
+.witb-items { align-items: flex-start; display: flex; flex-direction: column; gap: 14px; justify-content: flex-start; margin: 0 0 0 50px; max-width: 100%; position: relative; width: auto; }
+.witb-item__title { color: #000; font-family: Inter, sans-serif; font-size: 20px; font-weight: 700; max-width: 100%; }
+.witb-item__title * { color: inherit; font: inherit; }
+.witb-item__desc { color: #707070; font-family: Inter, sans-serif; font-size: 16px; max-width: 100%; }
+.witb-item__desc * { color: inherit; font: inherit; }
+
+/* ── Product details heading ── */
+.witb-specs-heading-wrap { align-items: flex-start; display: flex; flex-direction: row; gap: 32px; justify-content: flex-start; margin: 30px 0 10px; padding: 0 50px; position: relative; width: 1200px; max-width: 100%; }
+.witb-specs-heading { color: #a30000; font-family: Inter, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.2; max-width: 100%; }
+.witb-specs-heading * { color: inherit; font: inherit; }
+
+/* ── Spec rows ── */
+.witb-specs-wrap { align-items: flex-start; display: flex; flex-direction: row; justify-content: flex-start; margin: 20px 0 0; padding: 0 50px; position: relative; width: 1200px; max-width: 100%; }
+.witb-specs { align-items: flex-start; display: flex; flex-basis: 0%; flex-direction: column; flex-grow: 1; flex-shrink: 1; justify-content: flex-start; max-width: 100%; min-width: 0; padding: 0; position: relative; }
+.witb-spec-row { align-items: center; align-self: stretch; display: flex; flex-direction: row; justify-content: center; margin: 0; padding: 10px 0; position: relative; }
+.witb-spec-row--a { background: #f0f5fe; }
+.witb-spec-row--b { background: #f9fbff; }
+.witb-spec-label-wrap { align-items: flex-start; display: flex; flex-direction: column; gap: 32px; justify-content: flex-start; margin: 0 0 0 20px; max-width: 100%; position: relative; width: auto; }
+.witb-spec-label { color: #000; font-family: Inter, sans-serif; font-size: 20px; font-weight: 700; max-width: 100%; text-align: start; width: 200px; }
+.witb-spec-label * { color: inherit; font: inherit; }
+.witb-spec-val-wrap { align-items: flex-start; display: flex; flex-direction: column; flex: 1; gap: 14px; justify-content: flex-start; max-width: 100%; position: relative; }
+.witb-spec-val { color: #707070; font-family: Inter, sans-serif; font-size: 16px; max-width: 100%; text-align: start; }
+.witb-spec-val * { color: inherit; font: inherit; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .witb-heading-wrap { align-self: stretch; padding: 0 50px; width: auto; }
+  .witb-main-row { padding: 0 50px; width: auto; }
+  .witb-specs-heading-wrap { align-self: stretch; margin: 0 0 10px; padding: 50px 50px 10px; width: auto; }
+  .witb-specs-wrap { align-self: stretch; padding: 0 50px; width: auto; }
+  .witb-spec-row { align-self: stretch; width: auto; }
+}
+
+@media (max-width: 768px) {
+  .witb-main-row { flex-direction: column; }
+  .witb-img-col { align-self: stretch; width: auto; }
+  .witb-main-img { width: auto; }
+  .witb-items { align-self: stretch; margin: 80px 0 0; width: auto; }
+}
+
+@media (max-width: 575px) {
+  .witb-heading-wrap { align-self: stretch; padding: 0 10px; width: auto; }
+  .witb-heading-inner { flex: 1; min-width: 0; width: auto; }
+  .witb-main-row { flex-direction: column; margin: 20px 0 0; padding: 0 10px; width: auto; }
+  .witb-main-img { width: auto; }
+  .witb-items { align-self: stretch; margin: 80px 0; width: auto; }
+  .witb-specs-heading-wrap { align-self: stretch; padding: 30px 10px 10px; width: auto; }
+  .witb-specs-wrap { align-self: stretch; padding: 0 10px; width: auto; }
+  .witb-spec-row { flex-direction: column; flex-wrap: nowrap; margin: 0; padding: 10px; row-gap: 4px; width: auto; }
+  .witb-spec-label-wrap { align-self: stretch; margin: 0; width: auto; }
+  .witb-spec-label { width: auto; }
+  .witb-spec-val-wrap { align-self: stretch; flex-basis: auto; flex-grow: 0; width: auto; }
+}
+</style>
+
+<div class="witb-root">
+
+  <!-- ── Heading ── -->
+  <div class="witb-heading-wrap">
+    <div class="witb-heading-inner">
+      <div class="witb-heading">{{ section.settings.text_Cp8paIaQKjHdOjVR }}</div>
+    </div>
+  </div>
+
+  <!-- ── Main row ── -->
+  {%- liquid
+    assign collection_0lmpIfyftIbufKWq_handle = 'all-products'
+    assign collection_0lmpIfyftIbufKWq = collections[section.settings.collection_0lmpIfyftIbufKWq.handle] | default: collections[collection_0lmpIfyftIbufKWq_handle]
+  -%}
+  <div class="witb-main-row">
+
+    <!-- Image + floating badges -->
+    <div class="witb-img-col">
+      <div class="witb-main-img">
+        {%- if section.settings.image_YpARk6fhLUPcwDTZ and section.settings.image_YpARk6fhLUPcwDTZ != blank -%}
+          {{ section.settings.image_YpARk6fhLUPcwDTZ | image_url: width: 1280 | image_tag: alt: section.settings.image_YpARk6fhLUPcwDTZ.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+        {%- else -%}
+          <img
+            alt=""
+            src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/umjv6n19miYOUEBW/in-the-box.jpg?width=1280"
+            srcset="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/umjv6n19miYOUEBW/in-the-box.jpg?width=1080 1080w, https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/umjv6n19miYOUEBW/in-the-box.jpg?width=828 828w, https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/umjv6n19miYOUEBW/in-the-box.jpg?width=640 640w, https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/umjv6n19miYOUEBW/in-the-box.jpg?width=1280 1280w"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            width="1118" height="834"
+            fetchpriority="{{ fetchpriority }}" loading="{{ loading }}" decoding="async"
+          >
+        {%- endif -%}
+      </div>
+
+      <!-- Badges card -->
+      <div class="witb-badges-card">
+        <div class="witb-badge">
+          <div class="witb-badge__img">
+            {%- if section.settings.image_8A6zkGRmPETkkEGF and section.settings.image_8A6zkGRmPETkkEGF != blank -%}
+              {{ section.settings.image_8A6zkGRmPETkkEGF | image_url: width: 1280 | image_tag: alt: section.settings.image_8A6zkGRmPETkkEGF.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- else -%}
+              <img alt="" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/3AaF31GjuBLBU587/warrenty1.jpg?width=1280" width="59" height="33" fetchpriority="{{ fetchpriority }}" loading="{{ loading }}" decoding="async">
+            {%- endif -%}
+          </div>
+          <div class="witb-badge__text">{{ section.settings.text_4HXNBcGKZ2B9eU8e }}</div>
+        </div>
+
+        <div class="witb-badge">
+          <div class="witb-badge__img">
+            {%- if section.settings.image_BENerMBwkJvdMuRr and section.settings.image_BENerMBwkJvdMuRr != blank -%}
+              {{ section.settings.image_BENerMBwkJvdMuRr | image_url: width: 1280 | image_tag: alt: section.settings.image_BENerMBwkJvdMuRr.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- else -%}
+              <img alt="" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/XShWC6XhiyupMAfj/protect.jpg?width=1280" width="47" height="28" fetchpriority="{{ fetchpriority }}" loading="{{ loading }}" decoding="async">
+            {%- endif -%}
+          </div>
+          <div class="witb-badge__text">{{ section.settings.text_aHh3TFGyYfIhTPO9 }}</div>
+        </div>
+
+        <div class="witb-badge">
+          <div class="witb-badge__img">
+            {%- if section.settings.image_l2b6dcRY4i8j2tg9 and section.settings.image_l2b6dcRY4i8j2tg9 != blank -%}
+              {{ section.settings.image_l2b6dcRY4i8j2tg9 | image_url: width: 1280 | image_tag: alt: section.settings.image_l2b6dcRY4i8j2tg9.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- else -%}
+              <img alt="" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/oMO71fGSDwweZ0mf/delivery.jpg?width=1280" width="31" height="22" fetchpriority="{{ fetchpriority }}" loading="{{ loading }}" decoding="async">
+            {%- endif -%}
+          </div>
+          <div class="witb-badge__text">{{ section.settings.text_1qUinDhf9m6P6OQC }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Items list -->
+    {%- liquid
+      assign product_oUSwchnfMdRV3Rjm_handle = 'iphone-16'
+      assign product_oUSwchnfMdRV3Rjm = section.settings.product_oUSwchnfMdRV3Rjm | default: all_products[product_oUSwchnfMdRV3Rjm_handle]
+    -%}
+    <div class="witb-items">
+      <div class="witb-item__title">{{ section.settings.text_2UEbhFpSo1Gb8cF0 }}</div>
+      <div class="witb-item__desc">{{ section.settings.text_hItVbc00W04z6f1q }}</div>
+      <div class="witb-item__title">{{ section.settings.text_yU7mj7aA9GLBEkLx }}</div>
+      <div class="witb-item__desc">{{ section.settings.text_8mPMIpAG8ApW1Vbv }}</div>
+      <div class="witb-item__title">{{ section.settings.text_K8vfZb1bMsmd3sAb }}</div>
+      <div class="witb-item__desc">{{ section.settings.text_2075PXa9lOVNuAvW }}</div>
+    </div>
+
+  </div>
+
+  <!-- ── Product Details heading ── -->
+  <div class="witb-specs-heading-wrap">
+    <div class="witb-specs-heading">{{ section.settings.text_M73a93KtDCG7paRd }}</div>
+  </div>
+
+  <!-- ── Spec rows ── -->
+  {%- liquid
+    assign product_uJEtnWRgH62rAzK6_handle = 'iphone-16'
+    assign product_uJEtnWRgH62rAzK6 = section.settings.product_uJEtnWRgH62rAzK6 | default: all_products[product_uJEtnWRgH62rAzK6_handle]
+
+    assign product_PG5a00q661SCZLxA_handle = 'iphone-16'
+    assign product_PG5a00q661SCZLxA = section.settings.product_PG5a00q661SCZLxA | default: all_products[product_PG5a00q661SCZLxA_handle]
+  -%}
+
+  <div class="witb-specs-wrap">
+    <div class="witb-specs">
+
+      <!-- Display -->
+      {%- liquid
+        assign display_mf_val = product_PG5a00q661SCZLxA.metafields.custom.rear_camera | metafield_text
+        assign show_display = true
+        if display_mf_val == '12MP, 12MP, 12MP '
+          assign show_display = false
+        endif
+      -%}
+      {%- if show_display -%}
+        <div class="witb-spec-row witb-spec-row--a">
+          <div class="witb-spec-label-wrap">
+            <div class="witb-spec-label">{{ section.settings.text_nO1ITvy58My2DLVi }}</div>
+          </div>
+          <div class="witb-spec-val-wrap">
+            <p class="witb-spec-val">{{ section.settings.text_wMoFeN7XlqS3QWNF }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Rear Camera -->
+      {%- liquid
+        assign rear_cam_val = product_uJEtnWRgH62rAzK6.metafields.custom.rear_camera | metafield_text
+        assign show_rear = false
+        if rear_cam_val == 'Dual – 48MP (wide f/1.6), 12MP (ultra-wide f/2.4)'
+          assign show_rear = true
+        endif
+      -%}
+      {%- if show_rear -%}
+        <div class="witb-spec-row witb-spec-row--b">
+          <div class="witb-spec-label-wrap">
+            <div class="witb-spec-label">{{ section.settings.text_fIkR10jBzeqJIbsl }}</div>
+          </div>
+          <div class="witb-spec-val-wrap">
+            <p class="witb-spec-val">{{ product_uJEtnWRgH62rAzK6.metafields.custom.rear_camera | metafield_tag }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Front Camera (always shown) -->
+      <div class="witb-spec-row witb-spec-row--a">
+        <div class="witb-spec-label-wrap">
+          <div class="witb-spec-label">{{ section.settings.text_UBuM3WDxK4SAlBNV }}</div>
+        </div>
+        <div class="witb-spec-val-wrap">
+          <p class="witb-spec-val">{{ section.settings.text_c8AgYVe8aXtz3EZe }}</p>
+        </div>
+      </div>
+
+      <!-- Storage -->
+      {%- liquid
+        assign storage_val = product_uJEtnWRgH62rAzK6.metafields.custom.storage | metafield_text
+        assign show_storage = false
+        if storage_val == '128GB / 256GB / 512GB'
+          assign show_storage = true
+        endif
+      -%}
+      {%- if show_storage -%}
+        <div class="witb-spec-row witb-spec-row--b">
+          <div class="witb-spec-label-wrap">
+            <div class="witb-spec-label">{{ section.settings.text_dlQJR9ui6rtKuiD8 }}</div>
+          </div>
+          <div class="witb-spec-val-wrap">
+            <p class="witb-spec-val">{{ product_uJEtnWRgH62rAzK6.metafields.custom.storage | metafield_tag }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Secure Authentication -->
+      {%- liquid
+        assign auth_val = product_uJEtnWRgH62rAzK6.metafields.custom.secure_authentication | metafield_text
+        assign show_auth = false
+        if auth_val == 'Face ID'
+          assign show_auth = true
+        endif
+      -%}
+      {%- if show_auth -%}
+        <div class="witb-spec-row witb-spec-row--b">
+          <div class="witb-spec-label-wrap">
+            <div class="witb-spec-label">{{ section.settings.text_0AzrmydR98m1hb48 }}</div>
+          </div>
+          <div class="witb-spec-val-wrap">
+            <p class="witb-spec-val">{{ product_uJEtnWRgH62rAzK6.metafields.custom.secure_authentication | metafield_tag }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "what in the box",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    { "type": "richtext", "id": "text_Cp8paIaQKjHdOjVR", "label": "Heading", "default": "<h3>What's inside the Box?</h3>" },
+    { "type": "collection", "id": "collection_0lmpIfyftIbufKWq", "label": "Collection" },
+    { "type": "image_picker", "id": "image_YpARk6fhLUPcwDTZ", "label": "Main image" },
+    { "type": "image_picker", "id": "image_8A6zkGRmPETkkEGF", "label": "Badge 1 image" },
+    { "type": "richtext", "id": "text_4HXNBcGKZ2B9eU8e", "label": "Badge 1 text", "default": "<h3>Upto 12 Months Warranty*</h3>" },
+    { "type": "image_picker", "id": "image_BENerMBwkJvdMuRr", "label": "Badge 2 image" },
+    { "type": "richtext", "id": "text_aHh3TFGyYfIhTPO9", "label": "Badge 2 text", "default": "<h3>50+ Quality Checks</h3>" },
+    { "type": "image_picker", "id": "image_l2b6dcRY4i8j2tg9", "label": "Badge 3 image" },
+    { "type": "richtext", "id": "text_1qUinDhf9m6P6OQC", "label": "Badge 3 text", "default": "<h3>Experience</h3><h3>of new</h3>" },
+    { "type": "product", "id": "product_oUSwchnfMdRV3Rjm", "label": "In the box product" },
+    { "type": "richtext", "id": "text_2UEbhFpSo1Gb8cF0", "label": "Item 1 title", "default": "<h3>Charging Accessories</h3>" },
+    { "type": "richtext", "id": "text_hItVbc00W04z6f1q", "label": "Item 1 description", "default": "<p>Each grest device comes with a compatible Adapter and USB cable</p>" },
+    { "type": "richtext", "id": "text_yU7mj7aA9GLBEkLx", "label": "Item 2 title", "default": "<h3>Your device</h3>" },
+    { "type": "richtext", "id": "text_8mPMIpAG8ApW1Vbv", "label": "Item 2 description", "default": "<p>Your device is what matters most. we focus on it so you can start using it instantly.</p>" },
+    { "type": "richtext", "id": "text_K8vfZb1bMsmd3sAb", "label": "Item 3 title", "default": "<h3>Warranty card</h3>" },
+    { "type": "richtext", "id": "text_2075PXa9lOVNuAvW", "label": "Item 3 description", "default": "<p>We stand by our quality, your device comes with up to 12 months warranty* which can be availed online or at Grest Stores</p>" },
+    { "type": "richtext", "id": "text_M73a93KtDCG7paRd", "label": "Specs heading", "default": "<h3>Product Details</h3>" },
+    { "type": "product", "id": "product_uJEtnWRgH62rAzK6", "label": "Specs product" },
+    { "type": "product", "id": "product_PG5a00q661SCZLxA", "label": "Display spec product" },
+    { "type": "collection", "id": "collection_YCYlkUqoyhaNPGnC", "label": "Collection (Display row)" },
+    { "type": "richtext", "id": "text_nO1ITvy58My2DLVi", "label": "Display label", "default": "<h3>Display</h3>" },
+    { "type": "richtext", "id": "text_wMoFeN7XlqS3QWNF", "label": "Display value", "default": "<p>6.7 inches, 110.2 cm2 (~89.8% screen-to-body ratio)</p>" },
+    { "type": "collection", "id": "collection_ENjo9hNluFI4yeb1", "label": "Collection (Rear Camera row)" },
+    { "type": "richtext", "id": "text_fIkR10jBzeqJIbsl", "label": "Rear Camera label", "default": "<h3>Rear Camera</h3>" },
+    { "type": "collection", "id": "collection_zzqmPNr4GOZ2yjoJ", "label": "Collection (Front Camera row)" },
+    { "type": "richtext", "id": "text_UBuM3WDxK4SAlBNV", "label": "Front Camera label", "default": "<h3>Front Camera</h3>" },
+    { "type": "richtext", "id": "text_c8AgYVe8aXtz3EZe", "label": "Front Camera value", "default": "<p>12 MP, f/1.9, 23mm (wide)</p>" },
+    { "type": "collection", "id": "collection_QNvzmjmVeFVtrfRM", "label": "Collection (Storage row)" },
+    { "type": "richtext", "id": "text_dlQJR9ui6rtKuiD8", "label": "Storage label", "default": "<h3>Storage</h3>" },
+    { "type": "collection", "id": "collection_rpqyeeIPChcg7xb7", "label": "Collection (Secure Auth row)" },
+    { "type": "richtext", "id": "text_0AzrmydR98m1hb48", "label": "Secure Auth label", "default": "<h3>Secure authentication</h3>" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 0 }
+  ],
+  "presets": [
+    {
+      "name": "what in the box",
+      "settings": {
+        "text_Cp8paIaQKjHdOjVR": "<h3>What's inside the Box?</h3>",
+        "text_4HXNBcGKZ2B9eU8e": "<h3>Upto 12 Months Warranty*</h3>",
+        "text_aHh3TFGyYfIhTPO9": "<h3>50+ Quality Checks</h3>",
+        "text_1qUinDhf9m6P6OQC": "<h3>Experience</h3><h3>of new</h3>",
+        "text_2UEbhFpSo1Gb8cF0": "<h3>Charging Accessories</h3>",
+        "text_hItVbc00W04z6f1q": "<p>Each grest device comes with a compatible Adapter and USB cable</p>",
+        "text_yU7mj7aA9GLBEkLx": "<h3>Your device</h3>",
+        "text_8mPMIpAG8ApW1Vbv": "<p>Your device is what matters most. we focus on it so you can start using it instantly.</p>",
+        "text_K8vfZb1bMsmd3sAb": "<h3>Warranty card</h3>",
+        "text_2075PXa9lOVNuAvW": "<p>We stand by our quality, your device comes with up to 12 months warranty* which can be availed online or at Grest Stores</p>",
+        "text_M73a93KtDCG7paRd": "<h3>Product Details</h3>",
+        "text_nO1ITvy58My2DLVi": "<h3>Display</h3>",
+        "text_wMoFeN7XlqS3QWNF": "<p>6.7 inches, 110.2 cm2 (~89.8% screen-to-body ratio)</p>",
+        "text_fIkR10jBzeqJIbsl": "<h3>Rear Camera</h3>",
+        "text_UBuM3WDxK4SAlBNV": "<h3>Front Camera</h3>",
+        "text_c8AgYVe8aXtz3EZe": "<p>12 MP, f/1.9, 23mm (wide)</p>",
+        "text_dlQJR9ui6rtKuiD8": "<h3>Storage</h3>",
+        "text_0AzrmydR98m1hb48": "<h3>Secure authentication</h3>"
+      }
+    }
+  ]
+}
+{% endschema %}

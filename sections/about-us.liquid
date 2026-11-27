@@ -1,0 +1,743 @@
+{% comment %} Grest About Us — clean native Shopify section, no third-party dependencies {% endcomment %}
+
+{%- style -%}
+  /* ===== GREST ABOUT US ===== */
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media (min-width: 769px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .gau {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1a1a1a;
+    overflow: hidden;
+  }
+
+  /* Shared */
+  .gau-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .gau-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #cc0000;
+    margin-bottom: 14px;
+  }
+
+  /* ---- HERO ---- */
+  .gau-hero {
+    background: #f7f7f7;
+    padding: 80px 0;
+  }
+  .gau-hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .gau-hero__headline {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #1a1a1a;
+    margin: 0 0 20px;
+  }
+  .gau-hero__subtext {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .gau-hero__image img,
+  .gau-hero__image svg {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ---- OUR PROBLEM ---- */
+  .gau-problem {
+    background: #fff;
+    padding: 80px 0;
+  }
+  .gau-problem__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .gau-problem__image img,
+  .gau-problem__image svg {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    display: block;
+  }
+  .gau-problem__headline {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1a1a1a;
+    margin: 0 0 18px;
+  }
+  .gau-problem__text {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+  }
+  .gau-problem__text p { margin: 0 0 12px; }
+
+  /* ---- RIGHT WAY ---- */
+  .gau-rightway {
+    background: #f7f7f7;
+    padding: 80px 0;
+  }
+  .gau-rightway__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+  }
+  .gau-rightway__headline {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1a1a1a;
+    margin: 0 0 18px;
+  }
+  .gau-rightway__text {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+  }
+  .gau-rightway__text p { margin: 0 0 12px; }
+  .gau-rightway__image img,
+  .gau-rightway__image svg {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ---- PRINCIPLE ---- */
+  .gau-principle {
+    background: #1a1a1a;
+    padding: 72px 24px;
+    text-align: center;
+  }
+  .gau-principle .gau-label { color: #cc0000; }
+  .gau-principle__quote {
+    font-size: 38px;
+    font-weight: 800;
+    color: #fff;
+    max-width: 740px;
+    margin: 0 auto 16px;
+    line-height: 1.25;
+  }
+  .gau-principle__sub {
+    font-size: 14px;
+    color: #888;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---- IMPACT STATS ---- */
+  .gau-impact {
+    background: #f7f7f7;
+    padding: 80px 0;
+  }
+  .gau-impact__headline {
+    font-size: 30px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #1a1a1a;
+    margin: 0 0 10px;
+  }
+  .gau-impact__sub {
+    text-align: center;
+    font-size: 15px;
+    color: #666;
+    margin: 0 0 52px;
+  }
+  .gau-impact__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .gau-impact__card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 24px 28px;
+    text-align: left;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .gau-impact__card-number {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .gau-impact__card-unit {
+    font-size: 13px;
+    font-weight: 600;
+    color: #cc0000;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  .gau-impact__card-desc {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.65;
+    flex: 1;
+  }
+  .gau-impact__card-icon {
+    margin-top: 20px;
+  }
+  .gau-impact__card-icon img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* ---- CTA BANNER ---- */
+  .gau-cta {
+    background: #cc0000;
+    padding: 72px 24px;
+    text-align: center;
+  }
+  .gau-cta__sub {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 14px;
+  }
+  .gau-cta__headline {
+    font-size: 42px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 32px;
+    line-height: 1.2;
+  }
+  .gau-cta__btn {
+    display: inline-block;
+    background: #fff;
+    color: #cc0000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .gau-cta__btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+  }
+
+  /* ---- VIDEO ---- */
+  .gau-video {
+    background: #111;
+    padding: 80px 0;
+  }
+  .gau-video .gau-label { text-align: center; }
+  .gau-video__title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin: 0 0 40px;
+  }
+  .gau-video__wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .gau-video__embed {
+    position: relative;
+    padding-bottom: 56.25%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+  }
+  .gau-video__embed iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* ---- OUR PEOPLE ---- */
+  .gau-people {
+    background: #fff;
+    padding: 80px 0;
+  }
+  .gau-people .gau-label { text-align: center; }
+  .gau-people__headline {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    color: #1a1a1a;
+    margin: 0 0 10px;
+  }
+  .gau-people__sub {
+    text-align: center;
+    font-size: 15px;
+    color: #666;
+    margin: 0 0 56px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gau-people__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .gau-people__card { text-align: center; }
+  .gau-people__photo,
+  .gau-people__photo-placeholder {
+    width: 164px;
+    height: 164px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 22px;
+    border: 4px solid #f0f0f0;
+    background: #f5f5f5;
+  }
+  .gau-people__photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gau-people__photo-placeholder svg {
+    width: 64px;
+    height: 64px;
+    opacity: 0.3;
+  }
+  .gau-people__name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 6px;
+  }
+  .gau-people__role {
+    font-size: 12px;
+    font-weight: 700;
+    color: #cc0000;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0;
+  }
+
+  /* ---- MARQUEE ---- */
+  .gau-marquee {
+    background: #cc0000;
+    padding: 22px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .gau-marquee__track {
+    display: inline-block;
+    animation: gau-scroll 22s linear infinite;
+  }
+  .gau-marquee__item {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    padding: 0 32px;
+  }
+  .gau-marquee__item::after {
+    content: '·';
+    margin-left: 32px;
+    opacity: 0.45;
+  }
+  @keyframes gau-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    .gau-impact__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .gau-hero__inner,
+    .gau-problem__inner { grid-template-columns: 1fr; gap: 36px; }
+    .gau-hero__headline { font-size: 38px; }
+    .gau-rightway__inner { grid-template-columns: 1fr; gap: 36px; }
+    .gau-rightway__image img, .gau-rightway__image svg { width: 160px; height: 160px; margin: 0 auto; }
+    .gau-principle__quote { font-size: 26px; }
+    .gau-cta__headline { font-size: 28px; }
+    .gau-people__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .gau-impact__grid { grid-template-columns: 1fr; }
+    .gau-people__grid { grid-template-columns: 1fr; }
+    .gau-hero__headline { font-size: 30px; }
+    .gau-video__title { font-size: 24px; }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign loading = 'eager'
+  assign fetchpriority = 'auto'
+  if section.location == 'footer'
+    assign loading = 'lazy'
+  elsif section.location == 'header'
+    assign fetchpriority = 'high'
+  elsif section.location == 'template'
+    if section.index == 1
+      assign fetchpriority = 'high'
+    elsif section.index > 2
+      assign loading = 'lazy'
+    endif
+  endif
+-%}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+<div class="gau">
+
+  {%- comment -%} ========== HERO ========== {%- endcomment -%}
+  <section class="gau-hero">
+    <div class="gau-wrap">
+      <div class="gau-hero__inner">
+        <div class="gau-hero__content">
+          {%- if section.settings.hero_label != blank -%}
+            <span class="gau-label">{{ section.settings.hero_label }}</span>
+          {%- endif -%}
+          <h1 class="gau-hero__headline">{{ section.settings.hero_headline }}</h1>
+          {%- if section.settings.hero_subtext != blank -%}
+            <p class="gau-hero__subtext">{{ section.settings.hero_subtext }}</p>
+          {%- endif -%}
+        </div>
+        <div class="gau-hero__image">
+          {%- if section.settings.hero_image != blank -%}
+            {{ section.settings.hero_image | image_url: width: 900 | image_tag: loading: loading, fetchpriority: fetchpriority, alt: section.settings.hero_headline }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== OUR PROBLEM ========== {%- endcomment -%}
+  <section class="gau-problem">
+    <div class="gau-wrap">
+      <div class="gau-problem__inner">
+        <div class="gau-problem__image">
+          {%- if section.settings.problem_image != blank -%}
+            {{ section.settings.problem_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: section.settings.problem_headline }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <div class="gau-problem__copy">
+          {%- if section.settings.problem_label != blank -%}
+            <span class="gau-label">{{ section.settings.problem_label }}</span>
+          {%- endif -%}
+          <h2 class="gau-problem__headline">{{ section.settings.problem_headline }}</h2>
+          {%- if section.settings.problem_text != blank -%}
+            <div class="gau-problem__text">{{ section.settings.problem_text }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== RIGHT WAY ========== {%- endcomment -%}
+  <section class="gau-rightway">
+    <div class="gau-wrap">
+      <div class="gau-rightway__inner">
+        <div class="gau-rightway__copy">
+          <h2 class="gau-rightway__headline">{{ section.settings.rightway_headline }}</h2>
+          {%- if section.settings.rightway_text != blank -%}
+            <div class="gau-rightway__text">{{ section.settings.rightway_text }}</div>
+          {%- endif -%}
+        </div>
+        <div class="gau-rightway__image">
+          {%- if section.settings.rightway_image != blank -%}
+            {{ section.settings.rightway_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: 'Grest circular economy' }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== PRINCIPLE ========== {%- endcomment -%}
+  <section class="gau-principle">
+    {%- if section.settings.principle_label != blank -%}
+      <span class="gau-label" style="text-align:center;display:block;">{{ section.settings.principle_label }}</span>
+    {%- endif -%}
+    <p class="gau-principle__quote">{{ section.settings.principle_text }}</p>
+    {%- if section.settings.principle_sub != blank -%}
+      <p class="gau-principle__sub">{{ section.settings.principle_sub }}</p>
+    {%- endif -%}
+  </section>
+
+  {%- comment -%} ========== IMPACT STATS ========== {%- endcomment -%}
+  <section class="gau-impact">
+    <div class="gau-wrap">
+      <h2 class="gau-impact__headline">{{ section.settings.impact_headline }}</h2>
+      {%- if section.settings.impact_subtext != blank -%}
+        <p class="gau-impact__sub">{{ section.settings.impact_subtext }}</p>
+      {%- endif -%}
+      <div class="gau-impact__grid">
+
+        <div class="gau-impact__card">
+          <div class="gau-impact__card-number">{{ section.settings.stat1_number }}</div>
+          <div class="gau-impact__card-unit">{{ section.settings.stat1_label }}</div>
+          <div class="gau-impact__card-desc">{{ section.settings.stat1_desc }}</div>
+          {%- if section.settings.stat1_icon != blank -%}
+            <div class="gau-impact__card-icon">
+              {{ section.settings.stat1_icon | image_url: width: 88 | image_tag: loading: 'lazy', alt: section.settings.stat1_label }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="gau-impact__card">
+          <div class="gau-impact__card-number">{{ section.settings.stat2_number }}</div>
+          <div class="gau-impact__card-unit">{{ section.settings.stat2_label }}</div>
+          <div class="gau-impact__card-desc">{{ section.settings.stat2_desc }}</div>
+          {%- if section.settings.stat2_icon != blank -%}
+            <div class="gau-impact__card-icon">
+              {{ section.settings.stat2_icon | image_url: width: 88 | image_tag: loading: 'lazy', alt: section.settings.stat2_label }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="gau-impact__card">
+          <div class="gau-impact__card-number">{{ section.settings.stat3_number }}</div>
+          <div class="gau-impact__card-unit">{{ section.settings.stat3_label }}</div>
+          <div class="gau-impact__card-desc">{{ section.settings.stat3_desc }}</div>
+          {%- if section.settings.stat3_icon != blank -%}
+            <div class="gau-impact__card-icon">
+              {{ section.settings.stat3_icon | image_url: width: 88 | image_tag: loading: 'lazy', alt: section.settings.stat3_label }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="gau-impact__card">
+          <div class="gau-impact__card-number">{{ section.settings.stat4_number }}</div>
+          <div class="gau-impact__card-unit">{{ section.settings.stat4_label }}</div>
+          <div class="gau-impact__card-desc">{{ section.settings.stat4_desc }}</div>
+          {%- if section.settings.stat4_icon != blank -%}
+            <div class="gau-impact__card-icon">
+              {{ section.settings.stat4_icon | image_url: width: 88 | image_tag: loading: 'lazy', alt: section.settings.stat4_label }}
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== CTA BANNER ========== {%- endcomment -%}
+  <section class="gau-cta">
+    {%- if section.settings.cta_sub != blank -%}
+      <p class="gau-cta__sub">{{ section.settings.cta_sub }}</p>
+    {%- endif -%}
+    <h2 class="gau-cta__headline">{{ section.settings.cta_headline }}</h2>
+    {%- if section.settings.cta_button_label != blank -%}
+      <a class="gau-cta__btn" href="{{ section.settings.cta_button_url | default: '#' }}">
+        {{ section.settings.cta_button_label }}
+      </a>
+    {%- endif -%}
+  </section>
+
+  {%- comment -%} ========== VIDEO ========== {%- endcomment -%}
+  <section class="gau-video">
+    <div class="gau-video__wrap">
+      {%- if section.settings.video_label != blank -%}
+        <span class="gau-label" style="text-align:center;display:block;">{{ section.settings.video_label }}</span>
+      {%- endif -%}
+      {%- if section.settings.video_title != blank -%}
+        <h2 class="gau-video__title">{{ section.settings.video_title }}</h2>
+      {%- endif -%}
+      <div class="gau-video__embed">
+        <iframe
+          src="https://www.youtube.com/embed/{{ section.settings.youtube_id }}?rel=0&modestbranding=1&color=white&playsinline=1"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          title="{{ section.settings.video_title | escape }}"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ========== MARQUEE ========== {%- endcomment -%}
+
+
+</div>
+
+{% schema %}
+{
+  "name": "About Us",
+  "tag": "section",
+  "enabled_on": { "templates": ["*"] },
+  "settings": [
+
+    { "type": "header", "content": "🟥 Hero" },
+    { "type": "text",     "id": "hero_label",   "label": "Tag line (small caps)", "default": "Our Story" },
+    { "type": "text",     "id": "hero_headline", "label": "Headline",              "default": "Reuse & Reduce." },
+    { "type": "textarea", "id": "hero_subtext",  "label": "Supporting text",       "default": "Our grandparents lived a sustainable life, long before sustainability was even a concept. Let's get back to our roots through circular choices, using tech smartly." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+
+    { "type": "header", "content": "Our Problem" },
+    { "type": "text",     "id": "problem_label",    "label": "Tag line",   "default": "OUR PROBLEM" },
+    { "type": "text",     "id": "problem_headline", "label": "Headline",   "default": "Building a world where tech doesn't need to cost the pocket or the planet." },
+    { "type": "richtext", "id": "problem_text",     "label": "Body text",  "default": "<p>The consumer electronics industry is one of the most polluting in the world. Millions of phones end up in landfills every year — we're here to change that.</p>" },
+    { "type": "image_picker", "id": "problem_image", "label": "Image" },
+
+    { "type": "header", "content": "Right Way Section" },
+    { "type": "text",     "id": "rightway_headline", "label": "Headline",  "default": "Adding 'right way' to business — for the planet and the people who live on it." },
+    { "type": "richtext", "id": "rightway_text",     "label": "Body text", "default": "<p>Every refurbished device we sell is a vote for a more sustainable world. We combine technology, trust, and responsibility to redefine how India buys smartphones.</p>" },
+    { "type": "image_picker", "id": "rightway_image", "label": "Circular badge / logo" },
+
+    { "type": "header", "content": "Our Principle" },
+    { "type": "text", "id": "principle_label", "label": "Tag line",  "default": "OUR PRINCIPLE" },
+    { "type": "text", "id": "principle_text",  "label": "Statement", "default": "Somebody's waste is someone else's resource" },
+    { "type": "text", "id": "principle_sub",   "label": "Subtitle",  "default": "Making every device count, again." },
+
+    { "type": "header", "content": "Impact Stats — Headline" },
+    { "type": "text", "id": "impact_headline", "label": "Headline", "default": "BE A PART OF SOLUTION NOT POLLUTION" },
+    { "type": "text", "id": "impact_subtext",  "label": "Subtext",  "default": "When you reuse just one phone:" },
+
+    { "type": "header", "content": "Stat 1" },
+    { "type": "text",         "id": "stat1_number", "label": "Number",      "default": "1,20,000+" },
+    { "type": "text",         "id": "stat1_label",  "label": "Label",       "default": "Devices Given a Second Life" },
+    { "type": "textarea",     "id": "stat1_desc",   "label": "Description", "default": "Each device saved from landfill is a step toward a cleaner planet." },
+    { "type": "image_picker", "id": "stat1_icon",   "label": "Icon image" },
+
+    { "type": "header", "content": "Stat 2" },
+    { "type": "text",         "id": "stat2_number", "label": "Number",      "default": "7,20,000 m²" },
+    { "type": "text",         "id": "stat2_label",  "label": "Label",       "default": "of Land Preserved" },
+    { "type": "textarea",     "id": "stat2_desc",   "label": "Description", "default": "Mining for one new phone destroys nearly 15 m² of land. We stop that cycle." },
+    { "type": "image_picker", "id": "stat2_icon",   "label": "Icon image" },
+
+    { "type": "header", "content": "Stat 3" },
+    { "type": "text",         "id": "stat3_number", "label": "Number",      "default": "56,00,00,000" },
+    { "type": "text",         "id": "stat3_label",  "label": "Label",       "default": "Litres of Water Saved" },
+    { "type": "textarea",     "id": "stat3_desc",   "label": "Description", "default": "Around 11 tonnes of water go into producing a single new device. With Grest, we cut that." },
+    { "type": "image_picker", "id": "stat3_icon",   "label": "Icon image" },
+
+    { "type": "header", "content": "Stat 4" },
+    { "type": "text",         "id": "stat4_number", "label": "Number",      "default": "38,00,000 Kgs" },
+    { "type": "text",         "id": "stat4_label",  "label": "Label",       "default": "of CO₂ Emissions Avoided" },
+    { "type": "textarea",     "id": "stat4_desc",   "label": "Description", "default": "Each new phone releases 75 kg of CO₂ into the air. We cut that impact." },
+    { "type": "image_picker", "id": "stat4_icon",   "label": "Icon image" },
+
+    { "type": "header", "content": "CTA Banner" },
+    { "type": "text", "id": "cta_sub",          "label": "Small tag above headline", "default": "LET'S DO THIS TOGETHER" },
+    { "type": "text", "id": "cta_headline",     "label": "Headline",                 "default": "Let's make refurbished the only new." },
+    { "type": "text", "id": "cta_button_label", "label": "Button text",              "default": "SHOP NOW" },
+    { "type": "url",  "id": "cta_button_url",   "label": "Button URL" },
+
+    { "type": "header", "content": "YouTube Video" },
+    { "type": "text", "id": "video_label", "label": "Tag line",       "default": "WATCH OUR STORY" },
+    { "type": "text", "id": "video_title", "label": "Title",          "default": "What are Refurbished Phones?" },
+    { "type": "text", "id": "youtube_id",  "label": "YouTube Video ID", "default": "wGREV1W2Mi4", "info": "Just the ID from the URL — e.g. wGREV1W2Mi4" },
+
+    { "type": "header", "content": "Our People" },
+    { "type": "text", "id": "people_label",   "label": "Tag line",  "default": "OUR PEOPLE" },
+    { "type": "text", "id": "people_headline","label": "Headline",   "default": "The Founders" },
+    { "type": "text", "id": "people_subtext", "label": "Subtext",    "default": "Get to know the founders and team leaders making it all happen." },
+
+    { "type": "image_picker", "id": "person1_photo", "label": "Person 1 — Photo" },
+    { "type": "text",         "id": "person1_name",  "label": "Person 1 — Name", "default": "Shrey Sardana" },
+    { "type": "text",         "id": "person1_role",  "label": "Person 1 — Role", "default": "CEO & Co-Founder" },
+
+    { "type": "image_picker", "id": "person2_photo", "label": "Person 2 — Photo" },
+    { "type": "text",         "id": "person2_name",  "label": "Person 2 — Name", "default": "Nitin Goyal" },
+    { "type": "text",         "id": "person2_role",  "label": "Person 2 — Role", "default": "Co-Founder" },
+
+    { "type": "header", "content": "Marquee Banner" },
+    { "type": "text", "id": "marquee_text", "label": "Repeating text", "default": "JOIN THE CIRCLE" },
+
+    { "type": "header", "content": "Section Padding" },
+    { "type": "range", "id": "padding_top",    "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding",    "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 0 }
+  ],
+  "presets": [
+    {
+      "name": "About Us",
+      "settings": {
+        "hero_label": "Our Story",
+        "hero_headline": "Reuse & Reduce.",
+        "hero_subtext": "Our grandparents lived a sustainable life, long before sustainability was even a concept. Let's get back to our roots through circular choices, using tech smartly.",
+        "problem_label": "OUR PROBLEM",
+        "problem_headline": "Building a world where tech doesn't need to cost the pocket or the planet.",
+        "problem_text": "<p>The consumer electronics industry is one of the most polluting in the world. Millions of phones end up in landfills every year — we're here to change that.</p>",
+        "rightway_headline": "Adding 'right way' to business — for the planet and the people who live on it.",
+        "rightway_text": "<p>Every refurbished device we sell is a vote for a more sustainable world. We combine technology, trust, and responsibility to redefine how India buys smartphones.</p>",
+        "principle_label": "OUR PRINCIPLE",
+        "principle_text": "Somebody's waste is someone else's resource",
+        "principle_sub": "Making every device count, again.",
+        "impact_headline": "BE A PART OF SOLUTION NOT POLLUTION",
+        "impact_subtext": "When you reuse just one phone:",
+        "stat1_number": "1,20,000+",
+        "stat1_label": "Devices Given a Second Life",
+        "stat1_desc": "Each device saved from landfill is a step toward a cleaner planet.",
+        "stat2_number": "7,20,000 m²",
+        "stat2_label": "of Land Preserved",
+        "stat2_desc": "Mining for one new phone destroys nearly 15 m² of land. We stop that cycle.",
+        "stat3_number": "56,00,00,000",
+        "stat3_label": "Litres of Water Saved",
+        "stat3_desc": "Around 11 tonnes of water go into producing a single new device. With Grest, we cut that.",
+        "stat4_number": "38,00,000 Kgs",
+        "stat4_label": "of CO₂ Emissions Avoided",
+        "stat4_desc": "Each new phone releases 75 kg of CO₂ into the air. We cut that impact.",
+        "cta_sub": "LET'S DO THIS TOGETHER",
+        "cta_headline": "Let's make refurbished the only new.",
+        "cta_button_label": "SHOP NOW",
+        "video_label": "WATCH OUR STORY",
+        "video_title": "What are Refurbished Phones?",
+        "youtube_id": "wGREV1W2Mi4",
+        "people_label": "OUR PEOPLE",
+        "people_headline": "The Founders",
+        "people_subtext": "Get to know the founders and team leaders making it all happen.",
+        "person1_name": "Shrey Sardana",
+        "person1_role": "CEO & Co-Founder",
+        "person2_name": "Nitin Goyal",
+        "person2_role": "Co-Founder",
+        "marquee_text": "JOIN THE GREST"
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,976 @@
+{% comment %} Why Choose Grest — Rebuilt without Instant.io dependency {% endcomment %}
+
+{%- style -%}
+  /* ─── Reset & Base ─── */
+  .grest-section * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .grest-section ul { list-style: none; }
+  .grest-section a { color: inherit; text-decoration: none; }
+  .grest-section a:hover { text-decoration: underline; }
+  .grest-section img { display: block; max-width: 100%; height: auto; }
+  .grest-section button { cursor: pointer; font-family: inherit; background: none; border: none; }
+
+  /* ─── CSS Variables ─── */
+  .grest-section {
+    --red:      #ec2b53;
+    --navy:     #2e3280;
+    --black:    #000000;
+    --gray-dk:  #707070;
+    --gray-md:  #dadada;
+    --gray-lt:  #f8f8f8;
+    --white:    #ffffff;
+    --shadow:   3px 3px 0 2px rgba(0,0,0,.11);
+    --radius:   10px;
+    --font:     'Inter', system-ui, sans-serif;
+    --transition: 150ms ease-in-out;
+  }
+
+  /* ─── Google Font ─── */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+  /* ─── Wrapper ─── */
+  .grest-section {
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    background: var(--white);
+    color: var(--black);
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* ─── Padding helper from section settings ─── */
+  .grest-section .grest-inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media (min-width: 769px) {
+    .grest-section .grest-inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     HERO BANNER
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-hero {
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+  }
+  .grest-hero h2 {
+    color: var(--white);
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     CONTAINER
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     INTRO TEXT BLOCK
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-intro {
+    padding: 40px 20px 20px;
+  }
+  .grest-intro p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+  .grest-intro .grest-intro__heading {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     TRUST BADGES GRID
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-badges {
+    padding: 16px 20px 28px;
+  }
+  .grest-badges__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .grest-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .grest-badge__icon-wrap {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 10px;
+    display: inline-flex;
+  }
+  .grest-badge__icon-wrap img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+  .grest-badge__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #a30000;
+    line-height: 1.2;
+  }
+  .grest-badge__desc {
+    font-size: 12px;
+    font-weight: 400;
+    color: #000001;
+    line-height: 1.4;
+  }
+  @media (max-width: 1024px) {
+    .grest-badges__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 575px) {
+    .grest-badges__grid { grid-template-columns: repeat(1, 1fr); }
+    .grest-badge { flex-direction: row; text-align: left; }
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION WRAPPER (gray bg)
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-bg-gray { background: var(--gray-lt); }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     TWO-COL LAYOUT
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-two-col {
+    display: flex;
+    gap: 32px;
+    padding: 32px 20px;
+    align-items: flex-start;
+  }
+  .grest-two-col--reverse { flex-direction: row-reverse; }
+  .grest-two-col__left  { flex: 1 1 40%; min-width: 0; }
+  .grest-two-col__right { flex: 1 1 40%; min-width: 0; }
+  @media (max-width: 575px) {
+    .grest-two-col { flex-direction: column; padding: 20px; }
+    .grest-two-col--reverse { flex-direction: column; }
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION HEADING
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-section-title {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .grest-section-subtitle {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     WARRANTY SECTION
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-warranty-info { margin-bottom: 20px; }
+  .grest-warranty-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.74;
+    color: var(--black);
+    padding-top: 10px;
+  }
+  .grest-warranty-info p,
+  .grest-warranty-info ul {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--black);
+    margin-top: 6px;
+  }
+  .grest-warranty-info ul {
+    list-style: disc;
+    padding-left: 18px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     ACCORDION
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-faq-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.74;
+    color: var(--black);
+    padding: 10px 0 0;
+    margin-bottom: 6px;
+  }
+  .grest-accordion {
+    border: 1px solid var(--gray-md);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .grest-accordion__item {
+    border-bottom: 1px solid var(--gray-md);
+  }
+  .grest-accordion__item:last-child { border-bottom: none; }
+  .grest-accordion__btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--black);
+    text-align: left;
+    background: var(--white);
+    transition: background var(--transition);
+    gap: 12px;
+  }
+  .grest-accordion__btn:hover { background: #fff5f7; }
+  .grest-accordion__arrow {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    transition: transform var(--transition);
+  }
+  .grest-accordion__item.is-open .grest-accordion__arrow {
+    transform: rotate(180deg);
+  }
+  .grest-accordion__body {
+    display: none;
+    padding: 0 14px 16px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: #0a0a0a;
+  }
+  .grest-accordion__item.is-open .grest-accordion__body { display: block; }
+  .grest-accordion__body ul {
+    list-style: disc;
+    padding-left: 18px;
+    margin-top: 8px;
+  }
+  .grest-accordion__body li { margin-bottom: 4px; }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     QUALITY CHECK — RED SIDEBAR
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-qc-sidebar {
+    background: var(--red);
+    padding: 28px;
+    border-radius: 0 0 12px 12px;
+  }
+  .grest-qc-sidebar .grest-section-title { color: var(--white); }
+  .grest-qc-sidebar .grest-section-subtitle { color: rgba(255,255,255,.88); }
+
+  .grest-qc-panel {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  /* ─── Tabs ─── */
+  .grest-tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .grest-tab-btn {
+    border: 1px solid var(--red);
+    border-radius: var(--radius);
+    padding: 10px 22px;
+    font-size: 14px;
+    color: var(--red);
+    background: var(--white);
+    transition: background var(--transition), color var(--transition);
+    margin: 2px;
+  }
+  .grest-tab-btn:hover,
+  .grest-tab-btn.is-active {
+    background: var(--red);
+    color: var(--white);
+  }
+  .grest-tab-panel { display: none; }
+  .grest-tab-panel.is-active { display: block; }
+
+  /* ─── Checklist grid ─── */
+  .grest-checklist {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px 10px;
+  }
+  @media (max-width: 768px) {
+    .grest-checklist { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 400px) {
+    .grest-checklist { grid-template-columns: 1fr; }
+  }
+  .grest-checklist__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--gray-dk);
+    line-height: 1.4;
+    padding: 4px 0;
+  }
+  .grest-checklist__item svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: #282828;
+    margin-top: 1px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     RETURN POLICY — image left
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-return-img {
+    border-radius: 6px;
+    object-fit: contain;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     GRADING / CONDITION TABS
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-grade-label {
+    font-size: 14px;
+    color: var(--gray-dk);
+    margin-bottom: 8px;
+  }
+  .grest-grade-panel img {
+    border-radius: 8px;
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+  .grest-grade-panel p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--gray-dk);
+    padding: 4px 0;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     FREE SHIPPING
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-shipping-img {
+    width: 120px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+  @media (max-width: 575px) {
+    .grest-shipping-img { width: 80px; }
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     FOOTER NOTE
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-footer-note {
+    font-size: 14px;
+    color: var(--gray-dk);
+    line-height: 1.65;
+    padding: 20px;
+    display: none; /* hidden per original — only the structured version above is used */
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     DIVIDER
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grest-divider {
+    height: 1px;
+    background: var(--gray-md);
+    margin: 0 20px;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━
+     RESPONSIVE: side-by-side → stacked
+  ━━━━━━━━━━━━━━━━━━━━━━━━ */
+  @media (max-width: 575px) {
+    .grest-tabs__nav { justify-content: center; }
+    .grest-tab-btn { font-size: 12px; padding: 8px 14px; }
+    .grest-qc-sidebar { padding: 20px; }
+    .grest-qc-panel { padding: 14px; }
+  }
+{%- endstyle -%}
+
+<div class="grest-section grest-inner">
+
+  {%- comment -%} ━━━ 1. HERO BANNER ━━━ {%- endcomment -%}
+  <div class="grest-hero">
+    <h2>{{ section.settings.text_isVhMacc7QYYEz7K | strip_html }}</h2>
+  </div>
+
+  {%- comment -%} ━━━ 2. INTRO TEXT ━━━ {%- endcomment -%}
+  <div class="grest-container">
+    <div class="grest-intro">
+      <div class="grest-section-subtitle">{{ section.settings.text_9Y05xMnoGKbNvrUu }}</div>
+      <div class="grest-intro__heading">{{ section.settings.text_ENcAyypVqG7WVol6 | strip_html }}</div>
+      <div class="grest-section-subtitle">{{ section.settings.text_4lzYvSZAWsQBmL2V }}</div>
+    </div>
+  </div>
+
+  {%- comment -%} ━━━ 3. TRUST BADGES ━━━ {%- endcomment -%}
+  <div class="grest-container">
+    <div class="grest-badges">
+      <div class="grest-badges__grid">
+
+        <div class="grest-badge">
+          <div class="grest-badge__icon-wrap">
+            {%- if section.settings.image_cN4DO1Gp9ZBqnUxH != blank -%}
+              {{ section.settings.image_cN4DO1Gp9ZBqnUxH | image_url: width: 68 | image_tag: alt: '6 Months Warranty', loading: 'eager' }}
+            {%- else -%}
+              <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/9QOgtWinbFi6Gzdy/6-months-warranty.png?width=68" width="34" height="34" alt="6 Months Warranty" loading="eager">
+            {%- endif -%}
+          </div>
+          <div class="grest-badge__title">{{ section.settings.text_cEDFH5eqBYng5F8t | strip_html }}</div>
+          <div class="grest-badge__desc">{{ section.settings.text_M4hht9AVHWPMIHXk | strip_html }}</div>
+        </div>
+
+        <div class="grest-badge">
+          <div class="grest-badge__icon-wrap">
+            {%- if section.settings.image_K8EGBZk4I7969Xhx != blank -%}
+              {{ section.settings.image_K8EGBZk4I7969Xhx | image_url: width: 68 | image_tag: alt: 'Quality Checks', loading: 'eager' }}
+            {%- else -%}
+              <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/5dpcCtzA4QQcIaRx/quality-checks.png?width=68" width="34" height="34" alt="Quality Checks" loading="eager">
+            {%- endif -%}
+          </div>
+          <div class="grest-badge__title">{{ section.settings.text_Eb9ARCyBkrlkzzMQ | strip_html }}</div>
+          <div class="grest-badge__desc">{{ section.settings.text_hOnbNS6D8zMgWCIz | strip_html }}</div>
+        </div>
+
+        <div class="grest-badge">
+          <div class="grest-badge__icon-wrap">
+            {%- if section.settings.image_WxGXriMfM81HwRDm != blank -%}
+              {{ section.settings.image_WxGXriMfM81HwRDm | image_url: width: 68 | image_tag: alt: '7 Days Returns', loading: 'eager' }}
+            {%- else -%}
+              <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/Q0OuYoh7PGX0p6uk/7-days-easy-returns.png?width=68" width="34" height="34" alt="7 Days Easy Returns" loading="eager">
+            {%- endif -%}
+          </div>
+          <div class="grest-badge__title">{{ section.settings.text_MWBM8hJHODRrX7g2 | strip_html }}</div>
+          <div class="grest-badge__desc">{{ section.settings.text_zdWoTU3sr9HTwGHd | strip_html }}</div>
+        </div>
+
+        <div class="grest-badge">
+          <div class="grest-badge__icon-wrap">
+            {%- if section.settings.image_uLJ7lJaVwBmHomvJ != blank -%}
+              {{ section.settings.image_uLJ7lJaVwBmHomvJ | image_url: width: 68 | image_tag: alt: 'Tested & Certified', loading: 'eager' }}
+            {%- else -%}
+              <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/cqJsf7Hpqb9O8HVo/tested-certified.png?width=68" width="34" height="34" alt="Tested and Certified" loading="eager">
+            {%- endif -%}
+          </div>
+          <div class="grest-badge__title">{{ section.settings.text_tx1IkoJo1mYnn6g0 | strip_html }}</div>
+          <div class="grest-badge__desc">{{ section.settings.text_XFQUMy4P8OcE9raB | strip_html }}</div>
+        </div>
+
+        <div class="grest-badge">
+          <div class="grest-badge__icon-wrap">
+            {%- if section.settings.image_nZeXaBJpd79S9ptp != blank -%}
+              {{ section.settings.image_nZeXaBJpd79S9ptp | image_url: width: 122 | image_tag: alt: 'Free Shipping', loading: 'eager' }}
+            {%- else -%}
+              <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/BN5pI00c8rgHudWj/free-shipping.png?width=122" width="61" height="40" alt="Free Shipping" loading="eager">
+            {%- endif -%}
+          </div>
+          <div class="grest-badge__title">{{ section.settings.text_VNezYw1r14eGgCz1 | strip_html }}</div>
+          <div class="grest-badge__desc">{{ section.settings.text_M3OrW3X1DRdOHmUW | strip_html }}</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="grest-divider"></div>
+
+  {%- comment -%} ━━━ 4. WARRANTY ━━━ {%- endcomment -%}
+  <div class="grest-bg-gray">
+    <div class="grest-container">
+      <div class="grest-two-col">
+
+        <div class="grest-two-col__left">
+          <div class="grest-section-title">{{ section.settings.text_nqjPPTSmI77RLHaA | strip_html }}</div>
+          <div class="grest-section-subtitle">{{ section.settings.text_iaJElTkSqh2bbbFS }}</div>
+
+          <div class="grest-warranty-info">
+            <h3>{{ section.settings.text_thaJLWNzTv2KGKwQ | strip_html }}</h3>
+            <p>{{ section.settings.text_NhXT16KA9o40ZNjc | strip_html }}</p>
+            <h3 style="margin-top:12px">{{ section.settings.text_nijESRD1vRqGsVBP | strip_html }}</h3>
+            <div style="font-size:14px;font-weight:300;line-height:1.65;color:#000;margin-top:8px">
+              {{ section.settings.text_7Of2OqiRhrhn7xXd }}
+            </div>
+          </div>
+        </div>
+
+        <div class="grest-two-col__right">
+          <div class="grest-faq-title">{{ section.settings.text_8STP7MUNIj0kpirD | strip_html }}</div>
+          <div class="grest-accordion" id="grest-warranty-faq">
+
+            <div class="grest-accordion__item">
+              <button class="grest-accordion__btn" aria-expanded="false">
+                <span>{{ section.settings.text_9clFfLwxkNvC3PY5 | strip_html }}</span>
+                <svg class="grest-accordion__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+                </svg>
+              </button>
+              <div class="grest-accordion__body">{{ section.settings.text_HXWDj5QpVHofOjhw }}</div>
+            </div>
+
+            <div class="grest-accordion__item">
+              <button class="grest-accordion__btn" aria-expanded="false">
+                <span>{{ section.settings.text_RLtRyRKJDMJXkMRd | strip_html }}</span>
+                <svg class="grest-accordion__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+                </svg>
+              </button>
+              <div class="grest-accordion__body">{{ section.settings.text_vgf8PnlWuUGLfJSz }}</div>
+            </div>
+
+            <div class="grest-accordion__item">
+              <button class="grest-accordion__btn" aria-expanded="false">
+                <span>{{ section.settings.text_R9p9wZKEzo3NvWZd | strip_html }}</span>
+                <svg class="grest-accordion__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+                </svg>
+              </button>
+              <div class="grest-accordion__body">{{ section.settings.text_msPufhJeUkxd7MY7 }}</div>
+            </div>
+
+            <div class="grest-accordion__item">
+              <button class="grest-accordion__btn" aria-expanded="false">
+                <span>{{ section.settings.text_1uer3AHjTvdEK0UL | strip_html }}</span>
+                <svg class="grest-accordion__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+                </svg>
+              </button>
+              <div class="grest-accordion__body">{{ section.settings.text_fira0UJkMVUBFtn0 }}</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="grest-divider"></div>
+
+  {%- comment -%} ━━━ 5. QUALITY CHECK (red sidebar + checklist tabs) ━━━ {%- endcomment -%}
+  <div class="grest-bg-gray">
+    <div class="grest-container">
+      <div class="grest-two-col">
+
+        <div class="grest-two-col__left grest-qc-sidebar">
+          <div class="grest-section-title">{{ section.settings.text_zWbysyl2qwCcsJMe | strip_html }}</div>
+          <div class="grest-section-subtitle">{{ section.settings.text_ifuXywNpgOWFzCaU }}</div>
+        </div>
+
+        <div class="grest-two-col__right grest-qc-panel">
+
+          <div class="grest-tabs" id="grest-qc-tabs">
+            <div class="grest-tabs__nav">
+              <button class="grest-tab-btn is-active" data-tab="qc-func">{{ section.settings.tab_title_xOyEpBGtW5t53XpU }}</button>
+              <button class="grest-tab-btn" data-tab="qc-prot">{{ section.settings.tab_title_mIhMkziwhlDRpNFI }}</button>
+              <button class="grest-tab-btn" data-tab="qc-batt">{{ section.settings.tab_title_7UVoY3RhuWNg4NaU }}</button>
+              <button class="grest-tab-btn" data-tab="qc-cosm">{{ section.settings.tab_title_GtNf4HwbN9mMpk5d }}</button>
+            </div>
+
+            {%- comment -%} ── Functionality Tab ── {%- endcomment -%}
+            <div class="grest-tab-panel is-active" id="qc-func">
+              <div class="grest-checklist">
+                {%- assign func_items = 'text_NA0iorzWFLXabHx4,text_ym9UkALryjHbnk1G,text_9AfmK6wuvGh0DAjd,text_dJiih2s1sagI9LXf,text_geErLiY3O8Twf9NQ,text_7ik00GG5WmkGc1UL,text_NwfQT1fARPY8RdaN,text_HBvsnT5yhRa4gL35,text_erfIQTVT41BndZCI,text_o9qpcZ4AxILDS2d5,text_yx9LVR0ZDYFRescO,text_2SwJ4OqLDp3MESvf,text_6Y6oYSkqdi1uQVq5,text_xMgcwg8Q1BFypGYQ,text_aa97cad143uYqv2E,text_oNYUs23O9gpKpZJb,text_gZnOaVzGah0WfUaA,text_mrNaqvcSu8eUgIdv,text_RzcfWpNeKvs63Qua,text_VMopFsJ7luXEgG3x,text_filhZ8ublQ7fu6TN,text_qmLFRV8LDzRRiejc,text_EfHL3mvSgaJ2BtW0,text_5LmwGPaxU3T0SRIR,text_w3LLr2RLtLQxJ2eN,text_kZyWz4VLcLUPaNiS,text_4rF4aXLhUNt8JaC7,text_0q4DN5LAsh3UJVWB,text_5Ra2ikq8j9Z6KARy,text_BTBGgn1dRZDgljMZ,text_PGOheNs4Rbiw9Xi5,text_bxoo3eXuZm4CN6pM,text_hk9UnKduJIHd2kHS,text_UMeQVFThJkpOc2qP,text_vLMzS41rA9w0pomY,text_OuwGViFtpQ3EiT7n,text_oKHNJgNrzOmw6jxB,text_gSzxxSBunYp9hT5W,text_L3zq0mShOs7O79va,text_N5Kfdmavmx6nPues,text_qz9Zl1rg23Plohj4,text_uRUZgP4K4IXI9K2Y,text_rt7ASzg3rV8wXcma,text_So9D5wtCtCj8c7l0,text_2eGRM3sneESlaAIj,text_CndXV17DMJNlOclQ,text_wqprvnMwZYvCR1be,text_xWe3ATeynxgtwLVN,text_TpgM8XPZYwaYT6OS,text_QTghKk6vW046pnoR,text_F0vLWm7IDwTi8U4Z,text_AdDFZld2sfVfbcq4,text_gfhsI7WWWzjSviYl' | split: ',' -%}
+                {%- for key in func_items -%}
+                  <div class="grest-checklist__item">
+                    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+                    <span>{{ section.settings[key] | strip_html }}</span>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+
+            {%- comment -%} ── Protection Tab ── {%- endcomment -%}
+            <div class="grest-tab-panel" id="qc-prot">
+              <div class="grest-checklist">
+                {%- assign prot_items = 'text_JXvPwEKCFngYaPXG,text_SG6OF7IIhvFXktPR,text_Kqyx4TBdseBh9K49,text_RUwCLdCaqriCxmE5,text_rAgGxYzx30DfHZnk,text_co9q68OVW2LjY14x,text_vUFX7AEtMAzDB9Nx,text_iJkuggy4cmsutNZJ,text_KK1JvsxnLr3O2JSZ,text_ISww37htZm3y9fM0,text_bI1DFJzfVOwvvhqj,text_yLyETRbj3j6xb09Q,text_YxKMUd2qMuZ79PBJ,text_zDGjitmlRQe3SZHm,text_V9QKcYNeTuFKjuEO,text_o2VQ0lrcgwDBsB2h,text_33USyKIjTBNbQH6p,text_KGiOMr1uH7r8xIvm,text_gVc87Zsy0Tsa6JRb' | split: ',' -%}
+                {%- for key in prot_items -%}
+                  <div class="grest-checklist__item">
+                    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+                    <span>{{ section.settings[key] | strip_html }}</span>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+
+            {%- comment -%} ── Battery Tab ── {%- endcomment -%}
+            <div class="grest-tab-panel" id="qc-batt">
+              <div class="grest-checklist">
+                {%- assign batt_items = 'text_4fn8CUREe8kvn7SB,text_0RcOU8Wqp33AEGpq,text_Rhh1QWsohKO3RZmW,text_zvzbQhbGHrLf3bwb,text_zFJB99bpiIDdDtkf,text_HdfSnKImuMZRHMbL' | split: ',' -%}
+                {%- for key in batt_items -%}
+                  <div class="grest-checklist__item">
+                    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+                    <span>{{ section.settings[key] | strip_html }}</span>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+
+            {%- comment -%} ── Cosmetic Tab ── {%- endcomment -%}
+            <div class="grest-tab-panel" id="qc-cosm">
+              <div class="grest-checklist">
+                {%- assign cosm_items = 'text_el0U1agEDYXYS0c4,text_PDIFoAQ6jBHx2Gmr,text_LfiU1LPJlTLgtvhB,text_1MiZ2ksMf9J4ZFWD,text_Q2VU56NBs61b189I,text_SlT6Kvuc8CsnnLNF,text_pnDdWzXq3oL558Sg,text_x0Vcwsd6BOZDjzPV,text_M57gdTBdylc0WWgO,text_lAmLRWLoZfEX5PIh,text_2UK9PI9ZpUt6j8Gb,text_01oLYg1FH7JccOfY,text_FLwR36fPHpiKAPJh,text_5pzEejpEaozu0DSi' | split: ',' -%}
+                {%- for key in cosm_items -%}
+                  <div class="grest-checklist__item">
+                    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+                    <span>{{ section.settings[key] | strip_html }}</span>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="grest-divider"></div>
+
+  {%- comment -%} ━━━ 6. RETURN POLICY ━━━ {%- endcomment -%}
+  <div class="grest-bg-gray">
+    <div class="grest-container">
+      <div class="grest-two-col">
+
+        <div class="grest-two-col__left" style="display:flex;align-items:center;justify-content:center;padding:20px">
+          {%- if section.settings.image_w1BmdAhkFBvdJlHn != blank -%}
+            {{ section.settings.image_w1BmdAhkFBvdJlHn | image_url: width: 680 | image_tag: class: 'grest-return-img', alt: 'Return Policy', loading: 'lazy' }}
+          {%- else -%}
+            <img class="grest-return-img" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/EQAWJ5QmQ7C0Hb9T/7dayeasyreturn.webp?width=680" alt="7 Day Easy Return" loading="lazy">
+          {%- endif -%}
+        </div>
+
+        <div class="grest-two-col__right">
+          <div class="grest-section-title">{{ section.settings.text_pVr2HmszpTXptS8I | strip_html }}</div>
+          <div class="grest-section-subtitle">{{ section.settings.text_1T1OJXNIVCpw9IRa }}</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="grest-divider"></div>
+
+  {%- comment -%} ━━━ 7. GRADING / TESTED & CERTIFIED ━━━ {%- endcomment -%}
+  <div class="grest-bg-gray">
+    <div class="grest-container">
+      <div class="grest-two-col">
+
+        <div class="grest-two-col__left">
+          <div class="grest-section-title">{{ section.settings.text_Qwtui7wcFWhdjr39 | strip_html }}</div>
+          <div style="font-size:16px;font-weight:400;color:var(--navy);margin-bottom:10px">{{ section.settings.text_ea3k13zbX6gexvuy | strip_html }}</div>
+          <div class="grest-section-subtitle">{{ section.settings.text_OvWt02asevsPAYI3 }}</div>
+        </div>
+
+        <div class="grest-two-col__right">
+          <div class="grest-grade-label">{{ section.settings.text_wMx3WL6dLAv3stkz | strip_html }}</div>
+
+          <div class="grest-tabs" id="grest-grade-tabs">
+            <div class="grest-tabs__nav">
+              <button class="grest-tab-btn is-active" data-tab="grade-superb">{{ section.settings.tab_title_SZcLZMotgLfqvFg8 }}</button>
+              <button class="grest-tab-btn" data-tab="grade-good">{{ section.settings.tab_title_Od4BtsYN2sdRhOlI }}</button>
+              <button class="grest-tab-btn" data-tab="grade-fair">{{ section.settings.tab_title_SnTkoW9Oxo2V4jmf }}</button>
+            </div>
+
+            <div class="grest-tab-panel grest-grade-panel is-active" id="grade-superb">
+              {%- if section.settings.image_RwExjylxvho6ihp1 != blank -%}
+                {{ section.settings.image_RwExjylxvho6ihp1 | image_url: width: 524 | image_tag: alt: 'Superb condition', loading: 'lazy' }}
+              {%- else -%}
+                <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/Oohr5eRlVxR4H9QS/superb18896be0-363e-4b3f-9df7-f3b310358e9d.webp?width=524" alt="Superb" loading="lazy" style="border-radius:8px;max-width:100%;margin-bottom:10px">
+              {%- endif -%}
+              <p>{{ section.settings.text_yJEEUomPP2SxozIW | strip_html }}</p>
+            </div>
+
+            <div class="grest-tab-panel grest-grade-panel" id="grade-good">
+              {%- if section.settings.image_nuknh31UBkiUjibP != blank -%}
+                {{ section.settings.image_nuknh31UBkiUjibP | image_url: width: 524 | image_tag: alt: 'Good condition', loading: 'lazy' }}
+              {%- else -%}
+                <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/1yGGqhcVLvBF5krh/good7463d3e0-646d-45a2-981b-774e3aca1da1.webp?width=524" alt="Good" loading="lazy" style="border-radius:8px;max-width:100%;margin-bottom:10px">
+              {%- endif -%}
+              <p>{{ section.settings.text_e1lV2ACeVyxWzaRE | strip_html }}</p>
+            </div>
+
+            <div class="grest-tab-panel grest-grade-panel" id="grade-fair">
+              {%- if section.settings.image_QIQV7DKvhSvP9Sql != blank -%}
+                {{ section.settings.image_QIQV7DKvhSvP9Sql | image_url: width: 524 | image_tag: alt: 'Fair condition', loading: 'lazy' }}
+              {%- else -%}
+                <img src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/YyUk3ZVS9URIJ9OB/fair.webp?width=524" alt="Fair" loading="lazy" style="border-radius:8px;max-width:100%;margin-bottom:10px">
+              {%- endif -%}
+              <p>{{ section.settings.text_cEAyY95kUHYxkgfC | strip_html }}</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="grest-divider"></div>
+
+  {%- comment -%} ━━━ 8. FREE SHIPPING ━━━ {%- endcomment -%}
+  <div class="grest-bg-gray">
+    <div class="grest-container">
+      <div class="grest-two-col" style="align-items:center">
+
+        <div class="grest-two-col__left" style="display:flex;align-items:center;justify-content:center;padding:20px">
+          {%- if section.settings.image_zrgsHBU62EKVeh1B != blank -%}
+            {{ section.settings.image_zrgsHBU62EKVeh1B | image_url: width: 224 | image_tag: class: 'grest-shipping-img', alt: 'Free Delivery', loading: 'lazy' }}
+          {%- else -%}
+            <img class="grest-shipping-img" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/aA3azCzOman1F26v/freedelivery99dc8300-8783-4866-aeb0-65e96716a007.webp?width=224" alt="Free Delivery" loading="lazy">
+          {%- endif -%}
+        </div>
+
+        <div class="grest-two-col__right">
+          <div class="grest-section-title">{{ section.settings.text_YZbEQXu4NjdrmHIz | strip_html }}</div>
+          <div class="grest-section-subtitle">{{ section.settings.text_0MwohQWVyQ2GtT2A }}</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{%- comment -%} ━━━ JAVASCRIPT — Accordion + Tabs ━━━ {%- endcomment -%}
+<script>
+(function () {
+  'use strict';
+
+  /* ── Accordion ── */
+  document.querySelectorAll('.grest-accordion__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.grest-accordion__item');
+      var container = btn.closest('.grest-accordion');
+      var isOpen = item.classList.contains('is-open');
+
+      /* close all siblings */
+      container.querySelectorAll('.grest-accordion__item').forEach(function (i) {
+        i.classList.remove('is-open');
+        i.querySelector('.grest-accordion__btn').setAttribute('aria-expanded', 'false');
+      });
+
+      /* open clicked if it was closed */
+      if (!isOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ── Tabs ── */
+  document.querySelectorAll('.grest-tabs').forEach(function (tabsEl) {
+    tabsEl.querySelectorAll('.grest-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-tab');
+
+        /* deactivate all buttons & panels in this tabs group */
+        tabsEl.querySelectorAll('.grest-tab-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        tabsEl.querySelectorAll('.grest-tab-panel').forEach(function (p) { p.classList.remove('is-active'); });
+
+        /* activate clicked */
+        btn.classList.add('is-active');
+        var panel = tabsEl.querySelector('#' + targetId);
+        if (panel) panel.classList.add('is-active');
+      });
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Why Choose Grest",
+  "tag": "section",
+  "enabled_on": { "templates": ["*"] },
+  "settings": [
+    { "type": "richtext", "id": "text_isVhMacc7QYYEz7K", "label": "Hero — Title", "default": "<h3><strong>Why Grest</strong></h3>" },
+    { "type": "richtext", "id": "text_9Y05xMnoGKbNvrUu", "label": "Intro — Problem paragraph", "default": "<h3><strong>When it comes to purchasing pre-owned tech, the experience can be unpredictable. This is mainly due to the grading systems used by most dealers, which are broad, lack specificity, and often rely on personal opinions rather than concrete data.</strong></h3>" },
+    { "type": "richtext", "id": "text_ENcAyypVqG7WVol6", "label": "Intro — Why Grest heading", "default": "<h3><strong>Why buy from <a href=\"http://Grest.in\">Grest.in</a>?</strong></h3>" },
+    { "type": "richtext", "id": "text_4lzYvSZAWsQBmL2V", "label": "Intro — Solution paragraph", "default": "<h3><strong>Recognizing the need for a more secure and scientific approach, we set out to redefine the entire process of making used and refurbished phones more accessible to everyone, making it safer, smarter, and more scientific.</strong></h3>" },
+    { "type": "image_picker", "id": "image_cN4DO1Gp9ZBqnUxH", "label": "Badge — 6 Months Warranty icon" },
+    { "type": "richtext", "id": "text_cEDFH5eqBYng5F8t", "label": "Badge — 6 Months Warranty title", "default": "<h3>Upto 12 Months Warranty*</h3>" },
+    { "type": "richtext", "id": "text_M4hht9AVHWPMIHXk", "label": "Badge — 6 Months Warranty desc", "default": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>" },
+    { "type": "image_picker", "id": "image_K8EGBZk4I7969Xhx", "label": "Badge — Quality Checks icon" },
+    { "type": "richtext", "id": "text_Eb9ARCyBkrlkzzMQ", "label": "Badge — Quality Checks title", "default": "<h3>50+ Quality Checks</h3>" },
+    { "type": "richtext", "id": "text_hOnbNS6D8zMgWCIz", "label": "Badge — Quality Checks desc", "default": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>" },
+    { "type": "image_picker", "id": "image_WxGXriMfM81HwRDm", "label": "Badge — 7 Days Returns icon" },
+    { "type": "richtext", "id": "text_MWBM8hJHODRrX7g2", "label": "Badge — 7 Days Returns title", "default": "<h3>7 Days Easy Returns</h3>" },
+    { "type": "richtext", "id": "text_zdWoTU3sr9HTwGHd", "label": "Badge — 7 Days Returns desc", "default": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>" },
+    { "type": "image_picker", "id": "image_uLJ7lJaVwBmHomvJ", "label": "Badge — Tested & Certified icon" },
+    { "type": "richtext", "id": "text_tx1IkoJo1mYnn6g0", "label": "Badge — Tested & Certified title", "default": "<h3>Tested and Certified by Experts</h3>" },
+    { "type": "richtext", "id": "text_XFQUMy4P8OcE9raB", "label": "Badge — Tested & Certified desc", "default": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>" },
+    { "type": "image_picker", "id": "image_nZeXaBJpd79S9ptp", "label": "Badge — Free Shipping icon" },
+    { "type": "richtext", "id": "text_VNezYw1r14eGgCz1", "label": "Badge — Free Shipping title", "default": "<h3>Free Shipping</h3>" },
+    { "type": "richtext", "id": "text_M3OrW3X1DRdOHmUW", "label": "Badge — Free Shipping desc", "default": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>" },
+    { "type": "richtext", "id": "text_nqjPPTSmI77RLHaA", "label": "Warranty — Heading", "default": "<h3><strong>up to 12 months warranty*</strong></h3>" },
+    { "type": "richtext", "id": "text_iaJElTkSqh2bbbFS", "label": "Warranty — Summary", "default": "<h3><strong>GREST provides up to 12 months warranty* on every mobile purchased, starting from the date mentioned on the invoice. The warranty covers any issues in the phone that are not as intended or designed.</strong></h3>" },
+    { "type": "richtext", "id": "text_thaJLWNzTv2KGKwQ", "label": "Warranty — What is covered label", "default": "<h3><strong>What is covered?</strong></h3>" },
+    { "type": "richtext", "id": "text_NhXT16KA9o40ZNjc", "label": "Warranty — Coverage detail", "default": "<h3><strong>Grest provides up to 12 months warranty* on every mobile purchased, starting from the date mentioned on the invoice.</strong></h3>" },
+    { "type": "richtext", "id": "text_nijESRD1vRqGsVBP", "label": "Warranty — Claim steps label", "default": "<h3><strong>To claim the warranty, follow these steps:</strong></h3>" },
+    { "type": "richtext", "id": "text_7Of2OqiRhrhn7xXd", "label": "Warranty — Claim steps list", "default": "<ul><li><h3><strong>Share a video demonstrating the prevailing issue to <a href=\"mailto:care@grest.in\">care@grest.in</a>.</strong></h3></li><li><h3><strong>Send your phone number, order number, or IMEI number to <a href=\"mailto:care@grest.in\">care@grest.in</a>.</strong></h3></li></ul>" },
+    { "type": "richtext", "id": "text_8STP7MUNIj0kpirD", "label": "FAQ — Section heading", "default": "<h3><strong>Frequently Asked Question</strong></h3>" },
+    { "type": "richtext", "id": "text_9clFfLwxkNvC3PY5", "label": "FAQ 1 — Question", "default": "<h3><strong>When will my phone will be delivered?</strong></h3>" },
+    { "type": "richtext", "id": "text_HXWDj5QpVHofOjhw", "label": "FAQ 1 — Answer", "default": "<p><strong>Phone will be delivered within 15 days from the date of your purchase.</strong></p>" },
+    { "type": "richtext", "id": "text_RLtRyRKJDMJXkMRd", "label": "FAQ 2 — Question", "default": "<h3><strong>Return policy:</strong></h3>" },
+    { "type": "richtext", "id": "text_vgf8PnlWuUGLfJSz", "label": "FAQ 2 — Answer", "default": "<p>Return requests are applicable within 7 days of phone delivery.</p>" },
+    { "type": "richtext", "id": "text_R9p9wZKEzo3NvWZd", "label": "FAQ 3 — Question", "default": "<h3><strong>How much time will GREST take to resolve my query if it is under warranty?</strong></h3>" },
+    { "type": "richtext", "id": "text_msPufhJeUkxd7MY7", "label": "FAQ 3 — Answer", "default": "<p>Our team typically resolves issues within 48 to 72 hours from the time you submit your query.</p>" },
+    { "type": "richtext", "id": "text_1uer3AHjTvdEK0UL", "label": "FAQ 4 — Question", "default": "<h3><strong>What is not covered under warranty?</strong></h3>" },
+    { "type": "richtext", "id": "text_fira0UJkMVUBFtn0", "label": "FAQ 4 — Answer", "default": "<p><strong>The warranty is not applicable under the following scenarios:</strong></p><ul><li><p>Accidental damage of any kind.</p></li><li><p>Water damage, tampering with internal hardware.</p></li><li><p>Jailbroken devices.</p></li></ul>" },
+    { "type": "richtext", "id": "text_zWbysyl2qwCcsJMe", "label": "QC — Sidebar heading", "default": "<h3><strong>Grest Certified 50 Points Quality Check</strong></h3>" },
+    { "type": "richtext", "id": "text_ifuXywNpgOWFzCaU", "label": "QC — Sidebar body", "default": "<h3><strong>Our 50-point Quality Check is like giving each phone a thorough health checkup. We carefully examine 50 different aspects to make sure everything works perfectly.</strong></h3>" },
+    { "type": "text", "id": "tab_title_xOyEpBGtW5t53XpU", "label": "QC Tab 1 — Label", "default": "Functionality Test" },
+    { "type": "text", "id": "tab_title_mIhMkziwhlDRpNFI", "label": "QC Tab 2 — Label", "default": "Protection Checks" },
+    { "type": "text", "id": "tab_title_7UVoY3RhuWNg4NaU", "label": "QC Tab 3 — Label", "default": "Battery Checks" },
+    { "type": "text", "id": "tab_title_GtNf4HwbN9mMpk5d", "label": "QC Tab 4 — Label", "default": "Cosmetic Checks" },
+    { "type": "richtext", "id": "text_NA0iorzWFLXabHx4", "label": "Func 01", "default": "<p><strong>Power Button</strong></p>" },
+    { "type": "richtext", "id": "text_ym9UkALryjHbnk1G", "label": "Func 02", "default": "<p><strong>Power On</strong></p>" },
+    { "type": "richtext", "id": "text_9AfmK6wuvGh0DAjd", "label": "Func 03", "default": "<p><strong>Device Charging</strong></p>" },
+    { "type": "richtext", "id": "text_dJiih2s1sagI9LXf", "label": "Func 04", "default": "<p><strong>Charging Port</strong></p>" },
+    { "type": "richtext", "id": "text_geErLiY3O8Twf9NQ", "label": "Func 05", "default": "<p><strong>Device Firmware</strong></p>" },
+    { "type": "richtext", "id": "text_7ik00GG5WmkGc1UL", "label": "Func 06", "default": "<p><strong>Connectivity</strong></p>" },
+    { "type": "richtext", "id": "text_NwfQT1fARPY8RdaN", "label": "Func 07", "default": "<p><strong>Wi-Fi</strong></p>" },
+    { "type": "richtext", "id": "text_HBvsnT5yhRa4gL35", "label": "Func 08", "default": "<p><strong>Bluetooth</strong></p>" },
+    { "type": "richtext", "id": "text_erfIQTVT41BndZCI", "label": "Func 09", "default": "<p><strong>Cellular</strong></p>" },
+    { "type": "richtext", "id": "text_o9qpcZ4AxILDS2d5", "label": "Func 10", "default": "<p><strong>GPS Connectivity</strong></p>" },
+    { "type": "richtext", "id": "text_yx9LVR0ZDYFRescO", "label": "Func 11", "default": "<p><strong>WLAN Connection</strong></p>" },
+    { "type": "richtext", "id": "text_2SwJ4OqLDp3MESvf", "label": "Func 12", "default": "<p><strong>Location Services</strong></p>" },
+    { "type": "richtext", "id": "text_6Y6oYSkqdi1uQVq5", "label": "Func 13", "default": "<p><strong>NFC Check</strong></p>" },
+    { "type": "richtext", "id": "text_xMgcwg8Q1BFypGYQ", "label": "Func 14", "default": "<p><strong>SIM Reader Test</strong></p>" },
+    { "type": "richtext", "id": "text_aa97cad143uYqv2E", "label": "Func 15", "default": "<p><strong>SIM Tray Check</strong></p>" },
+    { "type": "richtext", "id": "text_oNYUs23O9gpKpZJb", "label": "Func 16", "default": "<p><strong>Rotation Check</strong></p>" },
+    { "type": "richtext", "id": "text_gZnOaVzGah0WfUaA", "label": "Func 17", "default": "<p><strong>Call Test</strong></p>" },
+    { "type": "richtext", "id": "text_mrNaqvcSu8eUgIdv", "label": "Func 18", "default": "<p><strong>Headphone Jack Test</strong></p>" },
+    { "type": "richtext", "id": "text_RzcfWpNeKvs63Qua", "label": "Func 19", "default": "<p><strong>iOS Activation Check</strong></p>" },
+    { "type": "richtext", "id": "text_VMopFsJ7luXEgG3x", "label": "Func 20", "default": "<p><strong>iCloud Account Removal</strong></p>" },
+    { "type": "richtext", "id": "text_filhZ8ublQ7fu6TN", "label": "Func 21", "default": "<p><strong>Certified Data Wipe</strong></p>" },
+    { "type": "richtext", "id": "text_qmLFRV8LDzRRiejc", "label": "Func 22", "default": "<p><strong>Complete Device Passcode Unlock</strong></p>" },
+    { "type": "richtext", "id": "text_EfHL3mvSgaJ2BtW0", "label": "Func 23", "default": "<p><strong>Rooted Check</strong></p>" },
+    { "type": "richtext", "id": "text_5LmwGPaxU3T0SRIR", "label": "Func 24", "default": "<p><strong>Jailbroken Check</strong></p>" },
+    { "type": "richtext", "id": "text_w3LLr2RLtLQxJ2eN", "label": "Func 25", "default": "<p><strong>Complete Manual Erase</strong></p>" },
+    { "type": "richtext", "id": "text_kZyWz4VLcLUPaNiS", "label": "Func 26", "default": "<p><strong>Flash Functionality</strong></p>" },
+    { "type": "richtext", "id": "text_4rF4aXLhUNt8JaC7", "label": "Func 27", "default": "<p><strong>Accelerometer Test</strong></p>" },
+    { "type": "richtext", "id": "text_0q4DN5LAsh3UJVWB", "label": "Func 28", "default": "<p><strong>Barometer Test</strong></p>" },
+    { "type": "richtext", "id": "text_5Ra2ikq8j9Z6KARy", "label": "Func 29", "default": "<p><strong>Gyroscope Check</strong></p>" },
+    { "type": "richtext", "id": "text_BTBGgn1dRZDgljMZ", "label": "Func 30", "default": "<p><strong>Proximity Sensor</strong></p>" },
+    { "type": "richtext", "id": "text_PGOheNs4Rbiw9Xi5", "label": "Func 31", "default": "<p><strong>Light Sensor</strong></p>" },
+    { "type": "richtext", "id": "text_bxoo3eXuZm4CN6pM", "label": "Func 32", "default": "<p><strong>Microphone</strong></p>" },
+    { "type": "richtext", "id": "text_hk9UnKduJIHd2kHS", "label": "Func 33", "default": "<p><strong>Video Microphone</strong></p>" },
+    { "type": "richtext", "id": "text_UMeQVFThJkpOc2qP", "label": "Func 34", "default": "<p><strong>Voice Memo Recorder</strong></p>" },
+    { "type": "richtext", "id": "text_vLMzS41rA9w0pomY", "label": "Func 35", "default": "<p><strong>Speaker</strong></p>" },
+    { "type": "richtext", "id": "text_OuwGViFtpQ3EiT7n", "label": "Func 36", "default": "<p><strong>Loudspeaker</strong></p>" },
+    { "type": "richtext", "id": "text_oKHNJgNrzOmw6jxB", "label": "Func 37", "default": "<p><strong>Volume Up/Down</strong></p>" },
+    { "type": "richtext", "id": "text_gSzxxSBunYp9hT5W", "label": "Func 38", "default": "<p><strong>Mute Switch Test</strong></p>" },
+    { "type": "richtext", "id": "text_L3zq0mShOs7O79va", "label": "Func 39", "default": "<p><strong>Complete Factory Reset</strong></p>" },
+    { "type": "richtext", "id": "text_N5Kfdmavmx6nPues", "label": "Func 40", "default": "<p><strong>Vibration</strong></p>" },
+    { "type": "richtext", "id": "text_qz9Zl1rg23Plohj4", "label": "Func 41", "default": "<p><strong>Lock/Unlock Button</strong></p>" },
+    { "type": "richtext", "id": "text_uRUZgP4K4IXI9K2Y", "label": "Func 42", "default": "<p><strong>Digitizer</strong></p>" },
+    { "type": "richtext", "id": "text_rt7ASzg3rV8wXcma", "label": "Func 43", "default": "<p><strong>LCD Screen Check</strong></p>" },
+    { "type": "richtext", "id": "text_So9D5wtCtCj8c7l0", "label": "Func 44", "default": "<p><strong>Liquid Damage Check</strong></p>" },
+    { "type": "richtext", "id": "text_2eGRM3sneESlaAIj", "label": "Func 45", "default": "<p><strong>Multi Touch Screen Check</strong></p>" },
+    { "type": "richtext", "id": "text_CndXV17DMJNlOclQ", "label": "Func 46", "default": "<p><strong>Force Touch Screen Check</strong></p>" },
+    { "type": "richtext", "id": "text_wqprvnMwZYvCR1be", "label": "Func 47", "default": "<p><strong>3D Touch</strong></p>" },
+    { "type": "richtext", "id": "text_xWe3ATeynxgtwLVN", "label": "Func 48", "default": "<p><strong>Fingerprint Scanner</strong></p>" },
+    { "type": "richtext", "id": "text_TpgM8XPZYwaYT6OS", "label": "Func 49", "default": "<p><strong>Touch ID</strong></p>" },
+    { "type": "richtext", "id": "text_QTghKk6vW046pnoR", "label": "Func 50", "default": "<p><strong>Face ID</strong></p>" },
+    { "type": "richtext", "id": "text_F0vLWm7IDwTi8U4Z", "label": "Func 51", "default": "<p><strong>Front Facing Camera</strong></p>" },
+    { "type": "richtext", "id": "text_AdDFZld2sfVfbcq4", "label": "Func 52", "default": "<p><strong>Call Test</strong></p>" },
+    { "type": "richtext", "id": "text_gfhsI7WWWzjSviYl", "label": "Func 53", "default": "<p><strong>Rear Camera Image Capture</strong></p>" },
+    { "type": "richtext", "id": "text_JXvPwEKCFngYaPXG", "label": "Prot 01", "default": "<p><strong>Device Colour</strong></p>" },
+    { "type": "richtext", "id": "text_SG6OF7IIhvFXktPR", "label": "Prot 02", "default": "<p><strong>Device Network</strong></p>" },
+    { "type": "richtext", "id": "text_Kqyx4TBdseBh9K49", "label": "Prot 03", "default": "<p><strong>Wi-Fi Connect</strong></p>" },
+    { "type": "richtext", "id": "text_RUwCLdCaqriCxmE5", "label": "Prot 04", "default": "<p><strong>Bluetooth Connect</strong></p>" },
+    { "type": "richtext", "id": "text_rAgGxYzx30DfHZnk", "label": "Prot 05", "default": "<p><strong>AssetWatch Check</strong></p>" },
+    { "type": "richtext", "id": "text_co9q68OVW2LjY14x", "label": "Prot 06", "default": "<p><strong>Device Counterfeit Check</strong></p>" },
+    { "type": "richtext", "id": "text_vUFX7AEtMAzDB9Nx", "label": "Prot 07", "default": "<p><strong>National Mobile Property Register Check</strong></p>" },
+    { "type": "richtext", "id": "text_iJkuggy4cmsutNZJ", "label": "Prot 08", "default": "<p><strong>Device Finance Check</strong></p>" },
+    { "type": "richtext", "id": "text_KK1JvsxnLr3O2JSZ", "label": "Prot 09", "default": "<p><strong>Device Insurance Claim Check</strong></p>" },
+    { "type": "richtext", "id": "text_ISww37htZm3y9fM0", "label": "Prot 10", "default": "<p><strong>Device Colour</strong></p>" },
+    { "type": "richtext", "id": "text_bI1DFJzfVOwvvhqj", "label": "Prot 11", "default": "<p><strong>Device Network</strong></p>" },
+    { "type": "richtext", "id": "text_yLyETRbj3j6xb09Q", "label": "Prot 12", "default": "<p><strong>Wi-Fi Connect</strong></p>" },
+    { "type": "richtext", "id": "text_YxKMUd2qMuZ79PBJ", "label": "Prot 13", "default": "<p><strong>Bluetooth Connect</strong></p>" },
+    { "type": "richtext", "id": "text_zDGjitmlRQe3SZHm", "label": "Prot 14", "default": "<p><strong>AssetWatch Check</strong></p>" },
+    { "type": "richtext", "id": "text_V9QKcYNeTuFKjuEO", "label": "Prot 15", "default": "<p><strong>Device Counterfeit Check</strong></p>" },
+    { "type": "richtext", "id": "text_o2VQ0lrcgwDBsB2h", "label": "Prot 16", "default": "<p><strong>Device Clone Check</strong></p>" },
+    { "type": "richtext", "id": "text_33USyKIjTBNbQH6p", "label": "Prot 17", "default": "<p><strong>National Mobile Property Register Check</strong></p>" },
+    { "type": "richtext", "id": "text_KGiOMr1uH7r8xIvm", "label": "Prot 18", "default": "<p><strong>Device Finance Check</strong></p>" },
+    { "type": "richtext", "id": "text_gVc87Zsy0Tsa6JRb", "label": "Prot 19", "default": "<p><strong>Device Insurance Claim Check</strong></p>" },
+    { "type": "richtext", "id": "text_4fn8CUREe8kvn7SB", "label": "Batt 01", "default": "<p><strong>Cycle Count</strong></p>" },
+    { "type": "richtext", "id": "text_0RcOU8Wqp33AEGpq", "label": "Batt 02", "default": "<p><strong>Power On</strong></p>" },
+    { "type": "richtext", "id": "text_Rhh1QWsohKO3RZmW", "label": "Batt 03", "default": "<p><strong>Health Percentage</strong></p>" },
+    { "type": "richtext", "id": "text_zvzbQhbGHrLf3bwb", "label": "Batt 04", "default": "<p><strong>Battery Resistance Reading</strong></p>" },
+    { "type": "richtext", "id": "text_zFJB99bpiIDdDtkf", "label": "Batt 05", "default": "<p><strong>Battery Full Charge Reading</strong></p>" },
+    { "type": "richtext", "id": "text_HdfSnKImuMZRHMbL", "label": "Batt 06", "default": "<p><strong>Battery Temperature Range Reading</strong></p>" },
+    { "type": "richtext", "id": "text_el0U1agEDYXYS0c4", "label": "Cosm 01", "default": "<p><strong>Case bend alignment test</strong></p>" },
+    { "type": "richtext", "id": "text_PDIFoAQ6jBHx2Gmr", "label": "Cosm 02", "default": "<p><strong>Outer casing test</strong></p>" },
+    { "type": "richtext", "id": "text_LfiU1LPJlTLgtvhB", "label": "Cosm 03", "default": "<p><strong>Screen Watermarks Test</strong></p>" },
+    { "type": "richtext", "id": "text_1MiZ2ksMf9J4ZFWD", "label": "Cosm 04", "default": "<p><strong>Screen Cracks/Chips Test</strong></p>" },
+    { "type": "richtext", "id": "text_Q2VU56NBs61b189I", "label": "Cosm 05", "default": "<p><strong>Screen Lifting Check</strong></p>" },
+    { "type": "richtext", "id": "text_SlT6Kvuc8CsnnLNF", "label": "Cosm 06", "default": "<p><strong>Screen Pixel Check</strong></p>" },
+    { "type": "richtext", "id": "text_pnDdWzXq3oL558Sg", "label": "Cosm 07", "default": "<p><strong>Screen Resolution Test</strong></p>" },
+    { "type": "richtext", "id": "text_x0Vcwsd6BOZDjzPV", "label": "Cosm 08", "default": "<p><strong>Ports / Jack Cosmetic Check</strong></p>" },
+    { "type": "richtext", "id": "text_M57gdTBdylc0WWgO", "label": "Cosm 09", "default": "<p><strong>SIM Tray Cosmetics</strong></p>" },
+    { "type": "richtext", "id": "text_lAmLRWLoZfEX5PIh", "label": "Cosm 10", "default": "<p><strong>Button Cosmetic Check</strong></p>" },
+    { "type": "richtext", "id": "text_2UK9PI9ZpUt6j8Gb", "label": "Cosm 11", "default": "<p><strong>Casing Check</strong></p>" },
+    { "type": "richtext", "id": "text_01oLYg1FH7JccOfY", "label": "Cosm 12", "default": "<p><strong>Device Camera Check</strong></p>" },
+    { "type": "richtext", "id": "text_FLwR36fPHpiKAPJh", "label": "Cosm 13", "default": "<p><strong>Screen Burn Test</strong></p>" },
+    { "type": "richtext", "id": "text_5pzEejpEaozu0DSi", "label": "Cosm 14", "default": "<p><strong>Screen Green Frame Test</strong></p>" },
+    { "type": "image_picker", "id": "image_w1BmdAhkFBvdJlHn", "label": "Return Policy — Image" },
+    { "type": "richtext", "id": "text_pVr2HmszpTXptS8I", "label": "Return Policy — Heading", "default": "<h3><strong>Return Policy</strong></h3>" },
+    { "type": "richtext", "id": "text_1T1OJXNIVCpw9IRa", "label": "Return Policy — Body", "default": "<h3><strong>Return requests are accepted within 7 days of receiving your phone.</strong></h3>" },
+    { "type": "richtext", "id": "text_Qwtui7wcFWhdjr39", "label": "Grading — Heading", "default": "<h3><strong>Tested and Certified by Experts</strong></h3>" },
+    { "type": "richtext", "id": "text_ea3k13zbX6gexvuy", "label": "Grading — Sub-heading", "default": "<h3><strong>Grest Inspection and Grading</strong></h3>" },
+    { "type": "richtext", "id": "text_OvWt02asevsPAYI3", "label": "Grading — Description", "default": "<h3><strong>Grest Grading is our way of carefully evaluating and categorising the condition of devices, ensuring transparency and accuracy.</strong></h3>" },
+    { "type": "richtext", "id": "text_wMx3WL6dLAv3stkz", "label": "Grading — Conditions label", "default": "<p>Conditions</p>" },
+    { "type": "text", "id": "tab_title_SZcLZMotgLfqvFg8", "label": "Grade Tab 1 — Label", "default": "Superb" },
+    { "type": "image_picker", "id": "image_RwExjylxvho6ihp1", "label": "Grade Tab 1 — Image" },
+    { "type": "richtext", "id": "text_yJEEUomPP2SxozIW", "label": "Grade Tab 1 — Description", "default": "<p><strong>The phone you will receive is in superb condition. While there might be a few extremely faint scratches on the frame and screen, there are no significant signs of usage.</strong></p>" },
+    { "type": "text", "id": "tab_title_Od4BtsYN2sdRhOlI", "label": "Grade Tab 2 — Label", "default": "Good" },
+    { "type": "image_picker", "id": "image_nuknh31UBkiUjibP", "label": "Grade Tab 2 — Image" },
+    { "type": "richtext", "id": "text_e1lV2ACeVyxWzaRE", "label": "Grade Tab 2 — Description", "default": "<p><strong>The phone will exhibit noticeable indications of use, including scratches and blemishes on the frame and screen.</strong></p>" },
+    { "type": "text", "id": "tab_title_SnTkoW9Oxo2V4jmf", "label": "Grade Tab 3 — Label", "default": "Fair" },
+    { "type": "image_picker", "id": "image_QIQV7DKvhSvP9Sql", "label": "Grade Tab 3 — Image" },
+    { "type": "richtext", "id": "text_cEAyY95kUHYxkgfC", "label": "Grade Tab 3 — Description", "default": "<p><strong>The phone displays numerous marks, dents, and scratches on the frame, with visible scratches on the screen. However, the screen remains uncracked and fully intact.</strong></p>" },
+    { "type": "image_picker", "id": "image_zrgsHBU62EKVeh1B", "label": "Free Shipping — Image" },
+    { "type": "richtext", "id": "text_YZbEQXu4NjdrmHIz", "label": "Free Shipping — Heading", "default": "<h3><strong>Free Shipping</strong></h3>" },
+    { "type": "richtext", "id": "text_0MwohQWVyQ2GtT2A", "label": "Free Shipping — Body", "default": "<h3><strong>We make ordering from Grest easy! We ensure stress-free shipping by focusing on proper packaging, timely delivery, and regular updates.</strong></h3>" },
+    { "type": "header", "content": "Section Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 0 }
+  ],
+  "presets": [{ "name": "Why Choose Grest" }]
+}
+{% endschema %}

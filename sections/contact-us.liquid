@@ -1,0 +1,731 @@
+{% comment %} Contact Us — Radical Retail / Grest.in {% endcomment %}
+<div class="__instant iyrEJ1Ras0ANpbldI grest-contact-wrap" data-instant-id="yrEJ1Ras0ANpbldI" data-instant-version="4.3.5" data-instant-layout="SECTION" data-section-id="{{ section.id }}">
+
+{%- style -%}
+@import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Base ─────────────────────────────────────── */
+  --grest-bg:          #FFFFFF;               /* white base */
+  --grest-surface:     #f7f7f7;               /* neutral surface */
+  --grest-card:        #F5F4F4;               /* light card (neutral tint) */
+  --grest-border:      rgba(45, 46, 130, 0.10); /* secondary-tinted border */
+
+  /* ── Brand / Accent ──────────────────────────── */
+  --grest-gold:        #EB2652;               /* primary — replaces gold */
+  --grest-gold-light:  #F2607E;              /* primary lightened */
+  --grest-gold-dim:    rgba(235, 38, 82, 0.12); /* primary wash */
+  --grest-accent:      #2D2E82;              /* secondary — deep indigo */
+
+  /* ── Text ────────────────────────────────────── */
+  --grest-text:        #1A1A2E;              /* near-black with indigo warmth */
+  --grest-muted:       #8C8A8A;              /* neutral mid-tone */
+
+  /* ── Inputs ──────────────────────────────────── */
+  --grest-input-bg:    #F7f7f7;              /* very light neutral */
+
+  /* ── Typography ──────────────────────────── */
+  --ff-display: 'Spline Sans', sans-serif;
+  --ff-body:    'Spline Sans', sans-serif;
+}
+
+.grest-contact-wrap * { box-sizing: border-box; margin: 0; padding: 0; }
+.grest-contact-wrap { background: var(--grest-bg); color: var(--grest-text); font-family: var(--ff-body); overflow: hidden; }
+
+
+
+/* ─── DIVIDER ─────────────────────────────────────────────── */
+.grest-divider {
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--grest-gold), transparent);
+  opacity: 0.4;
+}
+
+/* ─── MAIN LAYOUT ────────────────────────────────────────── */
+.grest-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+@media (max-width: 900px) {
+  .grest-main { grid-template-columns: 1fr; padding: 60px 24px; }
+}
+
+/* ─── INFO PANEL ─────────────────────────────────────────── */
+.grest-info {
+  padding-right: 64px;
+  border-right: 1px solid var(--grest-border);
+}
+@media (max-width: 900px) {
+  .grest-info { padding-right: 0; border-right: none; border-bottom: 1px solid var(--grest-border); padding-bottom: 60px; margin-bottom: 60px; }
+}
+
+.grest-section-label {
+  font-family: var(--ff-body);
+  font-size: 10px; 
+  letter-spacing: 0.35em; 
+  text-transform: uppercase;
+  color: var(--grest-gold); 
+  font-weight: 600; 
+  margin-bottom: 32px;
+  display: flex; 
+  align-items: center; 
+  gap: 10px;
+}
+.grest-section-label::after { content: ''; flex: 1; height: 1px; background: var(--grest-border); }
+
+.grest-company-name {
+  font-family: var(--ff-display);
+  font-size: 32px; 
+  font-weight: 700;
+  line-height: 1.2; 
+  margin-bottom: 8px;
+  color: var(--grest-text);
+}
+.grest-gstin {
+  font-family: var(--ff-body);
+  font-size: 11px; 
+  letter-spacing: 0.15em; 
+  color: var(--grest-muted);
+  text-transform: uppercase; 
+  margin-bottom: 48px; 
+  font-weight: 500;
+}
+.grest-gstin span { color: var(--grest-gold); }
+
+.grest-contact-items { display: flex; flex-direction: column; gap: 0; }
+.grest-contact-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--grest-border);
+  transition: all 0.3s ease;
+}
+.grest-contact-item:last-child { border-bottom: none; }
+.grest-contact-item:hover .grest-icon-wrap { background: var(--grest-gold-dim); border-color: var(--grest-gold); }
+.grest-contact-item:hover .grest-icon-wrap svg { stroke: var(--grest-gold-light); }
+
+.grest-icon-wrap {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border: 1px solid var(--grest-border);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.02);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s ease;
+}
+.grest-icon-wrap svg { width: 18px; height: 18px; stroke: var(--grest-muted); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+
+.grest-item-label { font-family: var(--ff-body); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grest-muted); margin-bottom: 6px; font-weight: 600; }
+.grest-item-value { font-family: var(--ff-body); font-size: 14px; color: var(--grest-text); line-height: 1.6; font-weight: 400; }
+.grest-item-value a { color: var(--grest-gold); text-decoration: none; transition: opacity 0.2s; }
+.grest-item-value a:hover { opacity: 0.75; }
+
+/* ─── MAP ────────────────────────────────────────────────── */
+.grest-map-wrap {
+  margin-top: 40px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--grest-border);
+  position: relative;
+}
+.grest-map-label {
+  position: absolute;
+  z-index: 10;
+  background: rgba(10,10,11,0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--grest-border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--grest-gold); font-weight: 500;
+}
+.grest-map-wrap iframe {
+  width: 100%; height: 240px; border: none; display: block;
+  filter: saturate(1.2) brightness(0.95) contrast(1.1);
+  opacity: 1;
+}
+
+/* ─── FORM PANEL ─────────────────────────────────────────── */
+.grest-form-panel {
+  padding-left: 64px;
+}
+@media (max-width: 900px) {
+  .grest-form-panel { padding-left: 0; }
+}
+
+.grest-intro-section {
+  margin-bottom: 60px;
+  text-align: center;
+}
+.grest-intro-title {
+  font-family: var(--ff-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 16px;
+  color: var(--grest-text);
+}
+.grest-intro-title em {
+  font-style: italic;
+  color: var(--grest-gold);
+}
+.grest-intro-subtitle {
+  font-family: var(--ff-body);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--grest-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+@media (max-width: 900px) {
+  .grest-intro-section { margin-bottom: 40px; text-align: center; }
+  .grest-intro-title { font-size: 32px; }
+}
+
+.grest-form-heading {
+  font-family: var(--ff-display);
+  font-size: 28px; 
+  font-weight: 700;
+  line-height: 1.2; 
+  margin-bottom: 16px;
+  color: var(--grest-text);
+}
+.grest-form-heading em { font-style: italic; color: var(--grest-gold); }
+.grest-form-tagline { font-family: var(--ff-body); font-size: 14px; color: var(--grest-muted); margin-bottom: 32px; line-height: 1.7; }
+
+.grest-form { display: flex; flex-direction: column; gap: 20px; }
+
+.grest-field { display: flex; flex-direction: column; gap: 8px; }
+.grest-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 560px) { .grest-field-row { grid-template-columns: 1fr; } }
+
+.grest-label {
+  font-family: var(--ff-body);
+  font-size: 10px; 
+  letter-spacing: 0.25em; 
+  text-transform: uppercase;
+  color: var(--grest-muted); 
+  font-weight: 600;
+}
+.grest-input,
+.grest-textarea,
+.grest-select {
+  background: var(--grest-input-bg);
+  border: 1px solid var(--grest-border);
+  border-radius: 10px;
+  color: var(--grest-text);
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.grest-input::placeholder,
+.grest-textarea::placeholder { color: black; }
+.grest-input:focus,
+.grest-textarea:focus,
+.grest-select:focus {
+  border-color: var(--grest-gold);
+  box-shadow: 0 0 0 3px var(--grest-gold-dim);
+}
+.grest-textarea { resize: vertical; min-height: 130px; }
+.grest-select { cursor: pointer; }
+.grest-select option { background: var(--grest-surface); }
+
+.grest-submit-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.grest-btn {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 10px;
+  background: var(--grest-gold);
+  color: white;
+  font-family: var(--ff-body);
+  font-size: 12px; 
+  font-weight: 700;
+  letter-spacing: 0.2em; 
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border: none; border-radius: 10px; cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative; overflow: hidden;
+}
+.grest-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.grest-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(235, 38, 82, 0.4); }
+.grest-btn:hover::after { opacity: 1; }
+.grest-btn:active { transform: translateY(0); }
+.grest-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.grest-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s; }
+.grest-btn:hover:not(:disabled) svg { transform: translateX(4px); }
+
+.grest-privacy { font-family: var(--ff-body); font-size: 11px; color: var(--grest-muted); line-height: 1.5; font-weight: 400; }
+
+.grest-success {
+  display: none; position: fixed; top: 20px; right: 20px; z-index: 9999;
+  flex-direction: row; align-items: center; justify-content: space-between;
+  padding: 16px 24px; gap: 16px;
+  min-width: 320px; max-width: 480px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #D4EDDA 0%, #E8F5E9 100%);
+  border: 2px solid #28A745;
+  box-shadow: 0 8px 24px rgba(40, 167, 69, 0.25);
+  animation: toastSlideIn 0.4s ease-out;
+}
+.grest-success.visible { display: flex; }
+.grest-success-icon {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%;
+  background: #28A745; border: 2px solid #1e7e34;
+  display: flex; align-items: center; justify-content: center;
+  animation: iconPulse 0.8s ease-in-out;
+}
+.grest-success-icon svg { width: 20px; height: 20px; stroke: white; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.grest-success h3 { display: none; }
+.grest-success p { font-family: var(--ff-body); font-size: 14px; color: #155724; line-height: 1.5; margin: 0; }
+
+/* ─── ERROR STATE ──────────────────────────────────────── */
+.grest-error {
+  display: none; position: fixed; top: 20px; right: 20px; z-index: 9999;
+  flex-direction: row; align-items: center; justify-content: space-between;
+  padding: 16px 24px; gap: 16px;
+  min-width: 320px; max-width: 480px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #F8D7DA 0%, #FADBD8 100%);
+  border: 2px solid #DC3545;
+  box-shadow: 0 8px 24px rgba(220, 53, 69, 0.25);
+  animation: toastSlideIn 0.4s ease-out;
+}
+.grest-error.visible { display: flex; }
+.grest-error-icon {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%;
+  background: #DC3545; border: 2px solid #bd2130;
+  display: flex; align-items: center; justify-content: center;
+  animation: iconShake 0.6s ease-in-out;
+}
+.grest-error-icon svg { width: 20px; height: 20px; stroke: white; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.grest-error h3 { display: none; }
+.grest-error p { font-family: var(--ff-body); font-size: 14px; color: #721C24; line-height: 1.5; margin: 0; }
+
+/* ─── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(400px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes successFlash {
+  0% { opacity: 0; transform: scale(0.9); }
+  50% { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes errorFlash {
+  0% { opacity: 0; transform: translateX(-20px); }
+  50% { transform: translateX(10px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes iconPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes iconShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ─── BOTTOM BAR ─────────────────────────────────────────── */
+.grest-bottom {
+  background: var(--grest-surface);
+  border-top: 1px solid var(--grest-border);
+  padding: 24px 40px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  max-width: 100%;
+}
+.grest-bottom-brand { font-family: var(--ff-display); font-size: 18px; color: var(--grest-gold); letter-spacing: 0.05em; font-weight: 700; }
+.grest-bottom-copy { font-family: var(--ff-body); font-size: 11px; color: var(--grest-muted); letter-spacing: 0.1em; font-weight: 400; }
+
+/* ─── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes grest-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Section padding */
+.__instant[data-section-id='{{ section.id }}'] div[data-instant-type='root'] {
+  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+}
+@media screen and (min-width: 769px) {
+  .__instant[data-section-id='{{ section.id }}'] div[data-instant-type='root'] {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+}
+{%- endstyle -%}
+
+
+
+<!-- ── MAIN ─────────────────────────────────────────────── -->
+<div class="grest-main">
+
+  <!-- INFO COL -->
+  <div class="grest-info">
+    <div class="grest-section-label">Our Details</div>
+
+    <div class="grest-company-name">{{ section.settings.company_name }}</div>
+    <div class="grest-gstin">GSTIN / UIN — <span>{{ section.settings.gstin }}</span></div>
+
+    <div class="grest-contact-items">
+
+      <!-- Address -->
+      <div class="grest-contact-item">
+        <div class="grest-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="grest-item-label">Address</div>
+          <div class="grest-item-value">{{ section.settings.address }}</div>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="grest-contact-item">
+        <div class="grest-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="grest-item-label">Phone</div>
+          <div class="grest-item-value"><a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone }}</a></div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="grest-contact-item">
+        <div class="grest-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="grest-item-label">Email</div>
+          <div class="grest-item-value"><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></div>
+        </div>
+      </div>
+
+      <!-- Hours -->
+      <div class="grest-contact-item">
+        <div class="grest-icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="grest-item-label">Business Hours</div>
+          <div class="grest-item-value">{{ section.settings.hours }}</div>
+        </div>
+      </div>
+
+    </div>
+          <div class="grest-map-label">Find us on the map</div>
+
+    <!-- MAP -->
+    <div class="grest-map-wrap">
+      <iframe
+        src="https://maps.google.com/maps?q=Khasra+No+34%2F22+NK+Tower+Kanhai+Road+Sector+45+Gurugram+Haryana+122003&output=embed&z=15"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Radical Retail Location">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- FORM COL -->
+  <div class="grest-form-panel">
+    <!-- Let's Connect Section -->
+    <div class="grest-intro-section">
+      <h1 class="grest-intro-title">Let's <em>Connect</em></h1>
+      <p class="grest-intro-subtitle">Have a question or need assistance? Reach out to us and we'll be happy to help.</p>
+    </div>
+
+    <div class="grest-section-label">Send a Query</div>
+
+    <h2 class="grest-form-heading">{{ section.settings.form_heading }}</h2>
+    <p class="grest-form-tagline">{{ section.settings.form_tagline }}</p>
+
+    <div id="grest-form-container">
+      <form class="grest-form" id="grest-query-form" action="https://formspree.io/f/xwvaqwzj" method="POST">
+        <input type="hidden" name="_subject" value="New Contact Form Submission from grest.in">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+
+        <div class="grest-field-row">
+          <div class="grest-field">
+            <label class="grest-label" for="grest-name">Full Name *</label>
+            <input class="grest-input" type="text" id="grest-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="grest-field">
+            <label class="grest-label" for="grest-phone">Phone *</label>
+            <input class="grest-input" type="tel" id="grest-phone" name="phone" placeholder="+91 00000 00000" required>
+          </div>
+        </div>
+
+        <div class="grest-field">
+          <label class="grest-label" for="grest-email">Email Address *</label>
+          <input class="grest-input" type="email" id="grest-email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="grest-field">
+          <label class="grest-label" for="grest-subject">Subject</label>
+          <select class="grest-select" id="grest-subject" name="subject">
+            <option value="">Select a topic...</option>
+            <option value="service-inquiry">Service Inquiry</option>
+            <option value="parts-availability">Parts Availability</option>
+            <option value="warranty">Warranty Support</option>
+            <option value="billing">Billing / Invoice</option>
+            <option value="partnership">Partnership / B2B</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="grest-field">
+          <label class="grest-label" for="grest-message">Your Message *</label>
+          <textarea class="grest-textarea" id="grest-message" name="message" placeholder="Describe your query in detail..." required></textarea>
+        </div>
+
+        <div class="grest-submit-wrap">
+          <button class="grest-btn" type="submit">
+            Send Message
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <span class="grest-privacy">We respond within 24 hours.</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="grest-success" id="grest-success">
+      <div class="grest-success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3>Success!</h3>
+      <p id="success-message">Your message has been sent successfully. We will get back to you within 24 hours. Check your email for confirmation.</p>
+    </div>
+
+    <div class="grest-error" id="grest-error">
+      <div class="grest-error-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h3>Error</h3>
+      <p id="error-message">Please check all required fields and try again.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('grest-query-form');
+  var successDiv = document.getElementById('grest-success');
+  var successMsg = document.getElementById('success-message');
+  var errorDiv = document.getElementById('grest-error');
+  var errorMsg = document.getElementById('error-message');
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+
+  if (!form) return;
+
+  var validators = {
+    email: /^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    phone: /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,9}$/,
+    name: /^[a-zA-Z\s'-]{2,50}$/,
+    message: /^[\s\S]{10,}$/
+  };
+
+  function showToast(div, duration) {
+    div.classList.add('visible');
+    setTimeout(function() { div.classList.remove('visible'); }, duration || 5000);
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var name    = document.getElementById('grest-name').value.trim();
+    var phone   = document.getElementById('grest-phone').value.trim();
+    var email   = document.getElementById('grest-email').value.trim();
+    var message = document.getElementById('grest-message').value.trim();
+
+    successDiv.classList.remove('visible');
+    errorDiv.classList.remove('visible');
+
+    var errors = [];
+    if (!name)                                    errors.push('Full Name is required');
+    else if (!validators.name.test(name))         errors.push('Name must be 2-50 characters (letters, spaces, hyphens only)');
+
+    if (!phone)                                   errors.push('Phone number is required');
+    else if (!validators.phone.test(phone) || phone.replace(/\D/g,'').length < 10)
+                                                  errors.push('Please enter a valid phone number with minimum 10 digits');
+
+    if (!email)                                   errors.push('Email is required');
+    else if (!validators.email.test(email.toLowerCase()))
+                                                  errors.push('Please enter a valid email address (e.g., user@domain.com)');
+
+    if (!message)                                 errors.push('Message is required');
+    else if (!validators.message.test(message))   errors.push('Message must be at least 10 characters long');
+
+    if (errors.length > 0) {
+      errorMsg.textContent = errors[0];
+      showToast(errorDiv, 5000);
+      return;
+    }
+
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(function(response) {
+      if (response.ok) {
+        successMsg.textContent = 'Message sent! We\'ll get back to you within 24 hours.';
+        showToast(successDiv, 6000);
+        form.reset();
+      } else {
+        return response.json().then(function(data) {
+          var msg = (data.errors && data.errors.map(function(err) { return err.message; }).join(', '))
+                    || 'Submission failed. Please try again.';
+          throw new Error(msg);
+        });
+      }
+    })
+    .catch(function(err) {
+      errorMsg.textContent = err.message || 'Something went wrong. Please try again.';
+      showToast(errorDiv, 5000);
+    })
+    .finally(function() {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Message'; }
+    });
+  });
+})();
+</script>
+
+</div>
+
+{% schema %}
+{
+  "name": "Contact Us",
+  "tag": "section",
+  "enabled_on": { "templates": ["*"] },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Company Details"
+    },
+    {
+      "type": "text",
+      "id": "company_name",
+      "label": "Company Name",
+      "default": "Radical Retail Pvt. Ltd."
+    },
+    {
+      "type": "text",
+      "id": "gstin",
+      "label": "GSTIN / UIN",
+      "default": "06AAJCR2110E1ZX"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "Khasra No. 34/22, Ground Floor, NK Tower, Kanhai Road, Sector-45, Gurugram, Haryana – 122003"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone Number",
+      "default": "+91 8800901200"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email Address",
+      "default": "care@grest.in"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Business Hours",
+      "default": "Mon – Sat: 10:00 AM – 7:00 PM IST"
+    },
+    {
+      "type": "header",
+      "content": "Query Form"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form Heading",
+      "default": "Send a <em>Query</em>"
+    },
+    {
+      "type": "text",
+      "id": "form_tagline",
+      "label": "Form Tagline",
+      "default": "Fill in your details and we'll get back to you within 24 hours."
+    },
+    {
+      "type": "text",
+      "id": "form_action",
+      "label": "Form Action URL",
+      "default": "/contact",
+      "info": "Stores data in Shopify. Default is /contact. Use /contact for Shopify native form."
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Us",
+      "settings": {
+
+        "company_name": "Radical Retail Pvt. Ltd.",
+        "gstin": "06AAPCR5255E1Z7",
+        "address": "Khasra No. 34/22, Ground Floor, NK Tower, Kanhai Road, Sector-45, Gurugram, Haryana – 122003",
+        "phone": "+91 8800901200",
+        "email": "care@grest.in",
+        "hours": "Mon – Sat: 10:00 AM – 7:00 PM IST",
+        "form_heading": "Send a Query",
+        "form_tagline": "Fill in your details and we'll get back to you within 24 hours."
+      }
+    }
+  ]
+}
+{% endschema %}

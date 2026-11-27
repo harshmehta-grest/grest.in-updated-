@@ -1,0 +1,158 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "best_iphone_under_hM8mUQ": {
+      "type": "best-iphone-under",
+      "name": "iPhone Under 25000",
+      "settings": {
+        "hero_image": "shopify://shop_images/Mark_Generation_13_2.png",
+        "iphone_11_image": "shopify://shop_images/Frame_2_22.webp",
+        "iphone_12_image": "shopify://shop_images/Frame_7_10.webp",
+        "iphone_13_image": "shopify://shop_images/13.webp",
+        "iphone_14_image": "shopify://shop_images/Frame_6_9.webp"
+      }
+    },
+    "faq_seo": {
+      "type": "collection-seo-content",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I buy an iPhone under ₹25,000?",
+            "answer": "Yes, refurbished iPhones can be available under ₹25,000. Available models depend on stock, storage capacity, device condition, and specifications."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Which iPhone is best under ₹25,000?",
+            "answer": "The best iPhone under ₹25,000 depends on your priorities, such as camera quality, performance, battery life, storage, and software support."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Are refurbished iPhones under ₹25,000 reliable?",
+            "answer": "A professionally tested refurbished iPhone can be reliable for everyday use. Before purchasing, check its condition, battery health, warranty, and return policy."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I buy an iPhone under ₹25,000 online?",
+            "answer": "You can browse refurbished iPhones under ₹25,000 at GREST and compare available models based on price, specifications, storage, and condition."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Which iPhone under ₹25,000 is best for gaming?",
+            "answer": "iPhones with newer processors generally provide stronger gaming performance. Check the processor, storage, battery condition, and software compatibility before buying."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Is a refurbished iPhone under ₹25,000 worth buying?",
+            "answer": "A refurbished iPhone can be worthwhile if it has been properly tested and comes with suitable warranty and return coverage. Compare these factors before purchasing."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What should I check before buying an iPhone under ₹25,000?",
+            "answer": "Check the model, storage, battery health, display, cameras, Face ID or Touch ID, charging port, network compatibility, warranty, and return policy."
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Do iPhones under ₹25,000 come with a warranty?",
+            "answer": "Yes, iPhones under ₹25,000 purchased from Grest come with warranty coverage. Depending on the model, the device comes with up to 12 months of warranty"
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "Does GREST offer refurbished iPhones under ₹25,000?",
+            "answer": "Yes, GREST offers refurbished Apple devices, including iPhones, depending on current availability. Check the iPhone collection to see the latest options under ₹25,000."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9"
+      ],
+      "settings": {
+        "faq_heading": "Frequently Asked Questions"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "best_iphone_under_hM8mUQ",
+    "faq_seo"
+  ]
+}

@@ -1,0 +1,202 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "seo_header": {
+      "type": "collection-seo-header",
+      "settings": {
+        "show_breadcrumb": true,
+        "parent_label": "iPhones",
+        "parent_url": "/collections/iphones",
+        "current_label": "iPhone Under ₹25,000",
+        "heading": "Refurbished iPhones Under ₹25,000",
+        "intro": "Certified refurbished iPhones under ₹25,000 — 50+ quality checks, assured battery health and up to 12-month warranty* on every device."
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "background_color": "{{ settings.color_palette.background }}"
+      }
+    },
+    "seo_content": {
+      "type": "collection-seo-content",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "🔍",
+            "title": "50+ Quality Checks",
+            "subtitle": "Every device inspected"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "🛡️",
+            "title": "Up to 12 Months Warranty*",
+            "subtitle": "Peace of mind included"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "🔋",
+            "title": "Assured Battery Health",
+            "subtitle": "85%+ on every iPhone"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "↩️",
+            "title": "7 Days Replacement*",
+            "subtitle": "Easy returns"
+          }
+        },
+        "content_1": {
+          "type": "content",
+          "settings": {
+            "heading": "iPhones You Can Buy Under ₹25,000",
+            "body": "<p>With a budget of an <strong>iphone under 25000</strong>, you step up to noticeably better specs. This range typically covers the <strong>iPhone 11</strong>, <strong>iPhone 12</strong> (lower storage variants) and select <strong>iPhone 12 Mini</strong> and <strong>iPhone XR</strong> models. You get 5G support on the iPhone 12, sharper cameras and faster chips — making these the smartest picks for anyone shopping for a refurbished <strong>iphone under 25000</strong> in India.</p>"
+          }
+        },
+        "content_2": {
+          "type": "content",
+          "settings": {
+            "heading": "Under ₹20,000 vs Under ₹25,000 — Which Should You Pick?",
+            "body": "<p>If your priority is the lowest price, an iPhone under ₹20,000 (iPhone 11 / XR / SE) does the job well. But stretching to an <strong>iphone under 25000</strong> unlocks the iPhone 12 with 5G, a faster A14 chip and an improved camera system — a worthwhile upgrade if you want your phone to stay current for longer. Both ranges are certified, quality-checked and warranty-backed, so the choice comes down to how future-proof you want to be.</p>"
+          }
+        },
+        "content_3": {
+          "type": "content",
+          "settings": {
+            "heading": "Grest Warranty & Return Policy",
+            "body": "<p>Every refurbished <strong>iphone under 25000</strong> at Grest passes 50+ quality checks and ships with assured battery health of 85%+. You're covered by up to 12 months warranty* on hardware and manufacturing defects, plus a 7-day replacement policy*. No-cost EMI options let you own your iPhone without paying the full amount upfront.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "iPhone Under ₹20,000",
+            "url": "/collections/iphones-under-20000"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Refurbished iPhone 15",
+            "url": "/collections/iphone-15"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "All Refurbished iPhones",
+            "url": "/collections/iphones"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I buy an iPhone under ₹25,000?",
+            "answer": "Yes, refurbished iPhones can be available under ₹25,000. Available models depend on stock, storage capacity, device condition, and specifications."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Which iPhone is best under ₹25,000?",
+            "answer": "The best iPhone under ₹25,000 depends on your priorities, such as camera quality, performance, battery life, storage, and software support."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Are refurbished iPhones under ₹25,000 reliable?",
+            "answer": "A professionally tested refurbished iPhone can be reliable for everyday use. Before purchasing, check its condition, battery health, warranty, and return policy."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I buy an iPhone under ₹25,000 online?",
+            "answer": "You can browse refurbished iPhones under ₹25,000 at GREST and compare available models based on price, specifications, storage, and condition."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Which iPhone under ₹25,000 is best for gaming?",
+            "answer": "iPhones with newer processors generally provide stronger gaming performance. Check the processor, storage, battery condition, and software compatibility before buying."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Is a refurbished iPhone under ₹25,000 worth buying?",
+            "answer": "A refurbished iPhone can be worthwhile if it has been properly tested and comes with suitable warranty and return coverage. Compare these factors before purchasing."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What should I check before buying an iPhone under ₹25,000?",
+            "answer": "Check the model, storage, battery health, display, cameras, Face ID or Touch ID, charging port, network compatibility, warranty, and return policy."
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Do iPhones under ₹25,000 come with a warranty?",
+            "answer": "Yes, iPhones under ₹25,000 purchased from Grest come with warranty coverage. Depending on the model, the device comes with up to 12 months of warranty"
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "Does GREST offer refurbished iPhones under ₹25,000?",
+            "answer": "Yes, GREST offers refurbished Apple devices, including iPhones, depending on current availability. Check the iPhone collection to see the latest options under ₹25,000."
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4",
+        "content_1",
+        "content_2",
+        "content_3",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "faq_heading": "Frequently Asked Questions",
+        "links_label": "Explore more"
+      }
+    }
+  },
+  "order": [
+    "seo_header",
+    "main",
+    "seo_content"
+  ]
+}

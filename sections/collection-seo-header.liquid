@@ -1,0 +1,119 @@
+{%- comment -%}
+  Collection SEO Header — breadcrumb + H1 + short intro line.
+  Placed ABOVE the product grid on price/category collection landing pages.
+{%- endcomment -%}
+
+<style>
+  .grest-cseo-header {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 8px;
+    color: #1a1a1a;
+  }
+  .grest-cseo-breadcrumb {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .grest-cseo-breadcrumb a {
+    color: #777;
+    text-decoration: none;
+  }
+  .grest-cseo-breadcrumb a:hover { color: #EB2652; }
+  .grest-cseo-breadcrumb span.sep { color: #bbb; }
+  .grest-cseo-breadcrumb span.current { color: #1a1a1a; font-weight: 600; }
+  .grest-cseo-header h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 10px;
+  }
+  .grest-cseo-intro {
+    font-size: clamp(14px, 2vw, 16px);
+    color: #555;
+    line-height: 1.6;
+    max-width: 760px;
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+    .grest-cseo-header { padding: 16px 16px 4px; }
+  }
+</style>
+
+<section class="grest-cseo-header">
+  {%- if section.settings.show_breadcrumb -%}
+    <nav class="grest-cseo-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      {%- if section.settings.parent_label != blank -%}
+        <span class="sep">›</span>
+        {%- if section.settings.parent_url != blank -%}
+          <a href="{{ section.settings.parent_url }}">{{ section.settings.parent_label }}</a>
+        {%- else -%}
+          <span>{{ section.settings.parent_label }}</span>
+        {%- endif -%}
+      {%- endif -%}
+      <span class="sep">›</span>
+      <span class="current">{{ section.settings.current_label | default: collection.title }}</span>
+    </nav>
+  {%- endif -%}
+
+  {%- if section.settings.heading != blank -%}
+    <h1>{{ section.settings.heading }}</h1>
+  {%- endif -%}
+
+  {%- if section.settings.intro != blank -%}
+    <p class="grest-cseo-intro">{{ section.settings.intro }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collection SEO Header",
+  "tag": "section",
+  "class": "collection-seo-header-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "parent_label",
+      "label": "Breadcrumb parent label",
+      "info": "e.g. iPhones or iPads"
+    },
+    {
+      "type": "url",
+      "id": "parent_url",
+      "label": "Breadcrumb parent link"
+    },
+    {
+      "type": "text",
+      "id": "current_label",
+      "label": "Breadcrumb current label",
+      "info": "Defaults to the collection title if left blank"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "H1 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro line (25–30 words)",
+      "info": "Short trust line directly under the H1"
+    }
+  ],
+  "presets": [
+    { "name": "Collection SEO Header" }
+  ]
+}
+{% endschema %}

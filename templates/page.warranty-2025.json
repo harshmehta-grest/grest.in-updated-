@@ -1,0 +1,112 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "instant_95_tm40_zs_wnl_nk_h_rr_MXGhNW": {
+      "type": "warranty-policy",
+      "disabled": true,
+      "custom_css": [
+        "#iflAcQfOCghSOo56I {display: none;}"
+      ],
+      "name": "Warranty Policy",
+      "settings": {
+        "text_YHL9yqk4G75MTj7u": "<h3><strong>Warranty Policy</strong></h3>",
+        "text_a4EeJ7j3GSaQnVEK": "<h3><strong>GREST offers up to 12 months warranty* on every mobile purchased from us starting from the date of the invoice. The warranty covers any issue in the phone that is not as intended or designed.</strong></h3>",
+        "text_9zKAkwjSIh0ExtVr": "<h3><strong>Please Note:</strong></h3>",
+        "text_Etwi1QzBns6QS8p2": "<h3><strong>The warranty is valid only for devices purchased from Grest and can be availed by the person whose name appears on the invoice. It is not transferable between devices or if the device is sold or transferred to another individual.</strong></h3><h3></h3><h3><strong>To claim your warranty, follow these steps:</strong></h3><h3></h3><h3><strong>Share a video of the phone demonstrating the prevailing issue at </strong><a href=\"mailto:care@grest.in\" target=\"_blank\"><strong>care@grest.in</strong></a><strong>.</strong></h3><h3></h3><h3><strong>Send us your phone number/order number/IMEI Number. You can send any of this information to </strong><a href=\"mailto:care@grest.in\" target=\"_blank\"><strong>care@grest.in</strong></a><strong>.</strong></h3>",
+        "text_SfYWM90jI5Cp7Emb": "<h3><strong>Returns and warranty</strong></h3>",
+        "text_OWSl5WbfCXgUUnNH": "<h3><strong>Do your phones come with a warranty?</strong></h3>",
+        "text_uwXA3aSLaWpvVb3n": "<p>Certainly. Every phone we sell is backed by up to 12 months warranty*.</p>",
+        "text_QR7PXDcAAkLG8yCD": "<h3><strong>What does the warranty cover?</strong></h3>",
+        "text_ij9giyjwhIpAMdUe": "<p>The warranty covers technical defects and faults caused by parts or materials.</p>",
+        "text_W9tweeBRHfon3s99": "<h3><strong>What doesn’t it cover?</strong></h3>",
+        "text_dbbZWLJdPyKcmx2H": "<p>However, the warranty does not cover accidental damage, cracked screens or cases, liquid damage, software defects, or the replacement of any parts.</p>",
+        "text_rd3HySgZZzgEDLsQ": "<h3><strong>How do I return my order?</strong></h3>",
+        "text_DeB4hDuXTIi5pQmW": "<p>Returning your phone is a straightforward process. If you're dissatisfied with your phone or wish to return it, simply send it back within 7 days of the delivery date. Ensure you return the entire package within this 7-day window. Just place everything back in the box and send it back to us.</p>",
+        "text_2EZwkwJwNzJjeFjX": "<h3><strong>What's your return policy?</strong></h3>",
+        "text_Wb1OHTWa5V7sIVEA": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you're not entirely satisfied, feel free to return it. You can find all the details about our return policy links to Return and Return Policy). Your satisfaction is our priority.</p>",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "warrenty_page_section_GKmqdr": {
+      "type": "warrenty-page-section",
+      "blocks": {
+        "banner_image_dCGJ79": {
+          "type": "banner_image",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Frame_1296721820_6428ede4-da3b-49d0-ad64-c91b15e62722.png",
+            "image_mobile": "shopify://shop_images/Frame_1296721774_d0fcc00f-28eb-4e4e-a7ab-8f7647c632a2.png"
+          }
+        }
+      },
+      "block_order": [
+        "banner_image_dCGJ79"
+      ],
+      "name": "Grest Warranty Policy",
+      "settings": {
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "main",
+    "instant_95_tm40_zs_wnl_nk_h_rr_MXGhNW",
+    "warrenty_page_section_GKmqdr"
+  ]
+}

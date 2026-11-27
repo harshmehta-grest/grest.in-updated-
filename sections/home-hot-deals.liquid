@@ -1,0 +1,199 @@
+{% comment %}
+  Hot Deals Image Card Section
+  Author: Chotu ✨
+  Description: Displays a heading + subheading + a row of clickable image cards (no text or arrows inside the cards)
+{% endcomment %}
+
+<section class="hot-deals-section">
+  <div class="page-width">
+    <!-- Section Heading -->
+    <div class="deals-header">
+      <h2 class="deals-title">{{ section.settings.main_heading }}</h2>
+      <p class="deals-subtitle">{{ section.settings.sub_heading }}</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="deals-container">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="deal-card">
+          <img src="{{ block.settings.image | img_url: 'master' }}" alt="Hot Deal Image">
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.hot-deals-section {
+  background: #f7f8fa;
+  padding: 50px 0;
+}
+
+.page-width {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.deals-header {
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.deals-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 5px;
+}
+
+.deals-subtitle {
+  font-size: 14px;
+  color: #666;
+}
+
+.deals-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.deal-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex: 0 0 auto;
+}
+
+.deal-card img {
+  width: 260px;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+}
+
+.deal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile Styles */
+@media screen and (max-width: 768px) {
+  .hot-deals-section {
+    padding: 30px 0;
+  }
+
+  .page-width {
+    padding: 0 15px;
+  }
+
+  .deals-header {
+    margin-bottom: 20px;
+  }
+
+  .deals-title {
+    font-size: 22px;
+  }
+
+  .deals-subtitle {
+    font-size: 13px;
+  }
+
+  .deals-container {
+    gap: 12px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    padding-bottom: 5px;
+  }
+
+  .deals-container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  .deal-card {
+    flex-shrink: 0;
+  }
+
+  .deal-card img {
+    width: 240px;
+    height: auto;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .page-width {
+    padding: 0 20px;
+  }
+
+  .deals-title {
+    font-size: 26px;
+  }
+
+  .deals-container {
+    gap: 16px;
+  }
+.deal-card img {
+    width: 234px;
+    height: auto;}
+}
+@media screen and (max-width: 480px) {
+  .deals-title {
+    font-size: 20px;
+  }
+
+  .deal-card img {
+    width: 192px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hot Deals Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Hot Deals"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading",
+      "default": "Exciting offers for more value"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "deal_card",
+      "name": "Deal Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Deal Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Hot Deals Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

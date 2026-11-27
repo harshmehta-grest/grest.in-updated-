@@ -1,0 +1,108 @@
+<section class="main-banner">
+  {% if section.settings.image != blank %}
+    <div class="main-banner__media">
+      <img
+       src="{{ section.settings.image | img_url: 'master' }}"
+
+        alt="{{ section.settings.heading | escape }}"
+        loading="eager"
+      >
+    </div>
+  {% endif %}
+
+  <div class="main-banner__content-wrapper">
+    <div class="main-banner__content page-width">
+      {% if section.settings.heading != blank %}
+        <h1>{{ section.settings.heading }}</h1>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <p>{{ section.settings.text }}</p>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="btn">
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+.main-banner {
+  position: relative;
+  width: 100%;
+}
+
+/* IMAGE decides height */
+.main-banner__media img {
+  width: 100%;
+  height: auto; /* 🔑 important */
+  display: block;
+}
+
+/* Overlay content */
+.main-banner__content-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  {% comment %} background: rgba(0,0,0,0.35); {% endcomment %}
+}
+
+.main-banner__content {
+  color: #fff;
+  max-width: 700px;
+}
+
+.main-banner h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+.main-banner p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Main Banner christmas",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Banner – Image Height"
+    }
+  ]
+}
+{% endschema %}

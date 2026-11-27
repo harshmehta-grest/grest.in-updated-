@@ -1,0 +1,151 @@
+{% comment %}
+  Custom Blog Post Section — replicates "Top 5 Second-Hand iPhones" layout
+{% endcomment %}
+
+<section class="custom-blog-featured">
+    <h2 style="margin-bottom:10px;"> Blogs</h2>
+  {% assign blog_handle = section.settings.blog | default: 'news' %}
+  {% assign posts = blogs[blog_handle].articles | slice: 0, section.settings.post_limit %}
+
+  {% for article in posts %}
+    <div class="custom-blog-card">
+      {% if article.image %}
+        <div class="blog-image">
+          <img src="{{ article.image | img_url: '900x' }}" alt="{{ article.title }}">
+        </div>
+      {% endif %}
+      <div class="blog-content">
+        <h2 class="blog-title">
+          <a href="{{ article.url }}">{{ article.title }}</a>
+        </h2>
+        <p class="blog-date">{{ article.published_at | date: "%B %d, %Y" }}</p>
+        {% if article.excerpt != blank %}
+          <p class="blog-excerpt">{{ article.excerpt | strip_html | truncate: 180 }}</p>
+        {% else %}
+          <p class="blog-excerpt">{{ article.content | strip_html | truncate: 180 }}</p>
+        {% endif %}
+        <a href="{{ article.url }}" class="read-more">Read more...</a>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+<style>
+.custom-blog-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 50px 5%;
+  padding: 40px;
+  width:100%;
+ 
+}
+
+.custom-blog-card {
+  display: flex;
+  gap: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+   box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 27px;
+}
+.custom-blog-card:hover {
+  transform: translateY(-4px);
+}
+
+.blog-image {
+  flex: 1;
+ min-width: 69%;
+    height: 500px;
+}
+}
+.blog-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blog-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.blog-title{
+        line-height: 30px;
+    margin-bottom: 5px;
+}
+.blog-title a {
+  color: #111;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+}
+.blog-date {
+  color: #666;
+  font-size: 0.95rem;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.blog-excerpt {
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.read-more {
+  color: #d60000;
+  font-weight: 600;
+  text-decoration: none;
+}
+.read-more:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .custom-blog-card {
+    flex-direction: column;
+  }
+  .blog-image, .blog-content {
+    width: 100%;
+  }
+  .blog-content {
+    padding:5px;
+}
+
+@media (max-width:500px)
+{
+    .custom-blog-featured {
+        padding:20px;
+    }
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Blo",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Select Blog"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Number of posts to show",
+      "min": 1,
+      "max": 6,
+      "default": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Blog Featured Section"
+    }
+  ]
+}
+{% endschema %}

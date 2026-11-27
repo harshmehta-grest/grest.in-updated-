@@ -1,0 +1,577 @@
+{% comment %} Why Grest section — standalone, no Instant.io dependency {% endcomment %}
+
+{%- style -%}
+  /* ============================================================
+     WHY GREST — SECTION STYLES
+     ============================================================ */
+
+  #why-grest-{{ section.id }} *,
+  #why-grest-{{ section.id }} *::before,
+  #why-grest-{{ section.id }} *::after {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+
+  #why-grest-{{ section.id }} {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── outer wrapper ── */
+  .wg-outer-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: #f7f7f7;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 769px) {
+    .wg-outer-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* ── header block ── */
+  .wg-header-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 1200px;
+    max-width: 100%;
+    min-height: 200px;
+    padding: 0 20px;
+  }
+
+  .wg-heading-{{ section.id }} {
+    font-family: 'Inter', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #eb2852;
+    text-align: start;
+    width: 100%;
+  }
+
+  .wg-heading-{{ section.id }} h1,
+  .wg-heading-{{ section.id }} h2,
+  .wg-heading-{{ section.id }} h3,
+  .wg-heading-{{ section.id }} h4,
+  .wg-heading-{{ section.id }} h5,
+  .wg-heading-{{ section.id }} h6,
+  .wg-heading-{{ section.id }} p {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    line-height: inherit;
+  }
+
+  .wg-subheading-{{ section.id }} {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #000001;
+    line-height: 1.68;
+    text-align: center;
+    max-width: 90%;
+  }
+
+  .wg-subheading-{{ section.id }} h1,
+  .wg-subheading-{{ section.id }} h2,
+  .wg-subheading-{{ section.id }} h3,
+  .wg-subheading-{{ section.id }} h4,
+  .wg-subheading-{{ section.id }} h5,
+  .wg-subheading-{{ section.id }} h6,
+  .wg-subheading-{{ section.id }} p {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    line-height: inherit;
+  }
+
+  /* ── grid ── */
+  .wg-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    width: 1200px;
+    max-width: 100%;
+    padding: 12px;
+    min-height: 100px;
+  }
+
+  /* ── single feature cell ── */
+  .wg-feature-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── icon badge ── */
+  .wg-badge-{{ section.id }} {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 2px rgba(0, 0, 0, 0.11);
+    padding: 10px;
+    width: auto;
+  }
+
+  .wg-badge-{{ section.id }} img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* ── feature title ── */
+  .wg-feature-title-{{ section.id }} {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #eb2852;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .wg-feature-title-{{ section.id }} h1,
+  .wg-feature-title-{{ section.id }} h2,
+  .wg-feature-title-{{ section.id }} h3,
+  .wg-feature-title-{{ section.id }} h4,
+  .wg-feature-title-{{ section.id }} h5,
+  .wg-feature-title-{{ section.id }} h6,
+  .wg-feature-title-{{ section.id }} p {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  /* ── feature description ── */
+  .wg-feature-desc-{{ section.id }} {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #000001;
+    line-height: 1.34;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .wg-feature-desc-{{ section.id }} h1,
+  .wg-feature-desc-{{ section.id }} h2,
+  .wg-feature-desc-{{ section.id }} h3,
+  .wg-feature-desc-{{ section.id }} h4,
+  .wg-feature-desc-{{ section.id }} h5,
+  .wg-feature-desc-{{ section.id }} h6,
+  .wg-feature-desc-{{ section.id }} p {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    line-height: inherit;
+  }
+
+  /* ── responsive: laptop (≤1024px) ── */
+  @media (max-width: 1024px) {
+    .wg-header-{{ section.id }},
+    .wg-grid-{{ section.id }} {
+      width: auto;
+      align-self: stretch;
+    }
+  }
+
+  /* ── responsive: tablet (≤768px) ── */
+  @media (max-width: 768px) {
+    .wg-grid-{{ section.id }} {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-self: stretch;
+      width: auto;
+    }
+  }
+
+  /* ── responsive: mobile (≤575px) ── */
+  @media (max-width: 575px) {
+    .wg-subheading-{{ section.id }} {
+      max-width: 100%;
+    }
+
+    .wg-grid-{{ section.id }} {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      align-self: stretch;
+      width: auto;
+    }
+
+    .wg-feature-{{ section.id }} {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign preload = true
+  if section.location == 'footer'
+    assign preload = false
+  elsif section.location == 'template' and section.index > 2
+    assign preload = false
+  endif
+
+  assign loading = 'eager'
+  assign fetchpriority = 'auto'
+  if section.location == 'footer'
+    assign loading = 'lazy'
+  elsif section.location == 'header'
+    assign fetchpriority = 'high'
+  elsif section.location == 'template'
+    if section.index == 1
+      assign fetchpriority = 'high'
+    elsif section.index > 2
+      assign loading = 'lazy'
+    endif
+  endif
+-%}
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+  rel="stylesheet"
+>
+
+<div id="why-grest-{{ section.id }}">
+  <div class="wg-outer-{{ section.id }}">
+
+    <!-- Header -->
+    <div class="wg-header-{{ section.id }}">
+      <div class="wg-heading-{{ section.id }}">
+        {{ section.settings.text_oMyZPkKa0zc7j11J }}
+      </div>
+      <div class="wg-subheading-{{ section.id }}">
+        {{ section.settings.text_dVnGuHJ8QBDbIqKe }}
+      </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="wg-grid-{{ section.id }}">
+
+      <!-- 1 · 6 Months Warranty -->
+      <div class="wg-feature-{{ section.id }}">
+        <div class="wg-badge-{{ section.id }}">
+          {%- if section.settings.image_Ode7TsRfeqpiQRUo and section.settings.image_Ode7TsRfeqpiQRUo != blank -%}
+            {{ section.settings.image_Ode7TsRfeqpiQRUo | image_url: width: 1280 | image_tag: alt: section.settings.image_Ode7TsRfeqpiQRUo.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img
+              src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/9QOgtWinbFi6Gzdy/6-months-warranty.png?width=1280"
+              srcset="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/9QOgtWinbFi6Gzdy/6-months-warranty.png?width=360 360w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/9QOgtWinbFi6Gzdy/6-months-warranty.png?width=640 640w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/9QOgtWinbFi6Gzdy/6-months-warranty.png?width=1280 1280w"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              width="34"
+              height="34"
+              alt=""
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+        <div class="wg-feature-title-{{ section.id }}">
+          {{ section.settings.text_oyIYKqp2JAiivghB }}
+        </div>
+        <div class="wg-feature-desc-{{ section.id }}">
+          {{ section.settings.text_GyD6T74Qt0RtHiJo }}
+        </div>
+      </div>
+
+      <!-- 2 · 50+ Quality Checks -->
+      <div class="wg-feature-{{ section.id }}">
+        <div class="wg-badge-{{ section.id }}">
+          {%- if section.settings.image_UkxrM4HF1t0BsPKI and section.settings.image_UkxrM4HF1t0BsPKI != blank -%}
+            {{ section.settings.image_UkxrM4HF1t0BsPKI | image_url: width: 1280 | image_tag: alt: section.settings.image_UkxrM4HF1t0BsPKI.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img
+              src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/5dpcCtzA4QQcIaRx/quality-checks.png?width=1280"
+              srcset="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/5dpcCtzA4QQcIaRx/quality-checks.png?width=360 360w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/5dpcCtzA4QQcIaRx/quality-checks.png?width=640 640w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/5dpcCtzA4QQcIaRx/quality-checks.png?width=1280 1280w"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              width="31"
+              height="32"
+              alt=""
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+        <div class="wg-feature-title-{{ section.id }}">
+          {{ section.settings.text_DbN6ntAzP5zkhe7M }}
+        </div>
+        <div class="wg-feature-desc-{{ section.id }}">
+          {{ section.settings.text_XOXrWDjKdluUWDea }}
+        </div>
+      </div>
+
+      <!-- 3 · 7 Days Easy Returns -->
+      <div class="wg-feature-{{ section.id }}">
+        <div class="wg-badge-{{ section.id }}">
+          {%- if section.settings.image_pdWVYuVgs8edUuou and section.settings.image_pdWVYuVgs8edUuou != blank -%}
+            {{ section.settings.image_pdWVYuVgs8edUuou | image_url: width: 1280 | image_tag: alt: section.settings.image_pdWVYuVgs8edUuou.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img
+              src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/Q0OuYoh7PGX0p6uk/7-days-easy-returns.png?width=1280"
+              srcset="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/Q0OuYoh7PGX0p6uk/7-days-easy-returns.png?width=360 360w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/Q0OuYoh7PGX0p6uk/7-days-easy-returns.png?width=640 640w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/Q0OuYoh7PGX0p6uk/7-days-easy-returns.png?width=1280 1280w"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              width="34"
+              height="34"
+              alt=""
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+        <div class="wg-feature-title-{{ section.id }}">
+          {{ section.settings.text_R3fD8KCglc0MmuJB }}
+        </div>
+        <div class="wg-feature-desc-{{ section.id }}">
+          {{ section.settings.text_sny2HEM2u3NYCOTa }}
+        </div>
+      </div>
+
+      <!-- 4 · Tested and Certified -->
+      <div class="wg-feature-{{ section.id }}">
+        <div class="wg-badge-{{ section.id }}">
+          {%- if section.settings.image_pHiAcCLX46rPg3qg and section.settings.image_pHiAcCLX46rPg3qg != blank -%}
+            {{ section.settings.image_pHiAcCLX46rPg3qg | image_url: width: 1280 | image_tag: alt: section.settings.image_pHiAcCLX46rPg3qg.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img
+              src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/cqJsf7Hpqb9O8HVo/tested-certified.png?width=1280"
+              srcset="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/cqJsf7Hpqb9O8HVo/tested-certified.png?width=360 360w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/cqJsf7Hpqb9O8HVo/tested-certified.png?width=640 640w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/cqJsf7Hpqb9O8HVo/tested-certified.png?width=1280 1280w"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              width="34"
+              height="34"
+              alt=""
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+        <div class="wg-feature-title-{{ section.id }}">
+          {{ section.settings.text_ZzXRKFjBzVy1olsR }}
+        </div>
+        <div class="wg-feature-desc-{{ section.id }}">
+          {{ section.settings.text_jcaeGAp01HebNSf2 }}
+        </div>
+      </div>
+
+      <!-- 5 · Free Shipping -->
+      <div class="wg-feature-{{ section.id }}">
+        <div class="wg-badge-{{ section.id }}">
+          {%- if section.settings.image_sXLmGAZZkg4CQKuX and section.settings.image_sXLmGAZZkg4CQKuX != blank -%}
+            {{ section.settings.image_sXLmGAZZkg4CQKuX | image_url: width: 1280 | image_tag: alt: section.settings.image_sXLmGAZZkg4CQKuX.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+          {%- else -%}
+            <img
+              src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/BN5pI00c8rgHudWj/free-shipping.png?width=1280"
+              srcset="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/BN5pI00c8rgHudWj/free-shipping.png?width=360 360w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/BN5pI00c8rgHudWj/free-shipping.png?width=640 640w,
+                      https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/BN5pI00c8rgHudWj/free-shipping.png?width=1280 1280w"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              width="61"
+              height="40"
+              alt=""
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+        <div class="wg-feature-title-{{ section.id }}">
+          {{ section.settings.text_8VnnKlHX4cPN6KaQ }}
+        </div>
+        <div class="wg-feature-desc-{{ section.id }}">
+          {{ section.settings.text_WHn08m4CN4EViw4n }}
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div><!-- /outer -->
+</div><!-- /section -->
+
+{% schema %}
+{
+  "name": "Why Grest",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text_oMyZPkKa0zc7j11J",
+      "label": "Section Heading",
+      "default": "<h3>Why Grest ?</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_dVnGuHJ8QBDbIqKe",
+      "label": "Section Subheading",
+      "default": "<p>When it comes to purchasing pre-owned tech, the experience can be unpredictable. This is mainly due to the grading systems used by most dealers, which are broad, lack specificity, and often rely on personal opinions rather than concrete data. Recognizing the need for a more secure and scientific approach, we set out to redefine the entire process of making used and refurbished phones more accessible to everyone, making it safer, smarter, and more scientific.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Feature 1 — Warranty"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_Ode7TsRfeqpiQRUo",
+      "label": "Icon"
+    },
+    {
+      "type": "richtext",
+      "id": "text_oyIYKqp2JAiivghB",
+      "label": "Title",
+      "default": "<p>6 Months Warranty</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_GyD6T74Qt0RtHiJo",
+      "label": "Description",
+      "default": "<p>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Feature 2 — Quality Checks"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_UkxrM4HF1t0BsPKI",
+      "label": "Icon"
+    },
+    {
+      "type": "richtext",
+      "id": "text_DbN6ntAzP5zkhe7M",
+      "label": "Title",
+      "default": "<p>50+ Quality Checks</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_XOXrWDjKdluUWDea",
+      "label": "Description",
+      "default": "<p>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Feature 3 — Returns"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_pdWVYuVgs8edUuou",
+      "label": "Icon"
+    },
+    {
+      "type": "richtext",
+      "id": "text_R3fD8KCglc0MmuJB",
+      "label": "Title",
+      "default": "<p>7 Days Easy Returns</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_sny2HEM2u3NYCOTa",
+      "label": "Description",
+      "default": "<p>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Feature 4 — Certified"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_pHiAcCLX46rPg3qg",
+      "label": "Icon"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ZzXRKFjBzVy1olsR",
+      "label": "Title",
+      "default": "<p>Tested and Certified by Experts</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_jcaeGAp01HebNSf2",
+      "label": "Description",
+      "default": "<p>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Feature 5 — Shipping"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_sXLmGAZZkg4CQKuX",
+      "label": "Icon"
+    },
+    {
+      "type": "richtext",
+      "id": "text_8VnnKlHX4cPN6KaQ",
+      "label": "Title",
+      "default": "<p>Free Shipping</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_WHn08m4CN4EViw4n",
+      "label": "Description",
+      "default": "<p>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Grest"
+    }
+  ]
+}
+{% endschema %}

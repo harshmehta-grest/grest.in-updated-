@@ -1,0 +1,723 @@
+{% comment %}
+  Video Reel Carousel Section
+  - Mobile tap to play/pause
+  - Auto-scroll every 3 seconds
+  - Mobile bottom nav arrows
+{% endcomment %}
+
+<section class="reel-section" id="reel-section-{{ section.id }}">
+  <div class="reel-header">
+    <h2 class="reel-title">{{ section.settings.title }}</h2>
+    {% if section.settings.subtitle != blank %}
+      <p class="reel-subtitle">{{ section.settings.subtitle }}</p>
+    {% endif %}
+  </div>
+
+  <div class="reel-carousel-wrapper">
+    <button class="reel-nav reel-nav--prev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="reel-track-container">
+      <div class="reel-track">
+        {% for block in section.blocks %}
+          {% if block.type == 'video_card' %}
+            <div class="reel-card" {{ block.shopify_attributes }}>
+              <div class="reel-card__inner">
+                <div class="reel-card__media">
+
+                  {% if block.settings.video != blank %}
+                    <video
+                      class="reel-card__video"
+                      loop
+                      muted
+                      playsinline
+                      webkit-playsinline
+                      preload="metadata"
+                      poster="{{ block.settings.video.preview_image | img_url: '400x700', crop: 'center' }}"
+                    >
+                      {%- for source in block.settings.video.sources -%}
+                        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                      {%- endfor -%}
+                    </video>
+                  {% elsif block.settings.thumbnail != blank %}
+                    <img
+                      class="reel-card__thumbnail"
+                      src="{{ block.settings.thumbnail | img_url: '400x700', crop: 'center' }}"
+                      alt="{{ block.settings.title | escape }}"
+                      loading="lazy"
+                    >
+                  {% else %}
+                    <div class="reel-card__placeholder">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="white" opacity="0.3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                  {% endif %}
+
+                  <div class="reel-card__overlay"></div>
+
+                  <div class="reel-card__top">
+                    <div class="reel-card__views">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                      <span class="reel-card__views-count">{{ block.settings.views_count | default: '0' }}</span>
+                    </div>
+                    <button class="reel-card__mute" aria-label="Toggle mute">
+                      <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9V15H7L12 20V4L7 9H3Z"/><path d="M18 8L22 12M22 12L18 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+                      <svg class="icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M3 9V15H7L12 20V4L7 9H3Z"/><path d="M14 5C15.5 6.5 16 8.2 16 12C16 15.8 15.5 17.5 14 19M19 3C21 5.5 22 8.5 22 12C22 15.5 21 18.5 19 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    </button>
+                  </div>
+
+                  {% if block.settings.video != blank %}
+                    <div class="reel-card__tap-play">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.title != blank or block.settings.caption != blank %}
+                    <div class="reel-card__bottom">
+                      {% if block.settings.title != blank %}
+                        <p class="reel-card__label">{{ block.settings.title }}</p>
+                      {% endif %}
+                      {% if block.settings.caption != blank %}
+                        <p class="reel-card__caption">{{ block.settings.caption }}</p>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <button class="reel-nav reel-nav--next" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="reel-bottom-bar">
+    <button class="reel-mob-nav reel-mob-nav--prev" aria-label="Previous">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="reel-dots"></div>
+    <button class="reel-mob-nav reel-mob-nav--next" aria-label="Next">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  #reel-section-{{ section.id }} {
+    --reel-card-width: calc(25% - 0px);
+    --reel-card-radius: 0px;
+    --reel-gap: 0px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: transparent;
+    padding: {{ section.settings.padding_top | default: 60 }}px 0 {{ section.settings.padding_bottom | default: 60 }}px;
+    overflow: hidden;
+  }
+
+  #reel-section-{{ section.id }} .reel-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 0 20px;
+  }
+  #reel-section-{{ section.id }} .reel-title {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+    color: {{ section.settings.title_color | default: '#111111' }};
+  }
+  #reel-section-{{ section.id }} .reel-subtitle {
+    font-size: 15px;
+    color: {{ section.settings.subtitle_color | default: '#888888' }};
+    margin: 0;
+  }
+
+  #reel-section-{{ section.id }} .reel-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 16px;
+  }
+  #reel-section-{{ section.id }} .reel-track-container {
+    overflow: hidden;
+    flex: 1;
+    padding: 12px 0;
+  }
+  #reel-section-{{ section.id }} .reel-track {
+    display: flex;
+    gap: 12px;
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+  }
+
+  #reel-section-{{ section.id }} .reel-card {
+    flex: 0 0 calc(16.666% - 10px);
+    width: calc(16.666% - 10px);
+    aspect-ratio: 9/16;
+    max-height: 420px;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+    position: relative;
+  }
+  #reel-section-{{ section.id }} .reel-card:hover {
+    transform: translateY(-6px) scale(1.025);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.22);
+    z-index: 2;
+  }
+  #reel-section-{{ section.id }} .reel-card__inner,
+  #reel-section-{{ section.id }} .reel-card__media {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  #reel-section-{{ section.id }} .reel-card__media { background: #1a1a1a; }
+  #reel-section-{{ section.id }} .reel-card__video,
+  #reel-section-{{ section.id }} .reel-card__thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #reel-section-{{ section.id }} .reel-card__placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #reel-section-{{ section.id }} .reel-card__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Top bar */
+  #reel-section-{{ section.id }} .reel-card__top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    padding: 12px 12px 8px;
+    gap: 6px;
+  }
+  #reel-section-{{ section.id }} .reel-card__views {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 4px 9px 4px 7px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-right: auto;
+  }
+  #reel-section-{{ section.id }} .reel-card__mute {
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  #reel-section-{{ section.id }} .reel-card__mute:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.1);
+  }
+
+  /* Tap-to-play icon — center of card, hides when playing */
+  #reel-section-{{ section.id }} .reel-card__tap-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.25s;
+  }
+  #reel-section-{{ section.id }} .reel-card__tap-play svg {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+    border-radius: 50%;
+    padding: 16px 16px 16px 20px;
+    width: 24px;
+    height: 24px;
+    box-sizing: content-box;
+  }
+  #reel-section-{{ section.id }} .reel-card.is-playing .reel-card__tap-play {
+    opacity: 0;
+  }
+
+  /* Bottom info */
+  #reel-section-{{ section.id }} .reel-card__bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 10px 12px 14px;
+  }
+  #reel-section-{{ section.id }} .reel-card__label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 2px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #reel-section-{{ section.id }} .reel-card__caption {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Desktop nav */
+  #reel-section-{{ section.id }} .reel-nav {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    background: #fff;
+    color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    z-index: 3;
+    padding: 0;
+  }
+  #reel-section-{{ section.id }} .reel-nav:hover {
+    background: #111;
+    color: #fff;
+    transform: scale(1.08);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+  }
+  #reel-section-{{ section.id }} .reel-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Bottom bar: dots + mobile arrows */
+  #reel-section-{{ section.id }} .reel-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 0 20px;
+  }
+  #reel-section-{{ section.id }} .reel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #reel-section-{{ section.id }} .reel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s, width 0.25s;
+  }
+  #reel-section-{{ section.id }} .reel-dot.active {
+    background: {{ section.settings.accent_color | default: '#111111' }};
+    transform: scale(1.3);
+    border-radius: 4px;
+    width: 18px;
+  }
+
+  /* Mobile nav arrows — hidden on desktop, shown on mobile */
+  #reel-section-{{ section.id }} .reel-mob-nav {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    background: #fff;
+    color: #222;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 0;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.15s;
+  }
+  #reel-section-{{ section.id }} .reel-mob-nav:hover {
+    background: #111;
+    color: #fff;
+    transform: scale(1.08);
+  }
+  #reel-section-{{ section.id }} .reel-mob-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Tablet / iPad: 4 cards */
+  @media (max-width: 1024px) and (min-width: 601px) {
+    #reel-section-{{ section.id }} .reel-card {
+      flex: 0 0 calc(25% - 9px);
+      width: calc(25% - 9px);
+    }
+    #reel-section-{{ section.id }} .reel-nav {
+      display: none;
+    }
+    #reel-section-{{ section.id }} .reel-mob-nav {
+      display: flex;
+    }
+    #reel-section-{{ section.id }} .reel-carousel-wrapper {
+      padding: 0 12px;
+    }
+    #reel-section-{{ section.id }} .reel-track-container {
+      overflow: hidden;
+    }
+  }
+  /* Mobile: 2 cards */
+  @media (max-width: 600px) {
+    #reel-section-{{ section.id }} .reel-card {
+      flex: 0 0 calc(50% - 6px);
+      width: calc(50% - 6px);
+    }
+    #reel-section-{{ section.id }} .reel-nav {
+      display: none;
+    }
+    #reel-section-{{ section.id }} .reel-mob-nav {
+      display: flex;
+    }
+    #reel-section-{{ section.id }} .reel-carousel-wrapper {
+      padding: 0 10px;
+    }
+    #reel-section-{{ section.id }} .reel-track-container {
+      overflow: hidden;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  const section = document.getElementById('reel-section-{{ section.id }}');
+  if (!section) return;
+
+  const track         = section.querySelector('.reel-track');
+  const cards         = section.querySelectorAll('.reel-card');
+  const prevBtn       = section.querySelector('.reel-nav--prev');
+  const nextBtn       = section.querySelector('.reel-nav--next');
+  const mobPrevBtn    = section.querySelector('.reel-mob-nav--prev');
+  const mobNextBtn    = section.querySelector('.reel-mob-nav--next');
+  const dotsContainer = section.querySelector('.reel-dots');
+
+  let currentIndex = 0;
+  let autoTimer    = null;
+  let visibleCount = getVisibleCount();
+
+  function getVisibleCount() {
+    const w = window.innerWidth;
+    if (w <= 600)  return 2; // mobile
+    if (w <= 1024) return 4; // tablet / iPad
+    return 6;                // desktop
+  }
+
+  function maxIndex() {
+    return Math.max(0, cards.length - visibleCount);
+  }
+
+  /* ── Dots ── */
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i <= maxIndex(); i++) {
+      const dot = document.createElement('button');
+      dot.className = 'reel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', () => { goTo(i); resetAutoScroll(); });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function updateDots() {
+    dotsContainer.querySelectorAll('.reel-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  /* ── Navigation ── */
+  function goTo(index) {
+    const max = maxIndex();
+    currentIndex = Math.min(Math.max(index, 0), max);
+    const cardEl = cards[0];
+    const cardW  = cardEl ? cardEl.offsetWidth + 12 : 0;
+    track.style.transform = `translateX(-${currentIndex * cardW}px)`;
+    [prevBtn, mobPrevBtn].forEach(b => b && (b.disabled = currentIndex === 0));
+    [nextBtn, mobNextBtn].forEach(b => b && (b.disabled = currentIndex >= max));
+    updateDots();
+  }
+
+  function goNext() { goTo(currentIndex >= maxIndex() ? 0 : currentIndex + 1); }
+  function goPrev() { goTo(currentIndex - 1); }
+
+  /* ── Auto-scroll every 3 s ── */
+  function startAutoScroll() {
+    stopAutoScroll();
+    autoTimer = setInterval(goNext, 3000);
+  }
+  function stopAutoScroll() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  }
+  function resetAutoScroll() { stopAutoScroll(); startAutoScroll(); }
+
+  prevBtn   && prevBtn.addEventListener('click',    () => { goPrev(); resetAutoScroll(); });
+  nextBtn   && nextBtn.addEventListener('click',    () => { goNext(); resetAutoScroll(); });
+  mobPrevBtn && mobPrevBtn.addEventListener('click', () => { goPrev(); resetAutoScroll(); });
+  mobNextBtn && mobNextBtn.addEventListener('click', () => { goNext(); resetAutoScroll(); });
+
+  /* Pause on hover (desktop) */
+  section.addEventListener('mouseenter', stopAutoScroll);
+  section.addEventListener('mouseleave', startAutoScroll);
+
+  /* ── Touch swipe ── */
+  let touchStartX = 0;
+  const trackContainer = section.querySelector('.reel-track-container');
+  trackContainer.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  trackContainer.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      diff > 0 ? goNext() : goPrev();
+      resetAutoScroll();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    visibleCount = getVisibleCount();
+    buildDots();
+    goTo(currentIndex);
+  });
+
+  buildDots();
+  goTo(0);
+  startAutoScroll();
+
+  /* ── Video play / pause ── */
+  /* Use CSS pointer media query — reliable way to detect mouse vs touch */
+  const hasHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Pause every card's video except the one passed in */
+  function pauseAllExcept(exceptCard) {
+    cards.forEach(c => {
+      if (c === exceptCard) return;
+      const v = c.querySelector('.reel-card__video');
+      if (v && !v.paused) {
+        v.pause();
+        c.classList.remove('is-playing');
+      }
+    });
+  }
+
+  cards.forEach(card => {
+    const video       = card.querySelector('.reel-card__video');
+    const muteBtn     = card.querySelector('.reel-card__mute');
+    const iconMuted   = muteBtn && muteBtn.querySelector('.icon-muted');
+    const iconUnmuted = muteBtn && muteBtn.querySelector('.icon-unmuted');
+
+    if (!video) return;
+
+    function playVideo() {
+      pauseAllExcept(card);
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise
+          .then(() => card.classList.add('is-playing'))
+          .catch(() => card.classList.remove('is-playing'));
+      }
+    }
+    function pauseVideo() {
+      video.pause();
+      card.classList.remove('is-playing');
+    }
+
+    if (hasHover) {
+      /* DESKTOP: play on hover, pause on leave */
+      card.addEventListener('mouseenter', () => {
+        stopAutoScroll();
+        playVideo();
+      });
+      card.addEventListener('mouseleave', () => {
+        pauseVideo();
+        startAutoScroll();
+      });
+    } else {
+      /* MOBILE / TOUCH: tap to toggle play/pause */
+      card.addEventListener('click', e => {
+        if (e.target.closest('.reel-card__mute')) return;
+        if (video.paused) {
+          stopAutoScroll();
+          playVideo();
+        } else {
+          pauseVideo();
+          startAutoScroll();
+        }
+      });
+    }
+
+    /* Mute toggle */
+    if (muteBtn) {
+      muteBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        video.muted = !video.muted;
+        if (iconMuted)   iconMuted.style.display   = video.muted ? '' : 'none';
+        if (iconUnmuted) iconUnmuted.style.display = video.muted ? 'none' : '';
+      });
+    }
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Video Reel Carousel",
+  "tag": "section",
+  "class": "section-video-reel-carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Our Reels"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle (optional)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#888888"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Dot accent color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_card",
+      "name": "Video Card",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Upload directly from the theme editor. Supports .mp4, .webm."
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail / Poster image",
+          "info": "Shown before video loads or if no video is set."
+        },
+        {
+          "type": "text",
+          "id": "views_count",
+          "label": "Views count",
+          "default": "1.2K",
+          "info": "e.g. 1.2K, 4.7K, 10K"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title (optional)"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption / hashtag (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Reel Carousel",
+      "blocks": [
+        { "type": "video_card", "settings": { "views_count": "4.7K", "title": "Behind the scenes" } },
+        { "type": "video_card", "settings": { "views_count": "4.1K", "title": "Product reveal" } },
+        { "type": "video_card", "settings": { "views_count": "2.3K", "title": "I live on my phone" } },
+        { "type": "video_card", "settings": { "views_count": "1.5K", "title": "Filming day" } },
+        { "type": "video_card", "settings": { "views_count": "1.4K", "title": "Starts with the right iPhone" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

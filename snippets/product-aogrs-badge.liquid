@@ -1,0 +1,53 @@
+{%- doc -%}
+  Overlays the product image with the "Available At Stores Only" graphic when a
+  product is tagged "AOGRS". Design + icon taken from Figma (node 9050:543).
+  Used on cards, the PDP and anywhere the product image is shown.
+  Must be placed inside the image wrapper (position:relative).
+{%- enddoc -%}
+{%- assign aogrs_tags = product.tags | join: ',' | downcase | split: ',' -%}
+{%- if aogrs_tags contains 'aogrs' -%}
+  <div class="aogrs-overlay" role="link" tabindex="0" aria-label="Available at stores only — find a store"
+    onclick="event.preventDefault();event.stopPropagation();window.location.href='/pages/store-locator';"
+    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/pages/store-locator';}">
+    <svg class="aogrs-overlay__icon" viewBox="0 0 37.2484 33.7502" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M3.74882 13.3752V22.1252C3.74882 27.0742 3.74882 29.5504 5.28707 31.0869C6.82357 32.6252 9.29982 32.6252 14.2488 32.6252H22.1238M27.3738 9.00366C27.3734 10.164 26.912 11.2766 26.0912 12.0967C25.2704 12.9169 24.1574 13.3774 22.9971 13.3769C21.8367 13.3764 20.7241 12.9151 19.904 12.0943C19.0839 11.2735 18.6234 10.1605 18.6238 9.00016C18.6238 10.1605 18.1629 11.2733 17.3424 12.0937C16.5219 12.9142 15.4091 13.3752 14.2488 13.3752C13.0885 13.3752 11.9757 12.9142 11.1552 12.0937C10.3348 11.2733 9.87382 10.1605 9.87382 9.00016C9.87382 11.4152 7.82107 13.3752 5.28707 13.3752C3.92207 13.3752 2.69882 12.8082 1.85882 11.9052C0.415072 10.3582 1.34432 8.07966 2.54832 6.35416L3.22732 5.42666L3.23153 5.42091C4.77223 3.31599 5.54359 2.26214 6.66257 1.69391C7.78257 1.12516 9.08982 1.12516 11.7026 1.12516L25.5451 1.12691C28.1578 1.12691 29.4651 1.12691 30.5851 1.69566C31.7013 2.26249 32.4699 3.31253 34.003 5.40708L34.0186 5.42841L34.6993 6.35766C35.9033 8.08316 36.8343 10.3617 35.3888 11.9104C34.5488 12.8099 33.3238 13.3787 31.9606 13.3787C29.4266 13.3787 27.3738 11.4187 27.3738 9.00366ZM29.1238 17.7502C25.7411 17.7502 22.9988 20.4399 22.9988 23.7597C22.9988 25.6584 23.7653 27.1337 25.2966 28.4514C26.3746 29.3807 28.3381 31.3739 29.1238 32.6252C29.9481 31.4002 31.8713 29.3807 32.9528 28.4514C34.4841 27.1337 35.2488 25.6584 35.2488 23.7614C35.2488 20.4399 32.5066 17.7502 29.1238 17.7502Z" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M29.1262 23.8749H29.1431" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="aogrs-overlay__text">Available At <br class="aogrs-overlay__br"> Stores Only</span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+.aogrs-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqmin;
+  text-align: center;
+  color: #ff0039;
+  background: #EDE6E6b0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.aogrs-overlay__icon {
+  width: clamp(30px, 28cqmin, 92px);
+  height: auto;
+  color: #ff0039;
+}
+.aogrs-overlay__text {
+  font-weight: 600;
+  line-height: 1.08;
+  font-size: clamp(14px, 13cqmin, 30px);
+}
+
+/* PDP gallery: bigger, two lines */
+media-gallery .aogrs-overlay__icon { width: clamp(44px, 15cqw, 120px); }
+media-gallery .aogrs-overlay__text {
+  font-size: clamp(22px, 13cqw, 72px);
+}
+{% endstylesheet %}

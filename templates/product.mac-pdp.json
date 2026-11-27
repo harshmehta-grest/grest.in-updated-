@@ -1,0 +1,778 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "none",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "left",
+            "thumbnail_width": 72,
+            "aspect_ratio": "1",
+            "constrain_to_viewport": false,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 14,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "custom_liquid_sticky_buy": {
+              "type": "custom-liquid",
+              "name": "Mobile Sticky Buy Bar",
+              "settings": {
+                "custom_liquid": "<div class=\"sticky-buy-bar\"><button type=\"button\" class=\"sticky-buy-bar__add\" id=\"sticky-add-btn\">Add to Cart</button><button type=\"button\" class=\"sticky-buy-bar__buy\" id=\"sticky-buy-btn\">Buy Now</button></div>\n<style>.sticky-buy-bar{display:none}@media(max-width:768px){body{padding-bottom:76px}.sticky-buy-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#fff;padding:10px 12px;gap:8px;box-shadow:0 -4px 14px rgba(0,0,0,.08);border-top:1px solid #eee}.sticky-buy-bar button{flex:1;padding:13px 8px;border-radius:10px;font-weight:700;font-size:15px;border:none;cursor:pointer;line-height:1;transition:background .2s}.sticky-buy-bar__add{background:#eb2652;color:#fff}.sticky-buy-bar__buy{background:#2E2F81;color:#fff}.sticky-buy-bar button:disabled,.sticky-buy-bar button.is-soldout{background:#aaa!important;color:#fff!important;cursor:not-allowed;pointer-events:none;opacity:1}a[href*=\"wa.me\"],a[href*=\"api.whatsapp\"],.whatsapp-chat-button,.wa-chat-button,.whatsapp-float,.whatsapp-floating-button,#whatsapp,#whatsapp-button,[class*=\"whatsapp\"]:not(.grest-btn):not(input):not(label){bottom:40px!important}}</style>\n<script>(function(){function init(){var a=document.getElementById('sticky-add-btn'),b=document.getElementById('sticky-buy-btn');if(!a||!b)return;var pd=null;function gid(){var i=document.querySelector('form[action*=\"/cart/add\"] input[name=\"id\"]');return i?parseInt(i.value,10):null}function gv(){if(!pd)return null;var id=gid();return pd.variants.find(function(v){return v.id===id})}function upd(){var v=gv();var av=v?v.available:!0;if(av){b.style.display='';a.classList.remove('is-soldout');a.textContent='Add to Cart';a.disabled=!1;b.classList.remove('is-soldout');b.textContent='Buy Now';b.disabled=!1}else{b.style.display='none';a.classList.add('is-soldout');a.textContent='Sold Out';a.disabled=!0}}function lp(){var p=window.location.pathname.split('?')[0];if(p.indexOf('/products/')!==0)return;fetch(p+'.js').then(function(r){return r.json()}).then(function(d){pd=d;upd()}).catch(function(){})}function go(u){var v=gv();if(v&&!v.available)return;var id=gid();if(!id){alert('Please select product options');return}a.disabled=!0;b.disabled=!0;fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({id:id,quantity:1})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){window.location.href=u}).catch(function(){upd();alert('Could not add to cart')})}a.addEventListener('click',function(){go('/cart')});b.addEventListener('click',function(){go('/cart')});document.addEventListener('change',function(e){if(e.target.matches('input[name=\"id\"], select[name=\"id\"], input[type=\"radio\"]'))setTimeout(upd,80)});lp()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>"
+              },
+              "blocks": {}
+            },
+            "text_product_title_h1": {
+              "type": "custom-liquid",
+              "name": "Product Title H1",
+              "settings": {
+                "custom_liquid": "<style>\n  .product-title-h1 { font-size: 22px; font-family: var(--font-primary--family); margin: 0; }\n  @media (max-width: 500px) { .product-title-h1 { font-size: 1.25rem; } }\n</style>\n<h1 class=\"product-title-h1\">{{ product.title }}</h1>"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_LppAaN": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<div class=\"product-switcher\">\n  <label for=\"product-selector\" class=\"product-switcher__label\">Select Product</label>\n\n  {% assign coll = collections['macbook'] %}\n\n  <select id=\"product-selector\" class=\"product-switcher__dropdown\">\n    {% for item in coll.products %}\n      <option value=\"{{ item.url }}\" {% if item.handle == product.handle %}selected{% endif %}>\n        {{ item.title }}\n      </option>\n    {% endfor %}\n  </select>\n</div>\n\n<script>\ndocument.addEventListener('DOMContentLoaded', function() {\n  const selector = document.getElementById('product-selector');\n  if (selector) {\n    selector.addEventListener('change', function() {\n      const selectedUrl = this.value;\n      if (selectedUrl) {\n        window.location.href = selectedUrl;\n      }\n    });\n  }\n});\n</script>\n\n<style>\n.product-switcher {\n  margin-bottom: 0;\n  position: relative;\n  width: 93.5%;\n}\n\n.product-switcher__label {\n  display: none;\n}\n\n.product-switcher__dropdown:focus {\n  outline: none;\n  box-shadow: none;\n}\n\n.product-switcher__dropdown {\n  width: 100%;\n  padding: 9px 15px;\nborder:1px solid #9B9B9B;\nline-height:100%; \n  font-size: 18px;\n  border-radius: 11px;\n  font-weight: 700;\n  font-style: bold;\n  color: black;\n  appearance: none;\n  background: #fff url(\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Vector_1.png?v=1764274795\") no-repeat right 14px center;\n  background-size: 16px;\n  cursor: pointer;\n}\n\n@media (max-width:500px)\n{\n.product-switcher{\nwidth:100% !important;}\n}\n</style>\n\n<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n  if (window.innerWidth > 500) return; // ❌ Desktop → do nothing\n\n  const options = document.querySelectorAll('#product-selector option');\n\n  options.forEach(option => {\n    // Store full title once\n    option.dataset.fullTitle = option.textContent.trim();\n\n    const words = option.dataset.fullTitle.split(/\\s+/);\n\n    if (words.length > 5) {\n      option.textContent = words.slice(0, 5).join(' ') + '…';\n    }\n  });\n});\n</script>"
+              },
+              "blocks": {}
+            },
+            "group_icgrde": {
+              "type": "group",
+              "name": "Header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 0,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "Product title",
+                  "disabled": true,
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-primary--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG",
+                "price_tVjtKg"
+              ]
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "disabled": true,
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "square",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "disabled": true,
+              "settings": {
+                "stacking": true,
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "custom",
+                    "input_background_color": "rgba(0,0,0,0)",
+                    "input_text_color": "#00000087",
+                    "input_border_color": "#00000021"
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button-custom",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.color1 }}",
+                    "custom_button_border": "{{ settings.color_palette.foreground }}"
+                  },
+                  "blocks": {}
+                },
+                "view-product": {
+                  "type": "view-product",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "text_aEtTtq": {
+              "type": "text",
+              "name": "Product description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-primary--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_J77CqJ": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h3><strong>Charging Accessories</strong></h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_3CngcE": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>Each Grest device comes with a compatible Adapter and USB cable.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_nidKYV": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h3><strong>Your device</strong></h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_QNcxLR": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>Your device is what matters most, we focus on it so you can start using it instantly</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_MwT9dU": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h3><strong>Warranty card</strong></h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_YhgiQE": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>We stand by our quality, you device comes with a up to 12 months warranty* which can be availed online or at GREST STORE.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_WGwW7W": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p><strong>Note : </strong>COD of Rs 999 is applicable on orders below Rs. 50,000. For orders over Rs. 50,000 the COD amount is half the value of the device ordered.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "custom_liquid_gifr8J": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<style>\n  .spec-table {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 13px;\n    font-family: sans-serif;\n  }\n\n  .spec-row {\n    display: flex;\n    justify-content: space-between;\n    padding: 14px 12px;\n  }\n\n  .spec-title {\n    font-weight: 600;\n    width: 40%;\n    color: #000;\n  }\n\n  .spec-value {\n    width: 60%;\n    color: #333;\n  }\n\n  /* Alternating background exactly like the screenshot */\n  .spec-table .spec-row:nth-child(odd) {\n    background-color: #f3f3f3;\n  }\n\n  .spec-table .spec-row:nth-child(even) {\n    background-color: #ffffff;\n  }\n\n@media(min-width:600px)\n{\n .spec-table {\n    width: 100%;}\n</style>\n\n<div class=\"spec-table\">\n\n  {% assign c = product.metafields.custom %}\n\n  {% if c.display %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Display</div>\n    <div class=\"spec-value\">{{ c.display }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.rear_camera %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Rear Camera</div>\n    <div class=\"spec-value\">{{ c.rear_camera }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.front_camera %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Front Camera</div>\n    <div class=\"spec-value\">{{ c.front_camera }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.storage %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Storage</div>\n    <div class=\"spec-value\">{{ c.storage }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.secure_authentication %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Secure authentication</div>\n    <div class=\"spec-value\">{{ c.secure_authentication }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.processor %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Processor</div>\n    <div class=\"spec-value\">{{ c.processor }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.sim_card %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">SIM card</div>\n    <div class=\"spec-value\">{{ c.sim_card }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.connectors %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Connectors</div>\n    <div class=\"spec-value\">{{ c.connectors }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.bluetooth %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Bluetooth</div>\n    <div class=\"spec-value\">{{ c.bluetooth }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.battery %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Battery</div>\n    <div class=\"spec-value\">{{ c.battery }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.size_weight %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Size and weight</div>\n    <div class=\"spec-value\">{{ c.size_weight }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.operating_system %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Operating system</div>\n    <div class=\"spec-value\">{{ c.operating_system }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.water_resistance %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Water resistance</div>\n    <div class=\"spec-value\">{{ c.water_resistance }}</div>\n  </div>\n  {% endif %}\n\n</div>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "custom_liquid_sticky_buy",
+            "text_product_title_h1",
+            "custom_liquid_LppAaN",
+            "group_icgrde",
+            "divider_VJhene",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "text_aEtTtq",
+            "text_J77CqJ",
+            "text_3CngcE",
+            "text_nidKYV",
+            "text_QNcxLR",
+            "text_MwT9dU",
+            "text_YhgiQE",
+            "text_WGwW7W",
+            "custom_liquid_gifr8J"
+          ]
+        }
+      },
+      "custom_css": [
+        ".variant-option {width: fit-content; grid-template-columns: 1fr 1fr 1fr;}",
+        ".variant-option__button-label:has(:checked) {background: transparent;}",
+        ".variant-option__button-label {border-radius: 4px; box-shadow: 3px 3px 0px 0px #00000030; display: flex; flex-direction: column;}",
+        ".variant-picker__form fieldset[data-option-id*=\"-color\"] {grid-template-columns: repeat( auto-fit, minmax(var(--variant-min-width), 1fr) ); width: 100%; margin-top: 3%;}",
+        ".group-block {padding-top: 0;}",
+        ".buy-buttons-media {width: 88%;}",
+        ".variant-picker {margin-top: 5%;}"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 48,
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "padding-block-start": 52,
+        "padding-block-end": 50
+      }
+    },
+    "product_recommendations_qggXJq": {
+      "type": "product-recommendations",
+      "blocks": {
+        "text_cbcgyb": {
+          "type": "text",
+          "name": "t:names.header",
+          "settings": {
+            "text": "<h3>You may also like </h3>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h4",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 8,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_DNizbJ": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_M7MJkb": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_gLWgA6": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_DNizbJ",
+            "product_title_M7MJkb",
+            "price_gLWgA6"
+          ]
+        }
+      },
+      "block_order": [
+        "text_cbcgyb"
+      ],
+      "disabled": true,
+      "name": "t:names.product_recommendations",
+      "settings": {
+        "product": "{{ closest.product }}",
+        "recommendation_type": "related",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 4,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "prod_page_more_JUagp7": {
+      "type": "prod-page-more",
+      "name": "Recommended Collection Section",
+      "settings": {
+        "collection": "macbook",
+        "heading": "You May Also Like",
+        "button_text": "View More"
+      }
+    },
+    "prod_faq_P63RTD": {
+      "type": "prod-faq",
+      "blocks": {
+        "tab_HMWMq6": {
+          "type": "tab",
+          "settings": {
+            "tab_id": "general",
+            "tab_title": "General"
+          }
+        },
+        "faq_aB49iJ": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/1_029db42b-6a89-4d46-9c8b-39a85f5bfb87.png",
+            "question": "How much is my warranty*?",
+            "answer": "The limited warranty period of the device is 12 Month from the date of purchase* \nPlease charge the device for at least 3-4 hours before its first use. \nAccessories (Charger and Cable) carry warranty of 3 months from the date of purchase"
+          }
+        },
+        "faq_EEzzqy": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/2_308dde9f-5bcd-4315-9962-8e31097ca2ba.png",
+            "question": "Can I modify my order?",
+            "answer": "Yes, you can modify your order as long as it has not been shipped & available with the same price. Kindly contact us for any modification."
+          }
+        },
+        "faq_V48eBc": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/3_123509e1-7bf6-4a19-923b-5e08085a11b5.png",
+            "question": "Can I change the quantity of my order?",
+            "answer": "You may request to modify your order before it has been shipped."
+          }
+        },
+        "faq_MJpYYL": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/4_a318851e-7ef4-4990-8bfb-ae0665f42bbd.png",
+            "question": "What's the process for COD orders?",
+            "answer": "With COD, you can pay for your refurbished phone in cash when it's delivered to your doorstep."
+          }
+        },
+        "faq_akFQfp": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/5_4fa59cc6-07e1-4a27-b00b-af7b241d5db7.png",
+            "question": "What is the refund process for prepaid orders?",
+            "answer": "If you wish to reduce the quantity of a prepaid order, contact us at Grest.in/Contact-Us. Please Note: If it is Prepaid Order, the amount will be refunded to you within 10 working days, in accordance with our Policy. A cancellation request cannot be made for Prepaid."
+          }
+        },
+        "faq_tJgVDR": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/6_454e2bfc-b6c4-4a3f-ba89-c3544092a037.png",
+            "question": "How to track my order?",
+            "answer": "You can check the status of your order at Grest click here to track your order. We share timely updates about your order status via Email / SMS. The updates will apprise you of order confirmation/processing / shipping/delivery."
+          }
+        },
+        "faq_BDGjn9": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/7_180b0dde-f63b-4daa-8e15-e2de7c239d4c.png",
+            "question": "How long does it take to deliver the product after it has been dispatched?",
+            "answer": "It usually takes between 3 to 5 Business days to deliver the order after it has been dispatched. We will notify you on your registered contact details via Email / SMS about the tracking number and will also share courier/delivery partner details, once the order has been dispatched. If the order is not confirmed by you over the phone, the same will be cancelled."
+          }
+        },
+        "faq_9whFqE": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "icon": "shopify://shop_images/8_c6e04c55-7051-4348-877f-96c298e5b1f4.png",
+            "question": "How can I cancel my order?",
+            "answer": "You can cancel your order if it is not shipped (COD Order Only). Please login to your Grest account for initiating the cancellation & follow the given process"
+          }
+        },
+        "tab_CqaNPE": {
+          "type": "tab",
+          "settings": {
+            "tab_id": "pricing",
+            "tab_title": "Pricing"
+          }
+        },
+        "tab_LxJ7Ce": {
+          "type": "tab",
+          "settings": {
+            "tab_id": "dashboard",
+            "tab_title": "Dashboard"
+          }
+        }
+      },
+      "block_order": [
+        "tab_HMWMq6",
+        "faq_aB49iJ",
+        "faq_EEzzqy",
+        "faq_V48eBc",
+        "faq_MJpYYL",
+        "faq_akFQfp",
+        "faq_tJgVDR",
+        "faq_BDGjn9",
+        "faq_9whFqE",
+        "tab_CqaNPE",
+        "tab_LxJ7Ce"
+      ],
+      "name": "FAQ Tabs",
+      "settings": {
+        "heading": "Frequently Asked Question"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product_recommendations_qggXJq",
+    "prod_page_more_JUagp7",
+    "prod_faq_P63RTD"
+  ]
+}

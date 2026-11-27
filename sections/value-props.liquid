@@ -1,0 +1,1148 @@
+{% comment %} Exact replica of value proposition section with modal popups - HORIZONTAL LAYOUT {% endcomment %}
+<div
+  class="__instant i6Bof4tvNuQUhF4mM"
+  data-instant-id="6Bof4tvNuQUhF4mM"
+  data-instant-version="4.3.9"
+  data-instant-layout="SECTION"
+  data-section-id="{{ section.id }}"
+>
+  {%- style -%}
+      .__instant[data-section-id='{{ section.id }}'] div[data-instant-type='root'] {
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      }
+
+      @media screen and (min-width: 769px) {
+        .__instant[data-section-id='{{ section.id }}'] div[data-instant-type='root'] {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+      }
+
+      /* Main Container */
+      .value-props-wrapper-{{ section.id }} {
+        background: #f8f9fa;
+        padding: 40px 20px;
+      }
+
+      .value-props-grid-{{ section.id }} {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* Card Styling - HORIZONTAL LAYOUT MATCHING REFERENCE */
+      .value-card-{{ section.id }} {
+        background: linear-gradient(360deg, #F4F4F4 0%, #8E8E8E 632.87%);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        gap: 7px;
+        min-height: 110px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+
+      .value-card-{{ section.id }}:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+       background: linear-gradient(360deg, #F4F4F4 0%, #8E8E8E 632.87%);
+      }
+
+      /* Icon Styling - LEFT SIDE */
+      .card-icon-box-{{ section.id }} {
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: start;
+        justify-content: center;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+
+      .card-icon-box-{{ section.id }} img,
+      .card-icon-box-{{ section.id }} svg {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+      }
+
+      /* Content Area - MIDDLE */ 
+      .card-content-{{ section.id }} {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 8rem  ;
+      }
+
+      /* Title Styling - Dark Purple/Blue */
+      .card-title-{{ section.id }} {
+        font-size: 25px;
+        font-weight: 600;
+        color: #000000;
+        line-height: 1.4;
+        margin: 0;
+        min-width:160px; 
+        /* font-family: 'Plus Jakarta Sans', sans-serif; */
+        letter-spacing: -0.2px;
+      }
+
+     .see-more-button-{{ section.id }} {
+        align-self: flex-end;
+        border: 1px solid #000000 !important;
+        background: #ffffff;
+        border-radius: 6px;
+        padding:4px !important;
+        font-size: 11px;
+        font-weight: 600;
+        color: #000000 !important;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+    .see-more-button-{{ section.id }}:hover {
+      background: #f9fafb;
+      border-color: #374151 !important;
+      color: #374151 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+      /* Modal Overlay */
+      .modal-overlay-{{ section.id }} {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: fadeIn 0.25s ease;
+        backdrop-filter: blur(2px);
+      }
+
+      .modal-overlay-{{ section.id }}.active {
+        display: flex;
+      }
+
+      /* Modal Card - Beautiful Large Card */
+      .modal-card-{{ section.id }} {
+        background: white;
+        border-radius: 24px;
+        padding: 48px;
+        max-width: 700px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Close Button */
+      .modal-close-{{ section.id }} {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f3f4f6;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        font-size: 28px;
+        line-height: 1;
+        color: #6b7280;
+        font-weight: 300;
+      }
+
+      .modal-close-{{ section.id }}:hover {
+        background: #e5e7eb;
+        transform: rotate(90deg);
+        color: #374151;
+      }
+
+      /* Modal Header */
+      .modal-header-{{ section.id }} {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 2px solid #e5e7eb;
+      }
+
+      .modal-icon-container-{{ section.id }} {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #e8eaf6 0%, #dfe3f5 100%);
+        border-radius: 20px;
+        flex-shrink: 0;
+      }
+
+      .modal-icon-container-{{ section.id }} img,
+      .modal-icon-container-{{ section.id }} svg {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+
+      .modal-title-text-{{ section.id }} {
+        flex: 1;
+      }
+
+      .modal-title-text-{{ section.id }} h2 {
+        font-size: 32px;
+        font-weight: 800;
+        color: #1f2937;
+        margin: 0 0 8px 0;
+        line-height: 1.2;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+
+      .modal-subtitle-{{ section.id }} {
+        font-size: 16px;
+        color: #6b7280;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      /* Modal Body */
+      .modal-content-{{ section.id }} {
+        color: #4b5563;
+        font-size: 17px;
+        line-height: 1.7;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+
+      .modal-content-{{ section.id }} p {
+        margin: 0 0 20px 0;
+      }
+
+      .modal-content-{{ section.id }} p:last-child {
+        margin-bottom: 0;
+      }
+
+      .modal-content-{{ section.id }} strong {
+        color: #1f2937;
+        font-weight: 700;
+      }
+
+      .modal-content-{{ section.id }} ul {
+        margin: 20px 0;
+        padding-left: 28px;
+      }
+
+      .modal-content-{{ section.id }} li {
+        margin-bottom: 14px;
+        line-height: 1.6;
+      }
+
+      .modal-content-{{ section.id }} li:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Feature Highlight Box */
+      .feature-box-{{ section.id }} {
+        background: #f8f9fa;
+        border-left: 4px solid #6366f1;
+        padding: 20px 24px;
+        border-radius: 8px;
+        margin: 24px 0;
+      }
+
+      .feature-box-{{ section.id }} p {
+        margin: 0;
+        color: #374151;
+        font-weight: 500;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(40px) scale(0.95);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* Responsive Design */
+      @media screen and (max-width: 1200px) {
+        .value-props-grid-{{ section.id }} {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .value-card-{{ section.id }} {
+          padding: 18px 14px;
+        }
+
+        /* .card-title-{{ section.id }} {
+          font-size: 20px;
+        } */
+
+        .see-more-button-{{ section.id }} {
+          padding: 7px 12px;
+          font-size: 11px;
+        }
+      }
+
+      @media screen and (max-width: 768px) {
+        .value-props-grid-{{ section.id }} {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .value-card-{{ section.id }} {
+          padding: 16px 14px;
+          gap: 10px;
+        }
+
+        .card-icon-box-{{ section.id }} {
+          width: 80px;
+          height: 80px;
+        }
+
+        .card-icon-box-{{ section.id }} img,
+        .card-icon-box-{{ section.id }} svg {
+          width: 44px;
+          height: 44px;
+        }
+
+        /* .card-title-{{ section.id }} {
+          font-size: 20px;
+        } */
+
+        .see-more-button-{{ section.id }} {
+          padding: 6px 10px;
+          font-size: 11px;
+        }
+
+        .modal-card-{{ section.id }} {
+          padding: 36px 24px;
+          max-width: 95%;
+        }
+
+        .modal-title-text-{{ section.id }} h2 {
+          font-size: 24px;
+        }
+
+        .modal-content-{{ section.id }} {
+          font-size: 16px;
+        }
+
+        .modal-icon-container-{{ section.id }} {
+          width: 64px;
+          height: 64px;
+        }
+
+        .modal-icon-container-{{ section.id }} img,
+        .modal-icon-container-{{ section.id }} svg {
+          width: 40px;
+          height: 40px;
+        }
+
+        .modal-header-{{ section.id }} {
+          gap: 16px;
+        }
+      }
+
+      /* Scrollbar Styling */
+      .modal-card-{{ section.id }}::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      .modal-card-{{ section.id }}::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      .modal-card-{{ section.id }}::-webkit-scrollbar-thumb {
+        background: #cbd5e0;
+        border-radius: 10px;
+      }
+
+      .modal-card-{{ section.id }}::-webkit-scrollbar-thumb:hover {
+        background: #a0aec0;
+      }
+  {%- endstyle -%}
+
+  {%- liquid
+    assign preload = true
+    if section.location == 'footer'
+      assign preload = false
+    elsif section.location == 'template' and section.index > 2
+      assign preload = false
+    endif
+  -%}
+
+  {{ 'value-prop.css' | asset_url | stylesheet_tag: preload: preload -}}
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <div data-instant-type="root">
+    {%- liquid
+      assign loading = 'eager'
+      assign fetchpriority = 'auto'
+      if section.location == 'footer'
+        assign loading = 'lazy'
+      elsif section.location == 'header'
+        assign fetchpriority = 'high'
+      elsif section.location == 'template'
+        if section.index == 1
+          assign fetchpriority = 'high'
+        elsif section.index > 2
+          assign loading = 'lazy'
+        endif
+      endif
+    -%}
+
+    <div class="value-props-wrapper-{{ section.id }}">
+      <div class="value-props-grid-{{ section.id }}">
+        <!-- Card 1: 50+ Quality Checks -->
+        <div class="value-card-{{ section.id }}" data-modal="1">
+          <div class="card-icon-box-{{ section.id }}">
+            {%- if section.settings.image_1 and section.settings.image_1 != blank -%}
+              {{
+                section.settings.image_1
+                | image_url: width: 200
+                | image_tag: alt: section.settings.image_1.alt, loading: loading
+              }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                
+              >
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#000000" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+
+          <div class="card-content-{{ section.id }}">
+            <h3 class="card-title-{{ section.id }}">
+              {{ section.settings.title_1 | default: '50+ Quality<br>Checks' }}
+            </h3>
+          </div>
+
+          <button
+            class="see-more-button-{{ section.id }}"
+            onclick="event.stopPropagation(); openModal{{ section.id }}(1)"
+          >
+            See More
+          </button>
+        </div>
+
+        <!-- Card 2: Upto 12 Months Warranty -->
+        <div class="value-card-{{ section.id }}" data-modal="2">
+          <div class="card-icon-box-{{ section.id }}">
+            {%- if section.settings.image_2 and section.settings.image_2 != blank -%}
+              {{
+                section.settings.image_2
+                | image_url: width: 200
+                | image_tag: alt: section.settings.image_2.alt, loading: loading
+              }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                
+              >
+                <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" fill="#000000" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+
+          <div class="card-content-{{ section.id }}">
+            <h3 class="card-title-{{ section.id }}">
+              {{ section.settings.title_2 | default: 'Upto 12 Months<br>Warranty*' }}
+            </h3>
+          </div>
+
+          <button class="see-more-button-{{ section.id }}" onclick="openModal{{ section.id }}(2)">See More</button>
+        </div>
+
+        <!-- Card 3: No Cost EMI Available -->
+        <div class="value-card-{{ section.id }}" data-modal="3">
+          <div class="card-icon-box-{{ section.id }}">
+            {%- if section.settings.image_3 and section.settings.image_3 != blank -%}
+              {{
+                section.settings.image_3
+                | image_url: width: 200
+                | image_tag: alt: section.settings.image_3.alt, loading: loading
+              }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                
+              >
+                <rect x="2" y="6" width="20" height="12" rx="2" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+                <path d="M6 10H6.01M6 14H6.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M10 12H18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+
+          <div class="card-content-{{ section.id }}">
+            <h3 class="card-title-{{ section.id }}">
+              {{ section.settings.title_3 | default: 'No Cost EMI<br>Available' }}
+            </h3>
+          </div>
+
+          <button class="see-more-button-{{ section.id }}" onclick="openModal{{ section.id }}(3)">See More</button>
+        </div>
+
+        <!-- Card 4: 7 Days Replacement -->
+        <div class="value-card-{{ section.id }}" data-modal="4">
+          <div class="card-icon-box-{{ section.id }}">
+            {%- if section.settings.image_4 and section.settings.image_4 != blank -%}
+              {{
+                section.settings.image_4
+                | image_url: width: 200
+                | image_tag: alt: section.settings.image_4.alt, loading: loading
+              }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                
+              >
+                <circle cx="12" cy="12" r="9" stroke="#2d2b55" stroke-width="1.5" fill="none"/>
+                <path d="M12 7V12L15 15" stroke="#2d2b55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 12H5M19 12H21M12 3V5M12 19V21" stroke="#2d2b55" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+
+          <div class="card-content-{{ section.id }}">
+            <h3 class="card-title-{{ section.id }}">
+              {{ section.settings.title_4 | default: '7 Days<br>Replacement' }}
+            </h3>
+          </div>
+
+          <button class="see-more-button-{{ section.id }}" onclick="openModal{{ section.id }}(4)">See More</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 1: 50+ Quality Checks -->
+    <div
+      class="modal-overlay-{{ section.id }}"
+      id="modal1-{{ section.id }}"
+      onclick="closeModalOnOverlay{{ section.id }}(event, 1)"
+    >
+      <div class="modal-card-{{ section.id }}" onclick="event.stopPropagation()">
+        {% comment %} <button class="modal-close-{{ section.id }}" onclick="closeModal{{ section.id }}(1)" aria-label="Close">
+          &times;
+        </button> {% endcomment %}
+
+        <div class="modal-header-{{ section.id }}">
+          <div class="modal-icon-container-{{ section.id }}">
+            {%- if section.settings.image_1 and section.settings.image_1 != blank -%}
+              {{ section.settings.image_1 | image_url: width: 200 | image_tag: alt: section.settings.image_1.alt }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                style="width: 52px; height: 52px;"
+              >
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#2d2b55" stroke="#2d2b55" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="modal-title-text-{{ section.id }}">
+            <h2>50+ Quality Checks</h2>
+            <p class="modal-subtitle-{{ section.id }}">Certified & Tested Excellence</p>
+          </div>
+        </div>
+<div class="modal-content-{{ section.id }}">
+  <p>
+    Every Grest device undergoes 50+ advanced diagnostics and manual tests using certified tools and expert technicians to ensure flawless performance.
+  </p>
+
+  <p><strong>We verify:</strong></p>
+  <ul>
+    <li>Battery health & performance (minimum standards ensured)</li>
+    <li>Display quality & touch accuracy</li>
+    <li>All hardware functions — camera, speakers, sensors, ports</li>
+    <li>Connectivity — WiFi, Bluetooth, GPS, network</li>
+    <li>Software integrity — secure reset, latest OS</li>
+  </ul>
+
+  <div class="feature-box-{{ section.id }}">
+    <p>✔ Detailed diagnostic report with every device</p>
+    <p>✔ Certified grading for complete transparency</p>
+  </div>
+
+  <p>
+    The result: <strong>A device that performs like new — tested, verified, and guaranteed.</strong>
+  </p>
+</div>
+        {% comment %} <div class="modal-content-{{ section.id }}">
+          <p><strong>Why Trust Our Quality Process?</strong></p>
+          <p>
+            Every Grest device undergoes 50+ advanced diagnostics and manual tests using certified tools and expert
+            technicians to ensure flawless performance.
+          </p>
+          <br>
+
+          {% comment %} <div class="feature-box-{{ section.id }}">
+            <p><strong>✓ 100% Authenticity Guaranteed</strong> — All devices are genuine and verified</p>
+          </div> {% endcomment %}
+
+          <p><strong>We verify:</strong></p>
+          <ul>
+            <li>
+              Battery health & performance (minimum standards ensured)
+            </li>
+            <li>
+              Display quality & touch accuracy
+            </li>
+            <li>
+              <strong>All hardware functions:</strong> camera, speakers, sensors, ports
+            </li>
+            <li>
+              <strong>Connectivity:</strong> WiFi, Bluetooth, GPS, network
+            </li>
+            <li>
+              <strong>Software integrity:</strong> secure reset, latest OS
+            </li>
+            {% comment %} <li>
+              <strong>Software Integrity:</strong> Latest OS installation, security patches, and factory reset
+              verification
+            </li>
+            <li>
+              <strong>Honest Cosmetic Grading:</strong> Transparent condition assessment with actual product photos
+            </li> {% endcomment %}
+          </ul>
+        <br> {% endcomment %}
+
+          {% comment %} <p>
+            Each device is backed by a detailed diagnostic report and grading certification, ensuring complete transparency and trust.
+          </p>
+
+          <p>
+            <strong>The Result?</strong> A device that performs like new tested, verified, and guaranteed.
+          </p>
+        </div> {% endcomment %}
+      </div>
+    </div>
+
+    <!-- Modal 2: Upto 12 Months Warranty -->
+    <div
+      class="modal-overlay-{{ section.id }}"
+      id="modal2-{{ section.id }}"
+      onclick="closeModalOnOverlay{{ section.id }}(event, 2)"
+    >
+      <div class="modal-card-{{ section.id }}" onclick="event.stopPropagation()">
+        {% comment %} <button class="modal-close-{{ section.id }}" onclick="closeModal{{ section.id }}(2)" aria-label="Close">
+          &times;
+        </button> {% endcomment %}
+
+        <div class="modal-header-{{ section.id }}">
+          <div class="modal-icon-container-{{ section.id }}">
+            {%- if section.settings.image_2 and section.settings.image_2 != blank -%}
+              {{ section.settings.image_2 | image_url: width: 120 | image_tag: alt: section.settings.image_2.alt }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                style="width: 52px; height: 52px;"
+              >
+                <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" fill="#2d2b55" stroke="#2d2b55" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="modal-title-text-{{ section.id }}">
+            <h2>Upto 12 Months Warranty*</h2>
+            <p class="modal-subtitle-{{ section.id }}">Complete Protection & Peace of Mind</p>
+          </div>
+        </div>
+
+        <div class="modal-content-{{ section.id }}">
+  <p><strong>Up to 12 Months Warranty. Fully Protected.</strong></p>
+
+  <p>
+    Shop with confidence knowing every Grest device is backed by a comprehensive warranty covering key hardware components.
+  </p>
+
+  <ul>
+    <li><strong>6 Months Warranty:</strong> Included with every device</li>
+    <li><strong>12 Months Extended Warranty:</strong> Optional for added protection</li>
+  </ul>
+
+  <div class="feature-box-{{ section.id }}">
+    <p>✔ Covers display, battery, motherboard, camera, audio, and more</p>
+    <p>✔ Free pickup & delivery</p>
+    <p>✔ Fast resolution within 5–7 working days</p>
+  </div>
+
+  <p>
+    <strong>If we can’t fix it, we replace it — simple as that.</strong>
+  </p>
+
+  <p>
+    <em>*Excludes physical and liquid damage.</em>
+  </p>
+</div>
+
+        {% comment %} <div class="modal-content-{{ section.id }}">
+          <p><strong>Industry-Leading Warranty Coverage</strong></p>
+          <p>
+            We stand behind every device we sell with comprehensive warranty protection. Your investment is safeguarded
+            against any manufacturing defects or hardware failures.
+          </p>
+
+          <div class="feature-box-{{ section.id }}">
+            <p><strong>✓ Zero Cost Repairs</strong> — No hidden charges, no service fees, completely free</p>
+          </div>
+
+          <p><strong>Warranty Plans:</strong></p>
+          <ul>
+            <li>
+              <strong>6 Month Standard Warranty:</strong> Included FREE with every device purchase covering all hardware
+              components
+            </li>
+            <li>
+              <strong>12 Month Extended Warranty:</strong> Available at checkout for maximum protection and longer
+              coverage
+            </li>
+            <li><strong>Premium Support:</strong> Priority service queue with dedicated support team access</li>
+          </ul>
+
+          <p><strong>What's Covered:</strong></p>
+          <ul>
+            <li>Display and touchscreen functionality</li>
+            <li>Battery performance and charging issues</li>
+            <li>Motherboard and internal components</li>
+            <li>Cameras (front and rear)</li>
+            <li>Speakers, microphone, and audio systems</li>
+            <li>Charging port and connectivity issues</li>
+            <li>Buttons, switches, and physical controls</li>
+          </ul>
+
+          <p><strong>Our Warranty Promise:</strong></p>
+          <p>
+            Fast repair service with most issues resolved within 5-7 business days. Free doorstep pickup and delivery.
+            All replacements use only genuine parts. If we can't fix it, we'll replace it—no questions asked.
+          </p>
+
+          <p><em>*Terms and conditions apply. Physical damage and liquid damage are not covered under warranty.</em></p>
+        </div> {% endcomment %}
+      </div>
+    </div>
+
+    <!-- Modal 3: No Cost EMI Available -->
+    <div
+      class="modal-overlay-{{ section.id }}"
+      id="modal3-{{ section.id }}"
+      onclick="closeModalOnOverlay{{ section.id }}(event, 3)"
+    >
+      <div class="modal-card-{{ section.id }}" onclick="event.stopPropagation()">
+        {% comment %} <button class="modal-close-{{ section.id }}" onclick="closeModal{{ section.id }}(3)" aria-label="Close">
+          &times;
+        </button> {% endcomment %}
+
+        <div class="modal-header-{{ section.id }}">
+          <div class="modal-icon-container-{{ section.id }}">
+            {%- if section.settings.image_3 and section.settings.image_3 != blank -%}
+              {{ section.settings.image_3 | image_url: width: 120 | image_tag: alt: section.settings.image_3.alt }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                style="width: 52px; height: 52px;"
+              >
+                <rect x="2" y="6" width="20" height="12" rx="2" fill="#2d2b55" stroke="#2d2b55" stroke-width="1.5"/>
+                <path d="M6 10H6.01M6 14H6.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M10 12H18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="modal-title-text-{{ section.id }}">
+            <h2>No Cost EMI Available</h2>
+            <p class="modal-subtitle-{{ section.id }}">Affordable Payment Options for Everyone</p>
+          </div>
+        </div>
+
+        <div class="modal-content-{{ section.id }}">
+  <p><strong>No Cost EMI. Zero Interest. Zero Stress.</strong></p>
+
+  <p>
+    Own your device today and pay later — without paying anything extra.
+  </p>
+
+  <ul>
+    <li><strong>Flexible plans:</strong> 3, 6, 9, or 12 months</li>
+    <li><strong>Zero interest & zero hidden charges</strong></li>
+    <li><strong>Instant approval:</strong> Debit card, UPI, or major banks</li>
+  </ul>
+
+  <div class="feature-box-{{ section.id }}">
+    <p>✔ Simple, transparent, and budget-friendly</p>
+    <p>✔ No extra cost — you pay only the product price</p>
+  </div>
+
+  <p>
+    <strong>Exactly how payments should be.</strong>
+  </p>
+</div>
+
+        {% comment %} <div class="modal-content-{{ section.id }}">
+          <p><strong>Own Your Dream Device Today, Pay at Your Own Pace</strong></p>
+          <p>
+            Don't let budget constraints hold you back. With our flexible No Cost EMI options, you can get the device
+            you want right now and pay in easy monthly installments—with zero interest!
+          </p>
+
+          <div class="feature-box-{{ section.id }}">
+            <p><strong>✓ Zero Interest, Zero Processing Fees</strong> — You pay only the product price</p>
+          </div>
+
+          <p><strong>EMI Options Available:</strong></p>
+          <ul>
+            <li><strong>3 Month EMI:</strong> Perfect for quick purchases, minimal commitment</li>
+            <li><strong>6 Month EMI:</strong> Our most popular plan, balanced payments</li>
+            <li><strong>9 Month EMI:</strong> Lower monthly payments for better cash flow</li>
+            <li><strong>12 Month EMI:</strong> Maximum affordability with smallest installments</li>
+          </ul>
+
+          <p><strong>How It Works:</strong></p>
+          <p>
+            Choose your preferred EMI plan at checkout. The total product price is divided equally across the number of
+            months you select. We absorb the interest cost, so you pay exactly the product price—nothing more!
+          </p>
+
+          <p><strong>Example:</strong></p>
+          <p>
+            Buy a ₹30,000 phone on 6-month No Cost EMI = ₹5,000 per month<br>
+            Total payment = ₹30,000 (no hidden charges!)
+          </p>
+
+          <p><strong>Easy Approval Process:</strong></p>
+          <ul>
+            <li>No credit card required—use debit card or UPI</li>
+            <li>Instant approval with minimal documentation</li>
+            <li>Works with all major banks: HDFC, ICICI, SBI, Axis, Kotak, and more</li>
+            <li>Available on purchases above ₹5,000</li>
+          </ul>
+
+          <p>
+            <strong>Alternative Payment Option:</strong> Cash on Delivery (COD) is also available in select locations.
+            Pay when your device arrives at your doorstep!
+          </p>
+        </div> {% endcomment %}
+      </div>
+    </div>
+
+    <!-- Modal 4: 7 Days Replacement -->
+    <div
+      class="modal-overlay-{{ section.id }}"
+      id="modal4-{{ section.id }}"
+      onclick="closeModalOnOverlay{{ section.id }}(event, 4)"
+    >
+      <div class="modal-card-{{ section.id }}" onclick="event.stopPropagation()">
+        {% comment %} <button class="modal-close-{{ section.id }}" onclick="closeModal{{ section.id }}(4)" aria-label="Close">
+          &times;
+        </button> {% endcomment %}
+
+        <div class="modal-header-{{ section.id }}">
+          <div class="modal-icon-container-{{ section.id }}">
+            {%- if section.settings.image_4 and section.settings.image_4 != blank -%}
+              {{ section.settings.image_4 | image_url: width: 120 | image_tag: alt: section.settings.image_4.alt }}
+            {%- else -%}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                style="width: 52px; height: 52px;"
+              >
+                <circle cx="12" cy="12" r="9" stroke="#2d2b55" stroke-width="1.5" fill="none"/>
+                <path d="M12 7V12L15 15" stroke="#2d2b55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 12H5M19 12H21M12 3V5M12 19V21" stroke="#2d2b55" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="modal-title-text-{{ section.id }}">
+            <h2>7 Days Replacement</h2>
+            <p class="modal-subtitle-{{ section.id }}">Hassle-Free Returns & Replacements</p>
+          </div>
+        </div>
+
+        <div class="modal-content-{{ section.id }}">
+  <p><strong>Not completely satisfied? You have 7 days to request a replacement — hassle-free.</strong></p>
+
+  <div class="feature-box-{{ section.id }}">
+    <p>✔ Covers functional issues, condition mismatch, or wrong product</p>
+    <p>✔ Free pickup from your doorstep</p>
+    <p>✔ Quick resolution within 3–5 working days</p>
+  </div>
+
+  <p>
+    <strong>We believe in what we sell — and we stand by it.</strong>
+  </p>
+
+  <p>
+    Because your trust matters more than anything else.
+  </p>
+</div>
+
+        {% comment %} <div class="modal-content-{{ section.id }}">
+          <p><strong>Your Satisfaction is Our Top Priority</strong></p>
+          <p>
+            We're so confident in the quality of our refurbished devices that we offer a 7-day replacement guarantee. If
+            you're not completely satisfied, we'll make it right—no questions asked!
+          </p>
+
+          <div class="feature-box-{{ section.id }}">
+            <p><strong>✓ No Questions Asked Policy</strong> — Your happiness is what matters most</p>
+          </div>
+
+          <p><strong>Why We Offer This:</strong></p>
+          <p>
+            We understand buying a refurbished device online requires trust. That's why we give you a full week to test
+            your device thoroughly and ensure it meets your expectations. If it doesn't, we'll replace it or refund you
+            immediately.
+          </p>
+
+          <p><strong>Valid Reasons for Replacement:</strong></p>
+          <ul>
+            <li>Device not functioning as expected</li>
+            <li>Performance issues or software glitches</li>
+            <li>Cosmetic condition not as described</li>
+            <li>Received wrong model or variant</li>
+            <li>Device damaged during delivery</li>
+            <li>Simply changed your mind</li>
+          </ul>
+
+          <p><strong>How to Request Replacement:</strong></p>
+          <ul>
+            <li><strong>Step 1:</strong> Login to your account and go to "My Orders"</li>
+            <li><strong>Step 2:</strong> Select the device and click "Request Replacement"</li>
+            <li><strong>Step 3:</strong> Our team will contact you within 24 hours</li>
+            <li><strong>Step 4:</strong> We arrange free pickup from your location</li>
+            <li><strong>Step 5:</strong> Receive your replacement or refund within 3-5 business days</li>
+          </ul>
+
+          <p><strong>Important Points:</strong></p>
+          <p>
+            The replacement must be requested within 7 days of delivery. The device should be in working condition (no
+            physical damage or water damage caused by you). Original accessories and packaging are helpful but not
+            mandatory for returns.
+          </p>
+
+          <p>
+            <strong>Our Commitment:</strong> We process all replacement requests with the highest priority because we
+            value your trust. Your satisfaction drives our business, and we'll do everything possible to ensure you're
+            happy with your purchase.
+          </p>
+        </div> {% endcomment %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      const card = e.target.closest('.value-card-{{ section.id }}');
+      if (card) {
+        const modalNumber = card.getAttribute('data-modal');
+        const modal = document.getElementById('modal' + modalNumber + '-{{ section.id }}');
+
+        if (modal) {
+          modal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      const closeBtn = e.target.closest('.modal-close-{{ section.id }}');
+      if (closeBtn) {
+        const overlay = closeBtn.closest('.modal-overlay-{{ section.id }}');
+        if (overlay) {
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      }
+
+      if (e.target.classList.contains('modal-overlay-{{ section.id }}')) {
+        e.target.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        const activeModals = document.querySelectorAll('.modal-overlay-{{ section.id }}.active');
+        activeModals.forEach((modal) => {
+          modal.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+  </script>
+
+  <script>
+    (() => {
+      let t = window.Instant || {};
+      if (!t.initializedAppEmbed && !window.__instant_loading_core) {
+        (window.__instant_loading_core = !0), (t.initializedVersion = '4.3.9'), (t.initialized = !0);
+        let i = () => {
+          let i = (t, i) =>
+              t
+                .split('.')
+                .map(Number)
+                .reduce((t, e, n) => t || e - i.split('.')[n], 0),
+            e =
+              [...document.querySelectorAll('.__instant')]
+                .map((t) => t.getAttribute('data-instant-version') || '1.0.0')
+                .sort(i)
+                .pop() || '1.0.0',
+            n = document.createElement('script');
+          (n.src = 'https://client.instant.so/scripts/instant-core.min.js?version= ' + e),
+            document.body.appendChild(n),
+            (t.initializedVersion = e);
+        };
+        'loading' !== document.readyState ? i() : document.addEventListener('DOMContentLoaded', i);
+      }
+    })();
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "Value Props with Modals",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Card 1 - Quality Checks"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Icon Image"
+    },
+    {
+      "type": "html",
+      "id": "title_1",
+      "label": "Title",
+      "default": "50+ Quality<br>Checks"
+    },
+    {
+      "type": "header",
+      "content": "Card 2 - Warranty"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Icon Image"
+    },
+    {
+      "type": "html",
+      "id": "title_2",
+      "label": "Title",
+      "default": "Upto 12 Months<br>Warranty*"
+    },
+    {
+      "type": "header",
+      "content": "Card 3 - EMI"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Icon Image"
+    },
+    {
+      "type": "html",
+      "id": "title_3",
+      "label": "Title",
+      "default": "No Cost EMI<br>Available"
+    },
+    {
+      "type": "header",
+      "content": "Card 4 - Replacement"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Icon Image"
+    },
+    {
+      "type": "html",
+      "id": "title_4",
+      "label": "Title",
+      "default": "7 Days<br>Replacement"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value Props with Modals"
+    }
+  ]
+}
+{% endschema %}

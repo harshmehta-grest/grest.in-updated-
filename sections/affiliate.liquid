@@ -1,0 +1,325 @@
+{% comment %}
+  Auto Wrapping Affiliate Section - Responsive
+{% endcomment %}
+
+<div class="affiliate-section">
+  <style>
+        .affiliate-section {
+          padding: 100px 40px 75px 40px;
+          background:#f2f2f2 !important;
+        }
+
+        .affiliate-container {
+          max-width: auto;
+          margin: 0 auto;
+        }
+
+        /* FLEX WRAP LAYOUT */
+        .affiliate-flex {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content:center;
+          align-items:center;
+          align-items: center;
+          gap: 14px;
+          background:#f2f2f2;
+          padding-right:
+        }
+
+        /* TITLE */
+        .affiliate-title {
+          min-width: 250px;
+        }
+
+        .affiliate-title h3 {
+          font-size: 18px;
+          font-weight: 600;
+          margin: 0;
+          line-height: 1.2;
+        }
+        .affiliate-title h2 {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 5px 0 0 0;
+      text-align: center;
+    }
+
+
+        .affiliate-title h3:last-child {
+          color: #ff2d55;
+        }
+    .affiliate-title h3:last-child,
+    .affiliate-title h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ff2d55;
+      text-align: center;
+    }
+
+        /* LOGO CARD */
+    .logo-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      height: 95px;
+      width: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .logo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+        .logo-card img {
+          max-height: 55px;
+          width: auto;
+          object-fit: contain;
+        }
+
+        /* AS SEEN TITLE */
+        .seen-title {
+          font-size: 28px;
+          font-weight: 800;
+          color: #ff2d55;
+          margin-left: 12%;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+          .logo-card {
+            width: 150px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .affiliate-section {
+            padding: 40px 16px;
+          }
+
+          .affiliate-title,
+          .seen-title {
+            width: 100%;
+            text-align: center;
+          }
+
+          .seen-title {
+            margin-left: 0;
+          }
+
+          .affiliate-title h3,
+          .seen-title {
+            font-size: 22px;
+          }
+
+          /* 2 logos per row grid */
+          .affiliate-flex {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            justify-items: center;
+          }
+
+          /* Title and seen-title span full width */
+          .affiliate-title,
+          .seen-title {
+            grid-column: 1 / -1;
+          }
+
+          .logo-card {
+            width: 100%;
+            height: 80px;
+            padding: 14px;
+            border-radius: 12px;
+            box-sizing: border-box;
+          }
+
+          .logo-card img {
+            max-height: 44px;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .logo-card {
+            height: 70px;
+          }
+
+          .logo-card img {
+            max-height: 36px;
+          }
+        }
+  </style>
+
+  <div class="affiliate-container">
+    <div class="affiliate-flex">
+      <!-- Title -->
+      <div class="affiliate-title">
+        {{ section.settings.text_6codFH3B7wwIiKQ9 }}
+        {{ section.settings.text_biUylMtvULcqpBBY }}
+      </div>
+
+      <!-- Affiliate Logos -->
+      {% if section.settings.image_WLBpE27twEyltYqo != blank %}
+  <div class="logo-card">
+    <a href="{{ section.settings.url_WLBpE27twEyltYqo }}" target="_blank">
+      {{ section.settings.image_WLBpE27twEyltYqo | image_url: width: 400 | image_tag }}
+    </a>
+  </div>
+{% endif %}
+
+   {% if section.settings.image_lZ2TXlhVrgQ2NCe9 != blank %}
+  <a href="{{ section.settings.url_lZ2TXlhVrgQ2NCe9 }}" target="_blank" class="logo-card">
+    {{ section.settings.image_lZ2TXlhVrgQ2NCe9 | image_url: width: 400 | image_tag }}
+  </a>
+{% endif %}
+
+{% if section.settings.image_kYOcdb3n6HBeu1sZ != blank %}
+  <a href="{{ section.settings.url_kYOcdb3n6HBeu1sZ }}" target="_blank" class="logo-card">
+    {{ section.settings.image_kYOcdb3n6HBeu1sZ | image_url: width: 400 | image_tag }}
+  </a>
+{% endif %}
+
+{% if section.settings.image_SrwLAStYilFoToQh != blank %}
+  <a href="{{ section.settings.url_SrwLAStYilFoToQh }}" target="_blank" class="logo-card">
+    {{ section.settings.image_SrwLAStYilFoToQh | image_url: width: 400 | image_tag }}
+  </a>
+{% endif %}
+
+{% if section.settings.image_1hKmCjPdwWFHDE98 != blank %}
+  <a href="{{ section.settings.url_1hKmCjPdwWFHDE98 }}" target="_blank" class="logo-card">
+    {{ section.settings.image_1hKmCjPdwWFHDE98 | image_url: width: 400 | image_tag }}
+  </a>
+{% endif %}
+
+      <!-- Seen Logos -->
+      {% if section.settings.image_OU2MHCE6tNPxVomr != blank %}
+        <div class="logo-card">
+          <a href="{{ section.settings.url_OU2MHCE6tNPxVomr }}" target="_blank">
+            {{ section.settings.image_OU2MHCE6tNPxVomr | image_url: width: 400 | image_tag }}
+          </a>
+        </div>
+      {% endif %}
+
+      {% if section.settings.image_u9ASe7iK1G5H4i0P != blank %}
+        <div class="logo-card">
+          <a href="{{ section.settings.url_u9ASe7iK1G5H4i0P }}" target="_blank">
+            {{ section.settings.image_u9ASe7iK1G5H4i0P | image_url: width: 400 | image_tag }}
+          </a>
+        </div>
+      {% endif %}
+
+      {% if section.settings.image_pwsMQybgGXFc7Fbi != blank %}
+        <div class="logo-card">
+          <a href="{{ section.settings.url_pwsMQybgGXFc7Fbi }}" target="_blank">
+            {{ section.settings.image_pwsMQybgGXFc7Fbi | image_url: width: 400 | image_tag }}
+          </a>
+        </div>
+      {% endif %}
+
+      {% if section.settings.image_PQnEKpbaos8Fep66 != blank %}
+        <div class="logo-card">
+          {{ section.settings.image_PQnEKpbaos8Fep66 | image_url: width: 400 | image_tag }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.image_2Jq6SnJrC5OMPP0v != blank %}
+        <div class="logo-card">
+          <a href="{{ section.settings.url_2Jq6SnJrC5OMPP0v }}" target="_blank">
+            {{ section.settings.image_2Jq6SnJrC5OMPP0v | image_url: width: 400 | image_tag }}
+          </a>
+        </div>
+      {% endif %}
+
+      {% if section.settings.image_wobBmO6VJ8PruGWi != blank %}
+        <div class="logo-card">
+          <a href="{{ section.settings.url_wobBmO6VJ8PruGWi }}" target="_blank">
+            {{ section.settings.image_wobBmO6VJ8PruGWi | image_url: width: 400 | image_tag }}
+          </a>
+        </div>
+      {% endif %}
+
+      <!-- As Seen On Text (Always Last) -->
+      <div class="seen-title">
+        {{ section.settings.text_bxySYnnoju2EbW9m }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Affiliate",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text_6codFH3B7wwIiKQ9",
+      "label": "Title Line 1",
+      "default": "<h3>Affiliations &amp; Strategic</h3>"
+    },
+    { "type": "richtext", "id": "text_biUylMtvULcqpBBY", "label": "Title Line 2", "default": "<h2>Alliances</h2>" },
+    {
+      "type": "richtext",
+      "id": "text_bxySYnnoju2EbW9m",
+      "label": "As Seen On Title",
+      "default": "<h2>As seen on</h2>"
+    },
+
+{ "type": "image_picker", "id": "image_WLBpE27twEyltYqo", "label": "Logo 1" },
+    { "type": "url", "id": "url_WLBpE27twEyltYqo", "label": "Logo 1" },
+
+    { "type": "image_picker", "id": "image_lZ2TXlhVrgQ2NCe9", "label": "Logo 2" },
+    { "type": "url", "id": "url_lZ2TXlhVrgQ2NCe9", "label": "Logo 2" },
+    { "type": "image_picker", "id": "image_kYOcdb3n6HBeu1sZ", "label": "Logo 3" },
+    { "type": "url", "id": "url_kYOcdb3n6HBeu1sZ", "label": "Logo 3" },
+    { "type": "image_picker", "id": "image_SrwLAStYilFoToQh", "label": "Logo 4" },
+    { "type": "url", "id": "url_SrwLAStYilFoToQh", "label": "Logo 4" },
+    { "type": "image_picker", "id": "image_1hKmCjPdwWFHDE98", "label": "Logo 5" },
+    { "type": "url", "id": "url_1hKmCjPdwWFHDE98", "label": "Logo 5" },
+
+    { "type": "image_picker", "id": "image_OU2MHCE6tNPxVomr", "label": "Logo 6" },
+    { "type": "url", "id": "url_OU2MHCE6tNPxVomr", "label": "Logo 6 URL" },
+
+    { "type": "image_picker", "id": "image_u9ASe7iK1G5H4i0P", "label": "Logo 7" },
+    { "type": "url", "id": "url_u9ASe7iK1G5H4i0P", "label": "Logo 7 URL" },
+
+    { "type": "image_picker", "id": "image_pwsMQybgGXFc7Fbi", "label": "Logo 8" },
+    { "type": "url", "id": "url_pwsMQybgGXFc7Fbi", "label": "Logo 8 URL"},
+    { "type": "image_picker", "id": "image_PQnEKpbaos8Fep66", "label": "Logo 9" },
+
+    { "type": "image_picker", "id": "image_2Jq6SnJrC5OMPP0v", "label": "Logo 10" },
+    { "type": "url", "id": "url_2Jq6SnJrC5OMPP0v", "label": "Logo 10 URL" },
+
+    { "type": "image_picker", "id": "image_wobBmO6VJ8PruGWi", "label": "Logo 11" },
+    { "type": "url", "id": "url_wobBmO6VJ8PruGWi", "label": "Logo 11 URL" },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "presets": [{ "name": "Affiliate" }]
+}
+{% endschema %}

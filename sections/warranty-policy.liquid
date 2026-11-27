@@ -1,0 +1,370 @@
+<style>
+  #section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    background: #fff;
+    color: #0f172a;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  @media screen and (min-width: 769px) {
+    #section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #section-{{ section.id }} .warranty-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  #section-{{ section.id }} .warranty-hero {
+    background: #ec2b53;
+    color: #fff;
+    text-align: center;
+    padding: 48px 24px;
+    border-radius: 24px;
+    margin-bottom: 28px;
+  }
+
+  #section-{{ section.id }} .warranty-hero :is(h1, h2, h3, p) {
+    margin: 0;
+  }
+
+  #section-{{ section.id }} .warranty-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 28px;
+  }
+
+  #section-{{ section.id }} .warranty-copy,
+  #section-{{ section.id }} .warranty-note {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 24px;
+  }
+
+  #section-{{ section.id }} .warranty-copy :is(h1, h2, h3, p),
+  #section-{{ section.id }} .warranty-note :is(h1, h2, h3, p) {
+    margin: 0 0 12px;
+  }
+
+  #section-{{ section.id }} .warranty-copy :is(h1, h2, h3, p):last-child,
+  #section-{{ section.id }} .warranty-note :is(h1, h2, h3, p):last-child {
+    margin-bottom: 0;
+  }
+
+  #section-{{ section.id }} .warranty-copy a,
+  #section-{{ section.id }} .warranty-note a {
+    color: #ec2b53;
+    text-decoration: underline;
+  }
+
+  #section-{{ section.id }} .faq-title {
+    color: #2e3280;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 700;
+    margin: 0 0 16px;
+  }
+
+  #section-{{ section.id }} .faq-list {
+    border: 1px solid #dadada;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  #section-{{ section.id }} details {
+    border-top: 1px solid #e5e7eb;
+  }
+
+  #section-{{ section.id }} details:first-child {
+    border-top: 0;
+  }
+
+  #section-{{ section.id }} summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  #section-{{ section.id }} summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #section-{{ section.id }} .faq-icon {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  #section-{{ section.id }} details[open] .faq-icon {
+    transform: rotate(180deg);
+  }
+
+  #section-{{ section.id }} .faq-answer {
+    padding: 0 20px 20px;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  #section-{{ section.id }} .faq-answer :is(h1, h2, h3, p) {
+    margin: 0 0 12px;
+  }
+
+  #section-{{ section.id }} .faq-answer :is(h1, h2, h3, p):last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    #section-{{ section.id }} .warranty-section {
+      padding: 0 16px;
+    }
+
+    #section-{{ section.id }} .warranty-hero {
+      padding: 36px 20px;
+      border-radius: 20px;
+    }
+
+    #section-{{ section.id }} .warranty-intro {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="section-{{ section.id }}">
+  <div class="warranty-section">
+    <div class="warranty-hero">
+      {{ section.settings.text_YHL9yqk4G75MTj7u }}
+    </div>
+
+    <div class="warranty-intro">
+      <div class="warranty-copy">
+        {{ section.settings.text_a4EeJ7j3GSaQnVEK }}
+        {{ section.settings.text_9zKAkwjSIh0ExtVr }}
+        {{ section.settings.text_Etwi1QzBns6QS8p2 }}
+      </div>
+
+      <div class="warranty-note">
+        {{ section.settings.text_SfYWM90jI5Cp7Emb }}
+      </div>
+    </div>
+
+    <div class="faq-title">Returns and warranty</div>
+    <div class="faq-list">
+      <details>
+        <summary>
+          <span>{{ section.settings.text_OWSl5WbfCXgUUnNH }}</span>
+          <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+          </svg>
+        </summary>
+        <div class="faq-answer">{{ section.settings.text_uwXA3aSLaWpvVb3n }}</div>
+      </details>
+
+      <details>
+        <summary>
+          <span>{{ section.settings.text_QR7PXDcAAkLG8yCD }}</span>
+          <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+          </svg>
+        </summary>
+        <div class="faq-answer">{{ section.settings.text_ij9giyjwhIpAMdUe }}</div>
+      </details>
+
+      <details>
+        <summary>
+          <span>{{ section.settings.text_W9tweeBRHfon3s99 }}</span>
+          <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+          </svg>
+        </summary>
+        <div class="faq-answer">{{ section.settings.text_dbbZWLJdPyKcmx2H }}</div>
+      </details>
+
+      <details>
+        <summary>
+          <span>{{ section.settings.text_rd3HySgZZzgEDLsQ }}</span>
+          <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+          </svg>
+        </summary>
+        <div class="faq-answer">{{ section.settings.text_DeB4hDuXTIi5pQmW }}</div>
+      </details>
+
+      <details>
+        <summary>
+          <span>{{ section.settings.text_2EZwkwJwNzJjeFjX }}</span>
+          <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+          </svg>
+        </summary>
+        <div class="faq-answer">{{ section.settings.text_Wb1OHTWa5V7sIVEA }}</div>
+      </details>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Warranty Policy",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ]
+  },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text_YHL9yqk4G75MTj7u",
+      "label": "Text",
+      "default": "<h3><strong>Warranty Policy</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_a4EeJ7j3GSaQnVEK",
+      "label": "Text",
+      "default": "<h3><strong>GREST offers up to 12 months warranty* on every mobile purchased from us starting from the date of the invoice. The warranty covers any issue in the phone that is not as intended or designed.</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_9zKAkwjSIh0ExtVr",
+      "label": "Text",
+      "default": "<h3><strong>Please Note:</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Etwi1QzBns6QS8p2",
+      "label": "Text",
+      "default": "<h3><strong>The warranty is valid only for devices purchased from Grest and can be availed by the person whose name appears on the invoice. It is not transferable between devices or if the device is sold or transferred to another individual.</strong></h3><h3></h3><h3><strong>To claim your warranty, follow these steps:</strong></h3><h3></h3><h3><strong>Share a video of the phone demonstrating the prevailing issue at </strong><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\"><strong>care@grest.in</strong></a><strong>.</strong></h3><h3></h3><h3><strong>Send us your phone number/order number/IMEI Number. You can send any of this information to </strong><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\"><strong>care@grest.in</strong></a><strong>.</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_SfYWM90jI5Cp7Emb",
+      "label": "Text",
+      "default": "<h3><strong>Returns and warranty</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_OWSl5WbfCXgUUnNH",
+      "label": "Text",
+      "default": "<h3><strong>Do your phones come with a warranty?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_uwXA3aSLaWpvVb3n",
+      "label": "Text",
+      "default": "<p>Certainly. Every phone we sell is backed by up to 12 months warranty*.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_QR7PXDcAAkLG8yCD",
+      "label": "Text",
+      "default": "<h3><strong>What the warranty covers?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ij9giyjwhIpAMdUe",
+      "label": "Text",
+      "default": "<p>The warranty covers technical defects and faults caused by parts or materials.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_W9tweeBRHfon3s99",
+      "label": "Text",
+      "default": "<h3><strong>What it doesn’t cover?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_dbbZWLJdPyKcmx2H",
+      "label": "Text",
+      "default": "<p>However, the warranty does not cover accidental damage, cracked screens or cases, liquid damage, software defects, or the replacement of any parts.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_rd3HySgZZzgEDLsQ",
+      "label": "Text",
+      "default": "<h3><strong>How do I return my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_DeB4hDuXTIi5pQmW",
+      "label": "Text",
+      "default": "<p>Returning your phone is a straightforward process. If you&apos;re dissatisfied with your phone or wish to return it, simply send it back within 7 days of the delivery date. Ensure you return the entire package within this 7-day window. Just place everything back in the box and send it back to us.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2EZwkwJwNzJjeFjX",
+      "label": "Text",
+      "default": "<h3><strong>What&apos;s your return policy?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Wb1OHTWa5V7sIVEA",
+      "label": "Text",
+      "default": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you&apos;re not entirely satisfied, feel free to return it. You can find all the details about our return policy links to Return and Return Policy). Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Warranty Policy",
+      "settings": {
+        "text_YHL9yqk4G75MTj7u": "<h3><strong>Warranty Policy</strong></h3>",
+        "text_a4EeJ7j3GSaQnVEK": "<h3><strong>GREST offers up to 12 months warranty* on every mobile purchased from us starting from the date of the invoice. The warranty covers any issue in the phone that is not as intended or designed.</strong></h3>",
+        "text_9zKAkwjSIh0ExtVr": "<h3><strong>Please Note:</strong></h3>",
+        "text_Etwi1QzBns6QS8p2": "<h3><strong>The warranty is valid only for devices purchased from Grest and can be availed by the person whose name appears on the invoice. It is not transferable between devices or if the device is sold or transferred to another individual.</strong></h3><h3></h3><h3><strong>To claim your warranty, follow these steps:</strong></h3><h3></h3><h3><strong>Share a video of the phone demonstrating the prevailing issue at </strong><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\"><strong>care@grest.in</strong></a><strong>.</strong></h3><h3></h3><h3><strong>Send us your phone number/order number/IMEI Number. You can send any of this information to </strong><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\"><strong>care@grest.in</strong></a><strong>.</strong></h3>",
+        "text_SfYWM90jI5Cp7Emb": "<h3><strong>Returns and warranty</strong></h3>",
+        "text_OWSl5WbfCXgUUnNH": "<h3><strong>Do your phones come with a warranty?</strong></h3>",
+        "text_uwXA3aSLaWpvVb3n": "<p>Certainly. Every phone we sell is backed by up to 12 months warranty*.</p>",
+        "text_QR7PXDcAAkLG8yCD": "<h3><strong>What the warranty covers?</strong></h3>",
+        "text_ij9giyjwhIpAMdUe": "<p>The warranty covers technical defects and faults caused by parts or materials.</p>",
+        "text_W9tweeBRHfon3s99": "<h3><strong>What it doesn’t cover?</strong></h3>",
+        "text_dbbZWLJdPyKcmx2H": "<p>However, the warranty does not cover accidental damage, cracked screens or cases, liquid damage, software defects, or the replacement of any parts.</p>",
+        "text_rd3HySgZZzgEDLsQ": "<h3><strong>How do I return my order?</strong></h3>",
+        "text_DeB4hDuXTIi5pQmW": "<p>Returning your phone is a straightforward process. If you&apos;re dissatisfied with your phone or wish to return it, simply send it back within 7 days of the delivery date. Ensure you return the entire package within this 7-day window. Just place everything back in the box and send it back to us.</p>",
+        "text_2EZwkwJwNzJjeFjX": "<h3><strong>What&apos;s your return policy?</strong></h3>",
+        "text_Wb1OHTWa5V7sIVEA": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you&apos;re not entirely satisfied, feel free to return it. You can find all the details about our return policy links to Return and Return Policy). Your satisfaction is our priority.</p>"
+      }
+    }
+  ]
+}
+{% endschema %}

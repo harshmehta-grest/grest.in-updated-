@@ -1,0 +1,1095 @@
+{% doc %}
+  @prompt
+    A header with fully customisable design and functions. Must include search, account and cart options. Also include megamenu dropdown.
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-header-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    border-bottom: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    position: {{ block.settings.header_position }};
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+  }
+
+  .ai-header-container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ block.settings.vertical_padding }}px {{ block.settings.horizontal_padding }}px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .ai-header-logo-{{ ai_gen_id }} {
+    flex-shrink: 0;
+  }
+
+  .ai-header-logo-{{ ai_gen_id }} img {
+    height: {{ block.settings.logo_height }}px;
+    width: auto;
+  }
+
+  .ai-header-logo-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.logo_text_size }}px;
+    font-weight: {{ block.settings.logo_text_weight }};
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+  }
+
+  .ai-header-nav-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.nav_spacing }}px;
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .ai-header-nav-item-{{ ai_gen_id }} {
+    position: relative;
+  }
+
+  .ai-header-nav-link-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.nav_font_size }}px;
+    font-weight: {{ block.settings.nav_font_weight }};
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s ease;
+  }
+
+  .ai-header-nav-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.text_hover_color }};
+  }
+
+  .ai-header-megamenu-{{ ai_gen_id }} {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: {{ block.settings.megamenu_background }};
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.megamenu_border_radius }}px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: {{ block.settings.megamenu_padding }}px;
+    width: {{ block.settings.megamenu_width }}px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1001;
+  }
+
+  .ai-header-nav-item-{{ ai_gen_id }}:hover .ai-header-megamenu-{{ ai_gen_id }} {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .ai-header-megamenu-content-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat({{ block.settings.megamenu_columns }}, 1fr);
+    gap: 30px;
+  }
+
+  .ai-header-megamenu-column-{{ ai_gen_id }} h3 {
+    color: {{ block.settings.megamenu_heading_color }};
+    font-size: {{ block.settings.megamenu_heading_size }}px;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+  }
+
+  .ai-header-megamenu-links-{{ ai_gen_id }} {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ai-header-megamenu-links-{{ ai_gen_id }} li {
+    margin-bottom: 8px;
+  }
+
+  .ai-header-megamenu-links-{{ ai_gen_id }} a {
+    color: {{ block.settings.megamenu_text_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.megamenu_font_size }}px;
+    transition: color 0.3s ease;
+  }
+
+  .ai-header-megamenu-links-{{ ai_gen_id }} a:hover {
+    color: {{ block.settings.megamenu_text_hover_color }};
+  }
+
+  .ai-header-actions-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.actions_spacing }}px;
+    flex-shrink: 0;
+  }
+
+  .ai-header-search-{{ ai_gen_id }} {
+    position: relative;
+  }
+
+  .ai-header-search-toggle-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    color: {{ block.settings.text_color }};
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+  }
+
+  .ai-header-search-toggle-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.text_hover_color }};
+  }
+
+  .ai-header-search-toggle-{{ ai_gen_id }} svg {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+  }
+
+  .ai-header-search-form-{{ ai_gen_id }} {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: {{ block.settings.search_background }};
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.search_border_radius }}px;
+    padding: 15px;
+    width: {{ block.settings.search_width }}px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1002;
+  }
+
+  .ai-header-search-form-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .ai-header-search-input-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .ai-header-account-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+  }
+
+  .ai-header-account-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.text_hover_color }};
+  }
+
+  .ai-header-account-{{ ai_gen_id }} svg {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+  }
+
+  .ai-header-cart-{{ ai_gen_id }} {
+    position: relative;
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+  }
+
+  .ai-header-cart-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.text_hover_color }};
+  }
+
+  .ai-header-cart-{{ ai_gen_id }} svg {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+  }
+
+  .ai-header-cart-count-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: {{ block.settings.cart_badge_color }};
+    color: {{ block.settings.cart_badge_text_color }};
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .ai-header-mobile-toggle-{{ ai_gen_id }} {
+    display: none;
+    background: none;
+    border: none;
+    color: {{ block.settings.text_color }};
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .ai-header-mobile-toggle-{{ ai_gen_id }} svg {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-header-nav-{{ ai_gen_id }} {
+      display: none;
+    }
+
+    .ai-header-mobile-toggle-{{ ai_gen_id }} {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-header-nav-{{ ai_gen_id }}.mobile-open {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: {{ block.settings.background_color }};
+      border-top: 1px solid {{ block.settings.border_color }};
+      flex-direction: column;
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .ai-header-megamenu-{{ ai_gen_id }} {
+      position: static;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+      width: 100%;
+      margin-top: 10px;
+      box-shadow: none;
+      border: none;
+      padding: 15px 0;
+    }
+
+    .ai-header-megamenu-content-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+{% endstyle %}
+
+<header-component-{{ ai_gen_id }} class="ai-header-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-header-container-{{ ai_gen_id }}">
+    <div class="ai-header-logo-{{ ai_gen_id }}">
+      {% if block.settings.logo %}
+        <a href="/">
+          <img src="{{ block.settings.logo | image_url: height: block.settings.logo_height }}" alt="{{ shop.name }}" loading="lazy">
+        </a>
+      {% else %}
+        <a href="/" class="ai-header-logo-text-{{ ai_gen_id }}">
+          {{ block.settings.logo_text | default: shop.name }}
+        </a>
+      {% endif %}
+    </div>
+
+    <nav class="ai-header-nav-{{ ai_gen_id }}">
+      {% for i in (1..5) %}
+        {% assign nav_text_key = 'nav_' | append: i | append: '_text' %}
+        {% assign nav_link_key = 'nav_' | append: i | append: '_link' %}
+        {% assign nav_enabled_key = 'nav_' | append: i | append: '_enabled' %}
+        {% assign megamenu_enabled_key = 'nav_' | append: i | append: '_megamenu_enabled' %}
+        
+        {% if block.settings[nav_enabled_key] and block.settings[nav_text_key] != blank %}
+          <div class="ai-header-nav-item-{{ ai_gen_id }}">
+            <a href="{{ block.settings[nav_link_key] | default: '#' }}" class="ai-header-nav-link-{{ ai_gen_id }}">
+              {{ block.settings[nav_text_key] }}
+              {% if block.settings[megamenu_enabled_key] %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6,9 12,15 18,9"></polyline>
+                </svg>
+              {% endif %}
+            </a>
+
+            {% if block.settings[megamenu_enabled_key] %}
+              <div class="ai-header-megamenu-{{ ai_gen_id }}">
+                <div class="ai-header-megamenu-content-{{ ai_gen_id }}">
+                  {% for j in (1..3) %}
+                    {% assign col_heading_key = 'nav_' | append: i | append: '_col_' | append: j | append: '_heading' %}
+                    {% assign col_links_key = 'nav_' | append: i | append: '_col_' | append: j | append: '_links' %}
+                    
+                    {% if block.settings[col_heading_key] != blank %}
+                      <div class="ai-header-megamenu-column-{{ ai_gen_id }}">
+                        <h3>{{ block.settings[col_heading_key] }}</h3>
+                        {% if block.settings[col_links_key] != blank %}
+                          <ul class="ai-header-megamenu-links-{{ ai_gen_id }}">
+                            {% assign links = block.settings[col_links_key] | split: ',' %}
+                            {% for link in links %}
+                              {% assign link_parts = link | split: '|' %}
+                              {% assign link_text = link_parts[0] | strip %}
+                              {% assign link_url = link_parts[1] | strip | default: '#' %}
+                              <li><a href="{{ link_url }}">{{ link_text }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <div class="ai-header-actions-{{ ai_gen_id }}">
+      {% if block.settings.show_search %}
+        <div class="ai-header-search-{{ ai_gen_id }}">
+          <button class="ai-header-search-toggle-{{ ai_gen_id }}" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <div class="ai-header-search-form-{{ ai_gen_id }}">
+            <form action="/search" method="get">
+              <input type="search" name="q" class="ai-header-search-input-{{ ai_gen_id }}" placeholder="{{ block.settings.search_placeholder }}" autocomplete="off">
+            </form>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_account %}
+        <a href="/account" class="ai-header-account-{{ ai_gen_id }}" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if block.settings.show_cart %}
+        <a href="/cart" class="ai-header-cart-{{ ai_gen_id }}" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57L23 6H6"></path>
+          </svg>
+          {% if cart.item_count > 0 %}
+            <span class="ai-header-cart-count-{{ ai_gen_id }}">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+      {% endif %}
+
+      <button class="ai-header-mobile-toggle-{{ ai_gen_id }}" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header-component-{{ ai_gen_id }}>
+
+<script>
+(function() {
+  class HeaderComponent{{ ai_gen_id }} extends HTMLElement {
+    constructor() {
+      super();
+    }
+
+    connectedCallback() {
+      this.searchToggle = this.querySelector('.ai-header-search-toggle-{{ ai_gen_id }}');
+      this.searchForm = this.querySelector('.ai-header-search-form-{{ ai_gen_id }}');
+      this.mobileToggle = this.querySelector('.ai-header-mobile-toggle-{{ ai_gen_id }}');
+      this.nav = this.querySelector('.ai-header-nav-{{ ai_gen_id }}');
+
+      this.setupEventListeners();
+    }
+
+    setupEventListeners() {
+      if (this.searchToggle && this.searchForm) {
+        this.searchToggle.addEventListener('click', () => {
+          this.searchForm.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('.ai-header-search-{{ ai_gen_id }}')) {
+            this.searchForm.classList.remove('active');
+          }
+        });
+      }
+
+      if (this.mobileToggle && this.nav) {
+        this.mobileToggle.addEventListener('click', () => {
+          this.nav.classList.toggle('mobile-open');
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.ai-header-nav-item-{{ ai_gen_id }}')) {
+          this.querySelectorAll('.ai-header-megamenu-{{ ai_gen_id }}').forEach(menu => {
+            menu.style.opacity = '0';
+            menu.style.visibility = 'hidden';
+          });
+        }
+      });
+    }
+  }
+
+  customElements.define('header-component-{{ ai_gen_id }}', HeaderComponent{{ ai_gen_id }});
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Custom header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Your Store"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Logo height",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "logo_text_size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Logo text size",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "logo_text_weight",
+      "label": "Logo text weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semibold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Header layout"
+    },
+    {
+      "type": "select",
+      "id": "header_position",
+      "label": "Position",
+      "options": [
+        {"value": "relative", "label": "Normal"},
+        {"value": "sticky", "label": "Sticky"},
+        {"value": "fixed", "label": "Fixed"}
+      ],
+      "default": "sticky"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "vertical_padding",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "horizontal_padding",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_hover_color",
+      "label": "Text hover",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Borders",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "range",
+      "id": "nav_spacing",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Navigation spacing",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Navigation font size",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "nav_font_weight",
+      "label": "Navigation font weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semibold"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_1_enabled",
+      "label": "Enable navigation item 1",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_1_text",
+      "label": "Navigation 1 text",
+      "default": "Home"
+    },
+    {
+      "type": "url",
+      "id": "nav_1_link",
+      "label": "Navigation 1 link"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_1_megamenu_enabled",
+      "label": "Enable megamenu for navigation 1"
+    },
+    {
+      "type": "text",
+      "id": "nav_1_col_1_heading",
+      "label": "Column 1 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_1_col_1_links",
+      "label": "Column 1 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_1_col_2_heading",
+      "label": "Column 2 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_1_col_2_links",
+      "label": "Column 2 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_1_col_3_heading",
+      "label": "Column 3 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_1_col_3_links",
+      "label": "Column 3 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_2_enabled",
+      "label": "Enable navigation item 2",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_2_text",
+      "label": "Navigation 2 text",
+      "default": "Shop"
+    },
+    {
+      "type": "url",
+      "id": "nav_2_link",
+      "label": "Navigation 2 link"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_2_megamenu_enabled",
+      "label": "Enable megamenu for navigation 2"
+    },
+    {
+      "type": "text",
+      "id": "nav_2_col_1_heading",
+      "label": "Column 1 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_2_col_1_links",
+      "label": "Column 1 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_2_col_2_heading",
+      "label": "Column 2 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_2_col_2_links",
+      "label": "Column 2 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_2_col_3_heading",
+      "label": "Column 3 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_2_col_3_links",
+      "label": "Column 3 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_3_enabled",
+      "label": "Enable navigation item 3"
+    },
+    {
+      "type": "text",
+      "id": "nav_3_text",
+      "label": "Navigation 3 text",
+      "default": "About"
+    },
+    {
+      "type": "url",
+      "id": "nav_3_link",
+      "label": "Navigation 3 link"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_3_megamenu_enabled",
+      "label": "Enable megamenu for navigation 3"
+    },
+    {
+      "type": "text",
+      "id": "nav_3_col_1_heading",
+      "label": "Column 1 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_3_col_1_links",
+      "label": "Column 1 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_3_col_2_heading",
+      "label": "Column 2 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_3_col_2_links",
+      "label": "Column 2 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_3_col_3_heading",
+      "label": "Column 3 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_3_col_3_links",
+      "label": "Column 3 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_4_enabled",
+      "label": "Enable navigation item 4"
+    },
+    {
+      "type": "text",
+      "id": "nav_4_text",
+      "label": "Navigation 4 text",
+      "default": "Contact"
+    },
+    {
+      "type": "url",
+      "id": "nav_4_link",
+      "label": "Navigation 4 link"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_4_megamenu_enabled",
+      "label": "Enable megamenu for navigation 4"
+    },
+    {
+      "type": "text",
+      "id": "nav_4_col_1_heading",
+      "label": "Column 1 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_4_col_1_links",
+      "label": "Column 1 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_4_col_2_heading",
+      "label": "Column 2 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_4_col_2_links",
+      "label": "Column 2 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_4_col_3_heading",
+      "label": "Column 3 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_4_col_3_links",
+      "label": "Column 3 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_5_enabled",
+      "label": "Enable navigation item 5"
+    },
+    {
+      "type": "text",
+      "id": "nav_5_text",
+      "label": "Navigation 5 text",
+      "default": "Blog"
+    },
+    {
+      "type": "url",
+      "id": "nav_5_link",
+      "label": "Navigation 5 link"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_5_megamenu_enabled",
+      "label": "Enable megamenu for navigation 5"
+    },
+    {
+      "type": "text",
+      "id": "nav_5_col_1_heading",
+      "label": "Column 1 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_5_col_1_links",
+      "label": "Column 1 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_5_col_2_heading",
+      "label": "Column 2 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_5_col_2_links",
+      "label": "Column 2 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "text",
+      "id": "nav_5_col_3_heading",
+      "label": "Column 3 heading"
+    },
+    {
+      "type": "textarea",
+      "id": "nav_5_col_3_links",
+      "label": "Column 3 links",
+      "info": "Format: Link Text|/url, Link Text 2|/url2"
+    },
+    {
+      "type": "header",
+      "content": "Megamenu style"
+    },
+    {
+      "type": "color",
+      "id": "megamenu_background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "megamenu_heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "megamenu_text_color",
+      "label": "Text color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "megamenu_text_hover_color",
+      "label": "Text hover color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "megamenu_width",
+      "min": 400,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Width",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "megamenu_columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Columns",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "megamenu_padding",
+      "min": 20,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "megamenu_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "megamenu_heading_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "megamenu_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Actions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "actions_spacing",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Actions spacing",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "cart_badge_color",
+      "label": "Cart badge color",
+      "default": "#ff0000"
+    },
+    {
+      "type": "color",
+      "id": "cart_badge_text_color",
+      "label": "Cart badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search products..."
+    },
+    {
+      "type": "color",
+      "id": "search_background",
+      "label": "Search background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "search_width",
+      "min": 200,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "label": "Search width",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "search_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Search border radius",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom header"
+    }
+  ]
+}
+{% endschema %}

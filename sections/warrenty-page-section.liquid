@@ -1,0 +1,650 @@
+{% comment %}
+  Section: Warranty Policy
+  File: sections/warranty-page-section.liquid
+  Design: Matches Privacy Policy layout
+{% endcomment %}
+
+<div class="warranty-policy-section" data-section-id="{{ section.id }}">
+  {%- style -%}
+    .warranty-policy-section {
+      --primary: #eb2652;
+      --neutral: #e7e7e7;
+      --white: #ffffff;
+      --black: #000000;
+      --text-light: #333333;
+      --text-secondary: #666666;
+      --border-light: #f0f0f0;
+
+      background: var(--white);
+      color: var(--text-light);
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 20px;
+      line-height: 1.8;
+    }
+
+    @media screen and (min-width: 769px) {
+      .warranty-policy-section {
+        padding: {{ section.settings.padding_top }}px 60px {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    /* ===== Banner ===== */
+    .warranty-policy-section .gw-banner {
+      width: calc(100% + 40px);
+      margin-left: -20px;
+      margin-right: -20px;
+      display: block;
+      line-height: 0;
+      overflow: hidden;
+      animation: gwFadeSlide 0.6s cubic-bezier(.22,.9,.36,1) both;
+      background: #f0f0f0;
+      margin-bottom: 40px;
+    }
+
+    @media screen and (min-width: 769px) {
+      .warranty-policy-section .gw-banner {
+        width: calc(100% + 120px);
+        margin-left: -60px;
+        margin-right: -60px;
+      }
+    }
+
+    .warranty-policy-section .gw-banner picture {
+      display: block;
+      width: 100%;
+    }
+
+    .warranty-policy-section .gw-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    @keyframes gwFadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Container ===== */
+    .warranty-policy-section .warranty-container {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+
+    /* ===== Header ===== */
+    .warranty-policy-section .warranty-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding-bottom: 40px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .warranty-policy-section .warranty-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--black);
+      letter-spacing: -1px;
+    }
+
+    .warranty-policy-section .warranty-header .warranty-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 20px;
+      font-weight: 300;
+    }
+
+    .warranty-policy-section .warranty-meta {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 2;
+    }
+
+    .warranty-policy-section .warranty-meta strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .warranty-policy-section .warranty-meta a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ===== Layout ===== */
+    .warranty-policy-section .warranty-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media screen and (min-width: 1024px) {
+      .warranty-policy-section .warranty-content {
+        grid-template-columns: 280px 1fr;
+        gap: 50px;
+      }
+    }
+
+    /* ===== Sidebar ===== */
+    .warranty-policy-section .warranty-nav {
+      position: sticky;
+      top: 135px;
+      height: fit-content;
+      background: var(--border-light);
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--neutral);
+      margin-top: 20px;
+    }
+
+    .warranty-policy-section .warranty-nav h3 {
+      font-size: 0.95rem;
+      color: var(--black);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .warranty-policy-section .warranty-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .warranty-policy-section .warranty-nav li {
+      margin-bottom: 6px;
+    }
+
+    .warranty-policy-section .warranty-nav li::before {
+      content: attr(data-number) ". ";
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .warranty-policy-section .warranty-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s ease;
+      padding: 5px 10px;
+      display: inline;
+      border-radius: 4px;
+    }
+
+    .warranty-policy-section .warranty-nav a:hover {
+      color: var(--black);
+    }
+
+    /* ===== Main content ===== */
+    .warranty-policy-section .warranty-main {
+      min-width: 0;
+    }
+
+    .warranty-policy-section .warranty-section {
+      margin-bottom: 50px;
+      scroll-margin-top: 180px;
+    }
+
+    .warranty-policy-section .warranty-section h2 {
+      font-size: 1.9rem;
+      color: var(--black);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--neutral);
+      font-weight: 700;
+    }
+
+    .warranty-policy-section .warranty-section h3 {
+      font-size: 1.3rem;
+      color: var(--black);
+      margin-top: 25px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .warranty-policy-section .warranty-section p {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .warranty-policy-section .warranty-section ul,
+    .warranty-policy-section .warranty-section ol {
+      margin: 18px 0 18px 30px;
+      padding: 0;
+    }
+
+    .warranty-policy-section .warranty-section li {
+      margin-bottom: 14px;
+      color: var(--text-light);
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    .warranty-policy-section .warranty-section strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .warranty-policy-section .warranty-section a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .warranty-policy-section .warranty-section a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Nested list ===== */
+    .warranty-policy-section .warranty-section ul ul,
+    .warranty-policy-section .warranty-section ol ul {
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    /* ===== Table ===== */
+    .warranty-policy-section .gw-table-wrap {
+      margin: 14px 0 20px;
+      border: 1px solid var(--neutral);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .warranty-policy-section .gw-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .warranty-policy-section .gw-table-wrap th,
+    .warranty-policy-section .gw-table-wrap td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+      color: var(--text-light);
+    }
+
+    .warranty-policy-section .gw-table-wrap th {
+      background: rgba(235, 38, 82, 0.06);
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .warranty-policy-section .gw-table-wrap tr:last-child td {
+      border-bottom: 0;
+    }
+
+    @media (max-width: 640px) {
+      .warranty-policy-section .gw-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .warranty-policy-section .gw-table-wrap table {
+        min-width: 380px;
+      }
+    }
+
+    /* ===== Contact box ===== */
+    .warranty-policy-section .contact-box {
+      background: transparent;
+      border: none;
+      border-left: 4px solid var(--primary);
+      padding: 30px 0 30px 30px;
+      margin-top: 40px;
+    }
+
+    .warranty-policy-section .contact-box h3 {
+      color: var(--black);
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .warranty-policy-section .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+
+    .warranty-policy-section .contact-info a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .warranty-policy-section .contact-info a:hover {
+      color: var(--black);
+      text-decoration: underline;
+    }
+
+    /* ===== Footer ===== */
+    .warranty-policy-section .last-updated {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 50px;
+      padding-top: 25px;
+      border-top: 1px solid var(--neutral);
+      text-align: center;
+      font-weight: 300;
+    }
+
+    /* ===== Responsive ===== */
+    @media screen and (max-width: 768px) {
+      .warranty-policy-section .warranty-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .warranty-policy-section .warranty-section h2 {
+        font-size: 1.5rem;
+      }
+
+      .warranty-policy-section .warranty-section h3 {
+        font-size: 1.15rem;
+      }
+
+      .warranty-policy-section .warranty-section {
+        scroll-margin-top: 20px;
+      }
+
+      .warranty-policy-section .warranty-nav {
+        position: relative;
+        top: 0;
+      }
+
+      .warranty-policy-section .warranty-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  {%- endstyle -%}
+
+  <!-- Banner Block -->
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'banner_image' -%}
+      <div class="gw-banner" {{ block.shopify_attributes }}>
+        <picture>
+          {%- if block.settings.image_mobile != blank -%}
+            <source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | img_url: '900x' }}">
+          {%- endif -%}
+          {%- if block.settings.image_desktop != blank -%}
+            <img
+              class="gw-banner__img"
+              src="{{ block.settings.image_desktop | img_url: '2400x' }}"
+              alt="{{ block.settings.image_desktop.alt | default: 'Warranty banner' | escape }}"
+              width="{{ block.settings.image_desktop.width }}"
+              height="{{ block.settings.image_desktop.height }}"
+              loading="eager"
+            >
+          {%- endif -%}
+        </picture>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="warranty-container">
+
+    <!-- Header -->
+    <div class="warranty-header">
+      <h1>Grest Limited Warranty Policy</h1>
+      <p class="warranty-subtitle">Understanding your warranty rights, coverage, and how to claim.</p>
+      <div class="warranty-meta">
+        <strong>Last Effective Date:</strong> April 01, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> June 23, 2026<br>
+        <strong>Operated by:</strong> Radical Retail Private Limited (trading as Grest)<br>
+        <strong>Registered Office:</strong> Khasra No. 34/22, Ground Floor, NK Tower, Kanhai Road, Sector-45, Gurugram, Haryana-122003<br>
+        <strong>Support / Claims:</strong>
+        <a href="tel:+918800901200">+91 8800901200</a> |
+        <a href="mailto:care@grest.in">care@grest.in</a>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="warranty-content">
+
+      <!-- Sidebar Nav -->
+      <div class="warranty-nav">
+        <h3>Quick Links</h3>
+        <ul>
+          <li data-number="1"><a href="#w-overview">Overview</a></li>
+          <li data-number="2"><a href="#w-repairs">Warranty — Repairs</a></li>
+          <li data-number="3"><a href="#w-refurbished">Warranty — Refurbished</a></li>
+          <li data-number="4"><a href="#w-transferability">Transferability</a></li>
+          <li data-number="5"><a href="#w-claim">How to Claim</a></li>
+          <li data-number="6"><a href="#w-verification">Claim Verification</a></li>
+          <li data-number="7"><a href="#w-scope">Scope of Warranty</a></li>
+          <li data-number="8"><a href="#w-exclusions">Exclusions</a></li>
+          <li data-number="9"><a href="#w-void">Void Conditions</a></li>
+          <li data-number="10"><a href="#w-data">Data Backup</a></li>
+          <li data-number="11"><a href="#w-force-majeure">Force Majeure</a></li>
+          <li data-number="12"><a href="#w-governing-law">Governing Law</a></li>
+          <li data-number="13"><a href="#w-agreement">Complete Agreement</a></li>
+          <li><a href="#w-contact">Contact &amp; Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Main -->
+      <div class="warranty-main">
+
+        <!-- 1. Overview -->
+        <div class="warranty-section" id="w-overview">
+          <h2>1. Overview</h2>
+          <p>This Limited Warranty Policy explains the warranty and service terms that apply to repairs performed through Grest Repair (screen replacements and other spare parts), and refurbished electronic devices sold by Grest. All warranty rights are subject to the terms, conditions and exclusions set out below.</p>
+        </div>
+
+        <!-- 2. Warranty — Repairs -->
+        <div class="warranty-section" id="w-repairs">
+          <h2>2. Warranty — Repairs (Screen &amp; Parts)</h2>
+
+          <h3>2.1 Screen (6 months + 1 month breakage protection)</h3>
+          <ul>
+            <li>Screens/LCDs replaced by Grest Repair are covered by a 6-month warranty from the invoice date plus one (1) month of one-time breakage protection.</li>
+            <li>Functional failures of the replaced screen or display issues not caused by physical impact or liquid damage are covered.</li>
+            <li>Covered defects will be resolved through replacement with a brand-new screen.</li>
+            <li>If the original screen is not handed over at the time of replacement, screen warranty is limited to 3 months.</li>
+          </ul>
+
+          <h3>2.2 Other Spare Parts (3 months)</h3>
+          <ul>
+            <li>All other spare parts fitted during repair carry a 3-month limited warranty.</li>
+            <li>Functional failures caused by manufacturing or workmanship defects are covered.</li>
+            <li>Remedy shall be repair or replacement at Grest's discretion.</li>
+          </ul>
+        </div>
+
+        <!-- 3. Warranty — Refurbished -->
+        <div class="warranty-section" id="w-refurbished">
+          <h2>3. Warranty — Refurbished (Sold by Grest)</h2>
+
+          <h3>3.1 Standard Warranty Period</h3>
+          <ul>
+            <li>iPhone 15 series and all newer iPhone models sold by Grest are covered by a limited warranty of up to twelve (12) months from the invoice date.</li>
+            <li>All other refurbished device models sold by Grest are covered by a standard limited warranty of six (6) months from the invoice date.</li>
+            <li>Customers purchasing devices covered by the standard 6-month warranty may extend their warranty coverage up to twelve (12) months by paying an Extended Warranty Fee equal to <strong>4% of the device invoice value</strong>.</li>
+            <li>Chargers, cables, adapters and batteries supplied with the device are covered for 3 months from the invoice date.</li>
+          </ul>
+        </div>
+
+        <!-- 4. Transferability -->
+        <div class="warranty-section" id="w-transferability">
+          <h2>4. Who Is Covered; Transferability</h2>
+          <p>Warranty coverage is valid only for the original purchaser named on the invoice and is non-transferable.</p>
+        </div>
+
+        <!-- 5. How to Claim -->
+        <div class="warranty-section" id="w-claim">
+          <h2>5. How to Claim Warranty</h2>
+          <ol>
+            <li>Send a short video showing the defect to <a href="mailto:care@grest.in">care@grest.in</a>.</li>
+            <li>Provide order number, phone number, IMEI or serial number.</li>
+            <li>Furnish original invoice if requested.</li>
+            <li>Grest may request additional evidence or inspection.</li>
+          </ol>
+        </div>
+
+        <!-- 6. Claim Verification -->
+        <div class="warranty-section" id="w-verification">
+          <h2>6. Claim Verification &amp; Resolution Process</h2>
+          <p>All claims are subject to inspection and verification.</p>
+          <ul>
+            <li><strong>Acknowledgement:</strong> within 24 hours.</li>
+            <li><strong>Pickup:</strong> within 2–3 working days.</li>
+            <li><strong>In-store resolution:</strong> within 7 working days.</li>
+            <li><strong>End-to-end resolution:</strong> generally within 15 working days.</li>
+          </ul>
+          <p>If a claim is accepted, Grest may repair or replace the defective device, component, or part. Repaired or replaced products shall carry only the remaining balance of the original warranty period.</p>
+          <p><strong>Warranty remedies under this Policy are limited to repair or replacement only.</strong> No cash refund, reimbursement, depreciation-based settlement, or store credit shall be available under this Warranty Policy unless expressly required under applicable law.</p>
+        </div>
+
+        <!-- 7. Scope -->
+        <div class="warranty-section" id="w-scope">
+          <h2>7. Scope of Warranty — What Is Covered</h2>
+          <p>Functional defects discovered within the applicable warranty term that directly relate to the repaired part or covered refurbishment defects.</p>
+        </div>
+
+        <!-- 8. Exclusions -->
+        <div class="warranty-section" id="w-exclusions">
+          <h2>8. Warranty Exclusions &amp; Limitations (What Is NOT Covered)</h2>
+          <ol>
+            <li>Accidental or physical damage.</li>
+            <li>Liquid or water damage.</li>
+            <li>Unauthorized repairs or tampering.</li>
+            <li>Software issues, jailbreak/root, or third-party applications.</li>
+            <li>Cosmetic damage.</li>
+            <li>Battery degradation from normal use.</li>
+            <li>Use of non-approved accessories.</li>
+            <li>Pre-existing conditions unrelated to the repair.</li>
+            <li>Failure to follow usage instructions.</li>
+            <li>Incorrect or tampered IMEI/serial number.</li>
+            <li>Failure to report defects within the warranty period.</li>
+            <li>Loss of data.</li>
+            <li><strong>Green line, pink line, white line, display burn-in, pixel line defects, OLED line issues, or similar screen line defects are expressly excluded from warranty coverage.</strong></li>
+          </ol>
+        </div>
+
+        <!-- 9. Void Conditions -->
+        <div class="warranty-section" id="w-void">
+          <h2>9. Conditions That Void Warranty</h2>
+          <p>Incorrect or tampered IMEI/serial number, unauthorized repairs, misuse, improper storage, exposure to moisture, pre-existing structural damage, failure to report defects during warranty period, or use of unauthorized parts/accessories.</p>
+        </div>
+
+        <!-- 10. Data Backup -->
+        <div class="warranty-section" id="w-data">
+          <h2>10. Data Backup &amp; Responsibility</h2>
+          <p>Customers must back up all data prior to submitting a device for repair. Grest is not responsible for data loss or restoration.</p>
+        </div>
+
+        <!-- 11. Force Majeure -->
+        <div class="warranty-section" id="w-force-majeure">
+          <h2>11. Force Majeure</h2>
+          <p>Grest shall not be liable for delays or failures due to circumstances beyond its reasonable control.</p>
+        </div>
+
+        <!-- 12. Governing Law -->
+        <div class="warranty-section" id="w-governing-law">
+          <h2>12. Governing Law &amp; Jurisdiction</h2>
+          <p>This Policy is governed by the laws of India and subject to the exclusive jurisdiction of the courts in Gurugram, Haryana.</p>
+        </div>
+
+        <!-- 13. Complete Agreement -->
+        <div class="warranty-section" id="w-agreement">
+          <h2>13. Complete Agreement &amp; Reserved Rights</h2>
+          <p>This Policy constitutes the full warranty agreement between Grest and the customer. Grest reserves the right to amend warranty terms and refuse claims involving abuse or fraud.</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="warranty-section" id="w-contact">
+          <h2>Contact &amp; Support</h2>
+          <div class="contact-box">
+            <h3>Contact Information</h3>
+            <div class="contact-info">
+              <div>
+                <strong>Helpline:</strong><br>
+                <a href="tel:+918800901200">+91 8800901200</a> (Monday–Saturday: 10:00 AM – 7:00 PM)
+              </div>
+              <div>
+                <strong>Email:</strong><br>
+                <a href="mailto:care@grest.in">care@grest.in</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Last Updated -->
+        <div class="last-updated">
+          <p><strong>Last Updated: June 23, 2026</strong></p>
+          <p>© 2026 Radical Retail Private Limited. All rights reserved.</p>
+          <p style="margin-top: 15px; font-size: 0.9rem;">This Warranty Policy is effective immediately and supersedes all previous warranty policies.</p>
+        </div>
+
+      </div><!-- /warranty-main -->
+    </div><!-- /warranty-content -->
+  </div><!-- /warranty-container -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</div>
+
+{% schema %}
+{
+  "name": "Warranty Policy",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner_image",
+      "name": "Banner Image",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop Banner Image",
+          "info": "Shown on screens ≥ 750px wide. Recommended size: 1440 × 400 px or wider."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Banner Image",
+          "info": "Shown on screens < 750px wide. Recommended size: 750 × 350 px. If empty, desktop image will not appear on mobile."
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Warranty Policy" }]
+}
+{% endschema %}

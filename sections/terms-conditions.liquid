@@ -1,0 +1,585 @@
+<!-- Terms & Conditions Section -->
+<div class="terms-section" data-section-id="{{ section.id }}">
+  {%- style -%}
+    :root {
+      --primary: #eb2652;
+      --neutral: #e7e7e7;
+      --white: #ffffff;
+      --black: #000000;
+      --text-light: #333333;
+      --text-secondary: #666666;
+      --border-light: #f0f0f0;
+    }
+
+    .terms-section {
+      background: var(--white);
+      color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Sora', 'Roboto', sans-serif;
+      padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 20px;
+      line-height: 1.7;
+    }
+
+    @media screen and (min-width: 769px) {
+      .terms-section {
+        padding: {{ section.settings.padding_top }}px 30px {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    .terms-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      margin-bottom: 40px;
+      max-height: 90vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .terms-header {
+      text-align: center;
+      margin-bottom: 35px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .terms-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--black);
+      letter-spacing: -0.5px;
+    }
+
+    .terms-header p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    .terms-intro {
+      background: var(--border-light);
+      padding: 20px;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .terms-intro p {
+      margin-bottom: 12px;
+    }
+
+    .terms-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .terms-content {
+      display: flex;
+      gap: 30px;
+    }
+
+    @media screen and (min-width: 1024px) {
+      .terms-content {
+        gap: 35px;
+      }
+    }
+
+    .terms-nav {
+      position: sticky;
+      top: 20px;
+      width: 220px;
+      height: fit-content;
+      max-height: calc(90vh - 100px);
+      overflow-y: auto;
+      flex-shrink: 0;
+      background: var(--border-light);
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid var(--neutral);
+    }
+
+    .terms-nav h3 {
+      font-size: 0.85rem;
+      color: var(--black);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .terms-nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .terms-nav li {
+      margin-bottom: 8px;
+    }
+
+    .terms-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      display: block;
+      padding: 6px 10px;
+      border-left: 3px solid transparent;
+      border-radius: 3px;
+    }
+
+    .terms-nav a:hover {
+      color: var(--black);
+      border-left-color: var(--primary);
+      background: rgba(235, 38, 82, 0.05);
+      padding-left: 14px;
+    }
+
+    .terms-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .terms-article {
+      margin-bottom: 35px;
+      scroll-margin-top: 180px;
+    }
+
+    .terms-article h2 {
+      font-size: 1.6rem;
+      color: var(--black);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-light);
+      font-weight: 700;
+    }
+
+    .terms-article h3 {
+      font-size: 1.15rem;
+      color: var(--black);
+      margin-top: 20px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .terms-article p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+
+    .terms-article ul,
+    .terms-article ol {
+      margin: 15px 0 15px 25px;
+      padding: 0;
+    }
+
+    .terms-article li {
+      margin-bottom: 10px;
+      color: var(--text-light);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .terms-article strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .terms-article a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .terms-article a:hover {
+      color: var(--black);
+      text-decoration: underline;
+    }
+
+    .terms-highlight {
+      background: rgba(235, 38, 82, 0.04);
+      padding: 3px 6px;
+      border-radius: 2px;
+    }
+
+    .terms-footer {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 50px;
+      padding-top: 25px;
+      border-top: 1px solid var(--neutral);
+      text-align: center;
+    }
+
+    @media screen and (max-width: 1023px) {
+      .terms-content {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .terms-nav {
+        position: relative;
+        top: 0;
+        width: 100%;
+        padding: 15px;
+      }
+
+      .terms-header h1 {
+        font-size: 2rem;
+      }
+
+      .terms-article h2 {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .terms-section {
+        padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 15px;
+      }
+
+      .terms-header h1 {
+        font-size: 1.8rem;
+      }
+
+      .terms-header p {
+        font-size: 0.9rem;
+      }
+
+      .terms-intro {
+        padding: 15px;
+        font-size: 0.9rem;
+      }
+
+      .terms-article h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .terms-article h3 {
+        font-size: 1rem;
+      }
+
+      .terms-article p,
+      .terms-article li {
+        font-size: 0.9rem;
+      }
+
+      .terms-nav a {
+        font-size: 0.8rem;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="terms-container">
+    <!-- Header -->
+    <div class="terms-header">
+      <h1>Terms and Conditions of Use</h1>
+      <p>Effective Date: 01, April 2026</p>
+    </div>
+
+    <!-- Intro Section -->
+    <div class="terms-intro">
+      <p><strong>This document is an electronic record under the Information Technology Act, 2000 and rules made thereunder, as amended by the Information Technology (Amendment) Act, 2008. It is generated by a computer system and does not require any physical or digital signatures.</strong></p>
+      <p><strong>This document is published in accordance with Rule 3(1) of the Information Technology (Intermediaries Guidelines and Digital Media Ethics Code) Rules, 2021, read with the Consumer Protection (E-Commerce) Rules, 2020, mandating the publication of Terms of Use, Privacy Policy, and User Guidelines.</strong></p>
+      <p><strong>Accessing or using the website www.grest.in (hereinafter referred to as the "Website") implies that You ("User", "Buyer", "Seller", or "Client") have read, understood, and accepted these Terms and Conditions ("Terms"). These Terms govern all business transactions, listings, and activities on the Website, operated by Radical Retail Private Limited ("Company", "We", "Us", "Our"), having its registered office at Q-276, South City 1, Gurugram, Haryana – 122001, CIN: U62013HR2026PTC141594.</strong></p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="terms-content">
+      <!-- Navigation Sidebar -->
+      <nav class="terms-nav">
+        <h3>Contents</h3>
+        <ul>
+          <li><a href="#preamble">1. Preamble</a></li>
+          <li><a href="#definitions">2. Definitions</a></li>
+          <li><a href="#scope">3. Scope and Nature of Services</a></li>
+          <li><a href="#user-registration">4. User Registration and Account Responsibilities</a></li>
+          <li><a href="#sale-purchase">5. Sale, Purchase, and Trade-in Policy</a></li>
+          <li style="margin-left: 15px;"><a href="#product-listings">5.1 Product Listings</a></li>
+          <li style="margin-left: 15px;"><a href="#pricing-payments">5.2 Pricing and Payments</a></li>
+          <li style="margin-left: 15px;"><a href="#delivery-inspection">5.3 Delivery and Inspection</a></li>
+          <li><a href="#refund-return">6. Replacement and Cancellation Policy</a></li>
+          <li><a href="#seller-policy">7. Seller Policy</a></li>
+          <li style="margin-left: 15px;"><a href="#seller-eligibility">7.1 Seller Eligibility</a></li>
+          <li style="margin-left: 15px;"><a href="#listing-obligations">7.2 Listing Obligations</a></li>
+          <li style="margin-left: 15px;"><a href="#seller-transaction">7.3 Transaction and Payment</a></li>
+          <li style="margin-left: 15px;"><a href="#seller-compliance">7.4 Compliance and Legal Obligations</a></li>
+          <li style="margin-left: 15px;"><a href="#seller-removal">7.5 Listing Removal and Termination</a></li>
+          <li><a href="#warranty-disclaimer">8. Warranty Disclaimer</a></li>
+          <li><a href="#data-protection">9. Data Protection and Privacy</a></li>
+          <li><a href="#intellectual-property">10. Intellectual Property Rights</a></li>
+          <li><a href="#force-majeure">11. Force Majeure</a></li>
+          <li><a href="#governing-law">12. Governing Law and Dispute Resolution</a></li>
+          <li><a href="#modifications">13. Modifications</a></li>
+          <li><a href="#communication">14. Communication and Grievance Redressal</a></li>
+          <li><a href="#acceptance">15. Acceptance</a></li>
+        </ul>
+      </nav>
+
+      <!-- Main Articles -->
+      <main class="terms-main">
+        <!-- 1. Preamble -->
+        <article class="terms-article" id="preamble">
+          <h2>1. Preamble</h2>
+          <p>This document is an electronic record under the Information Technology Act, 2000 and rules made thereunder, as amended by the Information Technology (Amendment) Act, 2008. It is generated by a computer system and does not require any physical or digital signatures.</p>
+          <p>This document is published in accordance with Rule 3(1) of the Information Technology (Intermediaries Guidelines and Digital Media Ethics Code) Rules, 2021, read with the Consumer Protection (E-Commerce) Rules, 2020, mandating the publication of Terms of Use, Privacy Policy, and User Guidelines.</p>
+          <p>Accessing or using the website www.grest.in (hereinafter referred to as the "Website") implies that You ("User", "Buyer", "Seller", or "Client") have read, understood, and accepted these Terms and Conditions ("Terms"). These Terms govern all business transactions, listings, and activities on the Website, operated by Radical Retail Private Limited ("Company", "We", "Us", "Our"), having its registered office at Khasra No. 34/22, Ground Floor, NK Tower, Kanhai Road, Sector-45, Gurugram, Haryana-122003, CIN: U62013HR2026PTC141594.</p>
+        </article>
+
+        <!-- 2. Definitions -->
+        <article class="terms-article" id="definitions">
+          <h2>2. Definitions</h2>
+          <ul>
+            <li><strong>"Buyer" or "Customer"</strong> – Any person, entity, or business purchasing or intending to purchase used/pre-owned devices or services via the Website.</li>
+            <li><strong>"Seller"</strong> – Any individual, retailer, or business entity listing or selling used/pre-owned electronic devices or accessories on the Website.</li>
+            <li><strong>"Products"</strong> – Includes used, refurbished, or pre-owned electronic gadgets, wearables, laptops, tablets, and related accessories offered through the Website.</li>
+            <li><strong>"Services"</strong> – Includes platform access, product listing, quality inspection, valuation, delivery, and trade-in facilitation services.</li>
+            <li><strong>"User"</strong> – Collectively refers to Buyers, Sellers, and any person accessing or using the Website.</li>
+            <li><strong>"Agreement"</strong> – Refers to these Terms, Privacy Policy, Seller Policy, and Warranty Disclaimer collectively.</li>
+          </ul>
+        </article>
+
+        <!-- 3. Scope and Nature of Services -->
+        <article class="terms-article" id="scope">
+          <h2>3. Scope and Nature of Services</h2>
+          <p>The Company operates an online platform facilitating:</p>
+          <ol>
+            <li>Sale and Purchase of pre-owned/refurbished gadgets;</li>
+            <li>Exchange/Trade-in of used devices;</li>
+            <li>B2C and B2B transactions;</li>
+            <li>Logistics and valuation support; and</li>
+            <li>Refurbishment and limited warranty services.</li>
+          </ol>
+          <p>Except for products marked as "Sold by Grest" or "Grest Certified", the Company acts purely as an intermediary under Section 79 of the Information Technology Act, 2000.</p>
+          <p>All third-party transactions are governed by these Terms and applicable commercial laws.</p>
+        </article>
+
+        <!-- 4. User Registration and Account Responsibilities -->
+        <article class="terms-article" id="user-registration">
+          <h2>4. User Registration and Account Responsibilities</h2>
+          <ol>
+            <li>Users must register by providing valid contact and business details.</li>
+            <li>You are responsible for maintaining confidentiality of your login credentials and all activities under your account.</li>
+            <li>The Company may suspend or terminate accounts engaged in fraud, misrepresentation, or policy violations.</li>
+            <li>Sellers dealing in B2B transactions must provide valid GSTIN and comply with Indian tax regulations.</li>
+          </ol>
+        </article>
+
+        <!-- 5. Sale, Purchase, and Trade-in Policy -->
+        <article class="terms-article" id="sale-purchase">
+          <h2>5. Sale, Purchase, and Trade-in Policy</h2>
+          
+          <h3 id="product-listings">5.1 Product Listings</h3>
+          <ul>
+            <li>Product details, condition, and specifications must be accurate and complete.</li>
+            <li>Listings may be classified as Excellent, Good, or Fair based on standardized evaluation.</li>
+            <li>Products must not be stolen, counterfeit, blacklisted, or under finance liens.</li>
+          </ul>
+
+          <h3 id="pricing-payments">5.2 Pricing and Payments</h3>
+          <ul>
+            <li>Prices are in INR and inclusive of applicable taxes.</li>
+            <li>The Company reserves the right to alter pricing due to market conditions, errors, or regulatory changes.</li>
+            <li>Payment shall be made through secure online gateways, NEFT, UPI, or wallet systems.</li>
+          </ul>
+
+          <h3 id="delivery-inspection">5.3 Delivery and Inspection</h3>
+          <ul>
+            <li>Products are subject to quality inspection before dispatch.</li>
+            <li>The Company may engage third-party logistics for collection and delivery.</li>
+            <li>In trade-in cases, the final valuation will be confirmed post-physical inspection.</li>
+          </ul>
+        </article>
+
+        <!-- 6. Replacement and Cancellation Policy -->
+        <article class="terms-article" id="refund-return">
+          <h2>6. Replacement and Cancellation Policy</h2>
+          <ol>
+            <li><strong>Replacement:</strong> We offer a 7-day replacement policy that allows you to get a replacement if the device has an issue, subject to the applicable replacement terms and conditions.</li>
+            <li><strong>Condition:</strong> The product must be unused, untampered, and in original packaging with serial identifiers intact.</li>
+            <li><strong>No Return or Refund:</strong> We do not offer returns or refunds. Eligible issues are resolved through replacement only.</li>
+            <li><strong>Cancellation:</strong> Pre-dispatch cancellations may be allowed at the Company's discretion.</li>
+            <li><strong>Non-replaceable items:</strong> Devices sold "as-is", under "Final Sale", or "Bulk Purchase" categories are not eligible for replacement.</li>
+          </ol>
+        </article>
+
+        <!-- 7. Seller Policy -->
+        <article class="terms-article" id="seller-policy">
+          <h2>7. Seller Policy</h2>
+          <p>The following terms apply specifically to Sellers listing or transacting on the Grest platform:</p>
+
+          <h3 id="seller-eligibility">7.1 Seller Eligibility</h3>
+          <ul>
+            <li>Seller must be an Indian resident or entity with valid ID proof, business registration, and GST (if applicable).</li>
+            <li>Seller warrants that all devices listed are genuine, lawfully owned, and free from encumbrances.</li>
+          </ul>
+
+          <h3 id="listing-obligations">7.2 Listing Obligations</h3>
+          <ul>
+            <li>Product information must be factual and accurately represent the physical and functional condition.</li>
+            <li>IMEI/Serial numbers must be genuine and verifiable.</li>
+            <li>Seller shall not list counterfeit, stolen, or non-functional devices.</li>
+          </ul>
+
+          <h3 id="seller-transaction">7.3 Transaction and Payment</h3>
+          <ul>
+            <li>Payments to Sellers are processed post-delivery confirmation and satisfactory inspection.</li>
+            <li>Any fraudulent or misdeclared listings will lead to cancellation and possible legal action.</li>
+            <li>Commission, service charges, and applicable taxes shall be deducted as per Seller agreement or platform policy.</li>
+          </ul>
+
+          <h3 id="seller-compliance">7.4 Compliance and Legal Obligations</h3>
+          <ul>
+            <li>Seller must comply with the Consumer Protection (E-commerce) Rules, 2020, IT Act, 2000, and GST laws.</li>
+            <li>Seller agrees to cooperate with the Company in case of buyer disputes or regulatory inquiries.</li>
+            <li>Seller shall indemnify the Company against any third-party claims, losses, or penalties arising from violations, false declarations, or infringement of rights.</li>
+          </ul>
+
+          <h3 id="seller-removal">7.5 Listing Removal and Termination</h3>
+          <ul>
+            <li>The Company reserves the right to delist or suspend Sellers found engaging in fraudulent, misleading, or unethical practices.</li>
+            <li>Repeated violations may lead to permanent account termination and legal recourse.</li>
+          </ul>
+        </article>
+
+        <!-- 8. Warranty Disclaimer -->
+        <article class="terms-article" id="warranty-disclaimer">
+          <h2>8. Warranty Disclaimer</h2>
+          
+          <h3>1. Nature of Products</h3>
+          <p>All used/pre-owned devices sold via the Website are previously owned products and may show signs of use. The Company makes no representation regarding original manufacturer warranty unless expressly stated.</p>
+
+          <h3>2. Limited Warranty for Grest-Certified Devices</h3>
+          <ul>
+            <li>Products listed as "Grest Certified" may carry a limited warranty period (e.g., 3 to 6 months) as specified on the product page.</li>
+            <li>The warranty covers functional defects only (hardware/software) and excludes physical or liquid damage, accidental breakage, or unauthorized repairs.</li>
+            <li>Warranty claims must be made through the official support channel and are subject to inspection.</li>
+          </ul>
+
+          <h3>3. No Warranty for Non-Grest Devices</h3>
+          <ul>
+            <li>The Company does not warrant products sold directly by third-party Sellers.</li>
+            <li>Buyers are encouraged to verify device condition and authenticity prior to purchase.</li>
+          </ul>
+
+          <h3>4. Exclusions</h3>
+          <p>Warranty does not cover:</p>
+          <ul>
+            <li>Normal wear and tear;</li>
+            <li>Accessories (chargers, cables, headphones, etc.);</li>
+            <li>Damage from mishandling, power fluctuations, or modifications;</li>
+            <li>Software, data, or third-party app issues.</li>
+          </ul>
+
+          <h3>5. Limitation of Remedy</h3>
+          <p>The Company's sole obligation under warranty is limited to repair, replacement, or refund at its discretion. No liability shall arise for indirect, incidental, or consequential damages.</p>
+        </article>
+
+        <!-- 9. Data Protection and Privacy -->
+        <article class="terms-article" id="data-protection">
+          <h2>9. Data Protection and Privacy</h2>
+          <p>The Company follows the principles of the Digital Personal Data Protection Act, 2023, ensuring that:</p>
+          <ul>
+            <li>Personal data is processed lawfully, transparently, and securely;</li>
+            <li>Sensitive data (such as KYC, IMEI, payment details) is encrypted;</li>
+            <li>Data is shared only with trusted partners and authorities when required by law.</li>
+          </ul>
+          <p>For full details, please refer to the Privacy Policy available on the Website.</p>
+        </article>
+
+        <!-- 10. Intellectual Property Rights -->
+        <article class="terms-article" id="intellectual-property">
+          <h2>10. Intellectual Property Rights</h2>
+          <p>All intellectual property rights including trademarks, logos, and content of the Website belong to Radical Retail Pvt. Ltd. or its licensors. No part of this Website may be copied, reproduced, or distributed without prior written permission.</p>
+        </article>
+
+        <!-- 11. Force Majeure -->
+        <article class="terms-article" id="force-majeure">
+          <h2>11. Force Majeure</h2>
+          <p>Neither Party shall be liable for any delay or failure caused by circumstances beyond reasonable control, including natural calamities, internet outages, war, strikes, or governmental actions.</p>
+        </article>
+
+        <!-- 12. Governing Law and Dispute Resolution -->
+        <article class="terms-article" id="governing-law">
+          <h2>12. Governing Law and Dispute Resolution</h2>
+          <p>These Terms shall be governed by and construed in accordance with the laws of India. All disputes shall be subject to the exclusive jurisdiction of courts at Gurugram, Haryana. The Parties shall attempt amicable settlement before pursuing legal proceedings.</p>
+        </article>
+
+        <!-- 13. Modifications -->
+        <article class="terms-article" id="modifications">
+          <h2>13. Modifications</h2>
+          <p>The Company reserves the right to amend these Terms, Seller Policy, or Warranty Disclaimer at any time. Revised terms shall be effective upon publication on the Website. Continued use constitutes acceptance.</p>
+        </article>
+
+        <!-- 14. Communication and Grievance Redressal -->
+        <article class="terms-article" id="communication">
+          <h2>14. Communication and Grievance Redressal</h2>
+          <p>For any complaints, clarifications, or dispute resolutions, please contact:</p>
+          <p><strong>Mr. Ramesh Negi</strong><br />
+          Grievance Officer<br />
+          Radical Retail Private Limited<br />
+          CIN: U62013HR2026PTC141594<br />
+          Registered Office: Khasra No. 34/22, Ground Floor, NK Tower, Kanhai Road, Sector-45, Gurugram, Haryana-122003<br />
+          Email: care@grest.in<br />
+          Phone: +91 88009 01200<br />
+          Hours: 10:00 AM – 7:00 PM (Monday–Saturday)</p>
+        </article>
+
+        <!-- 15. Acceptance -->
+        <article class="terms-article" id="acceptance">
+          <h2>15. Acceptance</h2>
+          <p>By accessing, listing, selling, or purchasing on the Website, You acknowledge that You have read, understood, and agreed to these Terms & Conditions, including the Seller Policy, Warranty Disclaimer, and Privacy Policy.</p>
+        </article>
+
+        <!-- Footer -->
+        <div class="terms-footer">
+          <p><strong>Effective Date: 01, April 2026</strong></p>
+          <p>© 2026 Radical Retail Private Limited. All rights reserved.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+</div>
+
+{% schema %}
+{
+  "name": "Terms & Conditions",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ]
+}
+{% endschema %}

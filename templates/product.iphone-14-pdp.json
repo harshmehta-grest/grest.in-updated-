@@ -1,0 +1,863 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "none",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "left",
+            "thumbnail_width": 72,
+            "aspect_ratio": "1",
+            "constrain_to_viewport": false,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 13,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "custom_liquid_sticky_buy": {
+              "type": "custom-liquid",
+              "name": "Mobile Sticky Buy Bar",
+              "settings": {
+                "custom_liquid": "<div class=\"sticky-buy-bar\"><button type=\"button\" class=\"sticky-buy-bar__add\" id=\"sticky-add-btn\">Add to Cart</button><button type=\"button\" class=\"sticky-buy-bar__buy\" id=\"sticky-buy-btn\">Buy Now</button></div>\n<style>.sticky-buy-bar{display:none}@media(max-width:768px){body{padding-bottom:76px}.sticky-buy-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#fff;padding:10px 12px;gap:8px;box-shadow:0 -4px 14px rgba(0,0,0,.08);border-top:1px solid #eee}.sticky-buy-bar button{flex:1;padding:13px 8px;border-radius:10px;font-weight:700;font-size:15px;border:none;cursor:pointer;line-height:1;transition:background .2s}.sticky-buy-bar__add{background:#eb2652;color:#fff}.sticky-buy-bar__buy{background:#2E2F81;color:#fff}.sticky-buy-bar button:disabled,.sticky-buy-bar button.is-soldout{background:#aaa!important;color:#fff!important;cursor:not-allowed;pointer-events:none;opacity:1}a[href*=\"wa.me\"],a[href*=\"api.whatsapp\"],.whatsapp-chat-button,.wa-chat-button,.whatsapp-float,.whatsapp-floating-button,#whatsapp,#whatsapp-button,[class*=\"whatsapp\"]:not(.grest-btn):not(input):not(label){bottom:40px!important}}</style>\n<script>(function(){function init(){var a=document.getElementById('sticky-add-btn'),b=document.getElementById('sticky-buy-btn');if(!a||!b)return;var pd=null;function gid(){var i=document.querySelector('form[action*=\"/cart/add\"] input[name=\"id\"]');return i?parseInt(i.value,10):null}function gv(){if(!pd)return null;var id=gid();return pd.variants.find(function(v){return v.id===id})}function upd(){var v=gv();var av=v?v.available:!0;if(av){b.style.display='';a.classList.remove('is-soldout');a.textContent='Add to Cart';a.disabled=!1;b.classList.remove('is-soldout');b.textContent='Buy Now';b.disabled=!1}else{b.style.display='none';a.classList.add('is-soldout');a.textContent='Sold Out';a.disabled=!0}}function lp(){var p=window.location.pathname.split('?')[0];if(p.indexOf('/products/')!==0)return;fetch(p+'.js').then(function(r){return r.json()}).then(function(d){pd=d;upd()}).catch(function(){})}function go(u){var v=gv();if(v&&!v.available)return;var id=gid();if(!id){alert('Please select product options');return}a.disabled=!0;b.disabled=!0;fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({id:id,quantity:1})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){window.location.href=u}).catch(function(){upd();alert('Could not add to cart')})}a.addEventListener('click',function(){go('/cart')});b.addEventListener('click',function(){go('/cart')});document.addEventListener('change',function(e){if(e.target.matches('input[name=\"id\"], select[name=\"id\"], input[type=\"radio\"]'))setTimeout(upd,80)});lp()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_product_title": {
+              "type": "custom-liquid",
+              "name": "Product Title H1",
+              "settings": {
+                "custom_liquid": "<h1 class=\"product-h1-title\">Apple {{ product.title }}-Refurbished</h1>\n<style>\n.product-h1-title {\n  font-size: 20px;\n  font-weight: 700;\n  margin-left:10px;\n  margin-bottom:-40px;\n  color: #000;\n}\n</style>"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_wearable": {
+              "type": "custom-liquid",
+              "name": "Wearable Switcher",
+              "settings": {
+                "custom_liquid": "{%- assign in_wearables = false -%}{%- assign wearable_handle = '' -%}{%- for col in product.collections -%}{%- assign col_h = col.handle | downcase -%}{%- if col_h contains 'wearable' or col_h contains 'watch' -%}{%- assign in_wearables = true -%}{%- assign wearable_handle = col.handle -%}{%- break -%}{%- endif -%}{%- endfor -%}\n{%- if in_wearables -%}\n<div class=\"product-switcher\">\n  <label for=\"product-selector-wearable\" class=\"product-switcher__label\">Select Product</label>\n\n  {% assign coll = collections[wearable_handle] %}\n\n  <select id=\"product-selector-wearable\" class=\"product-switcher__dropdown\">\n    {% for item in coll.products %}\n      <option value=\"{{ item.url }}\" {% if item.handle == product.handle %}selected{% endif %}>\n        {{ item.title }}\n      </option>\n    {% endfor %}\n  </select>\n</div>\n\n<script>\ndocument.addEventListener('DOMContentLoaded', function() {\n  const selector = document.getElementById('product-selector-wearable');\n  if (selector) {\n    selector.addEventListener('change', function() {\n      const selectedUrl = this.value;\n      if (selectedUrl) {\n        window.location.href = selectedUrl;\n      }\n    });\n  }\n});\n</script>\n\n<style>\n.product-switcher {\n  margin-bottom: 0;\n  position: relative;\n  width: 93.5%;\n}\n\n.product-switcher__label {\n  display: none;\n}\n\n.product-switcher__dropdown:focus {\n  outline: none;\n  box-shadow: none;\n}\n\n.product-switcher__dropdown {\n  width: 100%;\n  padding: 9px 15px;\nborder:1px solid #9B9B9B;\nline-height:100%; \n  font-size: 18px;\n  border-radius: 11px;\n  font-weight: 700;\n  font-style: bold;\n  color: black;\n  appearance: none;\n  background: #fff url(\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Vector_1.png?v=1764274795\") no-repeat right 14px center;\n  background-size: 16px;\n  cursor: pointer;\n}\n\n@media (max-width:500px)\n{\n.product-switcher{\nwidth:100% !important;}\n}\n</style>\n{%- endif -%}"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_camera": {
+              "type": "custom-liquid",
+              "name": "Camera Switcher",
+              "settings": {
+                "custom_liquid": "{%- assign in_cameras = false -%}{%- for col in product.collections -%}{%- if col.handle == 'cameras' -%}{%- assign in_cameras = true -%}{%- break -%}{%- endif -%}{%- endfor -%}\n{%- if in_cameras -%}\n<div class=\"product-switcher\">\n  <label for=\"product-selector-camera\" class=\"product-switcher__label\">Select Product</label>\n\n  {% assign coll = collections['cameras'] %}\n\n  <select id=\"product-selector-camera\" class=\"product-switcher__dropdown\">\n    {% for item in coll.products %}\n      <option value=\"{{ item.url }}\" {% if item.handle == product.handle %}selected{% endif %}>\n        {{ item.title }}\n      </option>\n    {% endfor %}\n  </select>\n</div>\n\n<script>\ndocument.addEventListener('DOMContentLoaded', function() {\n  const selector = document.getElementById('product-selector-camera');\n  if (selector) {\n    selector.addEventListener('change', function() {\n      const selectedUrl = this.value;\n      if (selectedUrl) {\n        window.location.href = selectedUrl;\n      }\n    });\n  }\n});\n</script>\n\n<style>\n.product-switcher {\n  margin-bottom: 0;\n  position: relative;\n  width: 93.5%;\n}\n\n.product-switcher__label {\n  display: none;\n}\n\n.product-switcher__dropdown:focus {\n  outline: none;\n  box-shadow: none;\n}\n\n.product-switcher__dropdown {\n  width: 100%;\n  padding: 9px 15px;\nborder:1px solid #9B9B9B;\nline-height:100%; \n  font-size: 18px;\n  border-radius: 11px;\n  font-weight: 700;\n  font-style: bold;\n  color: black;\n  appearance: none;\n  background: #fff url(\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Vector_1.png?v=1764274795\") no-repeat right 14px center;\n  background-size: 16px;\n  cursor: pointer;\n}\n\n@media (max-width:500px)\n{\n.product-switcher{\nwidth:100% !important;}\n}\n</style>\n{%- endif -%}"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_LppAaN": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "{%- if product.title contains 'iPhone' or product.title contains 'iphone' -%}\n<div class=\"product-switcher\">\n  <label for=\"product-selector\" class=\"product-switcher__label\">Select Product</label>\n\n  {% assign coll = collections['certified-refurbished-iphones'] %}\n\n  <select id=\"product-selector\" class=\"product-switcher__dropdown\">\n    {% for item in coll.products %}\n      <option value=\"{{ item.url }}\" {% if item.handle == product.handle %}selected{% endif %}>\n        {{ item.title }}\n      </option>\n    {% endfor %}\n  </select>\n</div>\n\n<script>\ndocument.addEventListener('DOMContentLoaded', function() {\n  const selector = document.getElementById('product-selector');\n  if (selector) {\n    selector.addEventListener('change', function() {\n      const selectedUrl = this.value;\n      if (selectedUrl) {\n        window.location.href = selectedUrl;\n      }\n    });\n  }\n});\n</script>\n\n<style>\n.product-switcher {\n  margin-bottom: 0;\n  position: relative;\n  width: 93.5%;\n}\n\n.product-switcher__label {\n  display: none;\n}\n\n.product-switcher__dropdown:focus {\n  outline: none;\n  box-shadow: none;\n}\n\n.product-switcher__dropdown {\n  width: 100%;\n  padding: 9px 15px;\nborder:1px solid #9B9B9B;\nline-height:100%; \n  font-size: 18px;\n  border-radius: 11px;\n  font-weight: 700;\n  font-style: bold;\n  color: black;\n  appearance: none;\n  background: #fff url(\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Vector_1.png?v=1764274795\") no-repeat right 14px center;\n  background-size: 16px;\n  cursor: pointer;\n}\n\n@media (max-width:500px)\n{\n.product-switcher{\nwidth:100% !important;}\n}\n</style>\n{%- endif -%}"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_ipad": {
+              "type": "custom-liquid",
+              "name": "iPad Switcher",
+              "settings": {
+                "custom_liquid": "{%- if product.title contains 'iPad' or product.title contains 'ipad' -%}\n<div class=\"product-switcher\">\n  <label for=\"product-selector-ipad\" class=\"product-switcher__label\">Select Product</label>\n\n  {% assign coll = collections['certified-refurbished-ipads'] %}\n\n  <select id=\"product-selector-ipad\" class=\"product-switcher__dropdown\">\n    {% for item in coll.products %}\n      <option value=\"{{ item.url }}\" {% if item.handle == product.handle %}selected{% endif %}>\n        {{ item.title }}\n      </option>\n    {% endfor %}\n  </select>\n</div>\n\n<script>\ndocument.addEventListener('DOMContentLoaded', function() {\n  const selector = document.getElementById('product-selector-ipad');\n  if (selector) {\n    selector.addEventListener('change', function() {\n      const selectedUrl = this.value;\n      if (selectedUrl) {\n        window.location.href = selectedUrl;\n      }\n    });\n  }\n});\n</script>\n\n<style>\n.product-switcher {\n  margin-bottom: 0;\n  position: relative;\n  width: 93.5%;\n}\n\n.product-switcher__label {\n  display: none;\n}\n\n.product-switcher__dropdown:focus {\n  outline: none;\n  box-shadow: none;\n}\n\n.product-switcher__dropdown {\n  width: 100%;\n  padding: 9px 15px;\nborder:1px solid #9B9B9B;\nline-height:100%; \n  font-size: 18px;\n  border-radius: 11px;\n  font-weight: 700;\n  font-style: bold;\n  color: black;\n  appearance: none;\n  background: #fff url(\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Vector_1.png?v=1764274795\") no-repeat right 14px center;\n  background-size: 16px;\n  cursor: pointer;\n}\n\n@media (max-width:500px)\n{\n.product-switcher{\nwidth:100% !important;}\n}\n</style>\n{%- endif -%}"
+              },
+              "blocks": {}
+            },
+            "zippy_zipcode_validator_zippy_widget_Ltqwam": {
+              "type": "shopify://apps/zippy-zipcode-validator/blocks/zippy_widget/14b4faf5-2197-4ce1-b361-3bf431fbc80f",
+              "disabled": true,
+              "settings": {}
+            },
+            "custom_liquid_wpgz8B": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<div class=\"pincode-check-wrapper\">\n  <input \n    type=\"text\" \n    id=\"pincode-input\" \n    placeholder=\"Enter Delivery Pincode\" \n    maxlength=\"6\"\n  >\n  <button id=\"pincode-check-btn\">Check</button>\n</div>\n\n<p id=\"pincode-result\" class=\"pincode-result\"></p>\n\n<style>\n.pincode-check-wrapper {\n  display: flex;\n  width: 100%;\n  max-width: 420px;\n  border-radius: 12px;\n  overflow: hidden;\n  background: #eee;\n  height:40px;\n\n}\n\n.pincode-check-wrapper input {\n  flex: 1;\n  padding: 14px 18px;\n  border: none;\n  outline: none;\n  font-size: 14px;\n  background: transparent;\n  color: #555;\n}\n\n.pincode-check-wrapper button {\n  background: #3b3b8f;\n  color: #fff;\n  border: none;\n  padding: 0 24px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.pincode-result {\n  margin-top: 8px;\n  font-size: 13px;\n}\n</style>\n\n<script>\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n  const btn = document.getElementById(\"pincode-check-btn\");\n  const input = document.getElementById(\"pincode-input\");\n  const result = document.getElementById(\"pincode-result\");\n\n  function formatDate(date) {\n    return date.toLocaleDateString(\"en-IN\", {\n      day: \"numeric\",\n      month: \"short\"\n    });\n  }\n\n  btn.addEventListener(\"click\", function () {\n    const pincode = input.value.trim();\n\n    if (pincode.length !== 6 || isNaN(pincode)) {\n      result.innerHTML = \"❌ Please enter a valid 6-digit pincode\";\n      result.style.color = \"red\";\n      return;\n    }\n\n    // ✅ Delivery logic (6–7 days)\n    const today = new Date();\n\n    const minDate = new Date(today);\n    minDate.setDate(today.getDate() + 6);\n\n    const maxDate = new Date(today);\n    maxDate.setDate(today.getDate() + 7);\n\n    const deliveryText = `✅ Delivery between ${formatDate(minDate)} - ${formatDate(maxDate)}`;\n\n    result.innerHTML = deliveryText;\n    result.style.color = \"green\";\n\n    localStorage.setItem(\"user_pincode\", pincode);\n  });\n\n  // Autofill saved pincode\n  const saved = localStorage.getItem(\"user_pincode\");\n  if (saved) {\n    input.value = saved;\n  }\n});\n</script>"
+              },
+              "blocks": {}
+            },
+            "group_icgrde": {
+              "type": "group",
+              "name": "Header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "padding-block-start": 4,
+                    "padding-block-end": 4,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "price_tVjtKg"
+              ]
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "disabled": true,
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "square",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "custom_liquid_8CtTBr": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<div id=\"condition-description\" class=\"condition-description-box\">\n  <strong>Fair:</strong> The phone displays numerous marks, dents, and scratches on the frame.\n  Screen intact. Battery health 80%+.\n</div>\n\n<script>\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n\n  const CONDITION_TEXTS = {\n    \"Fair\": `<strong>Fair:</strong> The phone displays numerous marks, dents, and scratches on the frame.\n    Screen intact. Battery health 80%+.`,\n    \n    \"Good\": `<strong>Good:</strong> Minor signs of use. Screen intact with minimal scratches.\n    Battery health 85%+.`,\n    \n    \"Superb\": `<strong>Superb:</strong> Excellent cosmetic condition. Very minimal wear.\n    Battery health 85%+.`\n  };\n\n  function updateConditionText() {\n    const selectedRadio = document.querySelector(\n      'input[type=\"radio\"][value=\"Fair\"]:checked, ' +\n      'input[type=\"radio\"][value=\"Good\"]:checked, ' +\n      'input[type=\"radio\"][value=\"Superb\"]:checked'\n    );\n\n    if (selectedRadio) {\n      const selectedValue = selectedRadio.value;\n      document.getElementById(\"condition-description\").innerHTML =\n        CONDITION_TEXTS[selectedValue];\n    }\n  }\n\n  // Listen all radios\n  document.querySelectorAll('input[type=\"radio\"]').forEach(radio => {\n    radio.addEventListener('change', updateConditionText);\n  });\n\n  updateConditionText();\n});\n</script>"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_MgaHcT": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "disabled": true,
+              "settings": {
+                "custom_liquid": "<div class=\"battery-section\">\n\n  <h3 class=\"battery-heading\">\n    BATTERY CONDITION: <span id=\"battery-active-label\">Optimal</span>\n  </h3>\n\n  <div class=\"battery-status-wrapper\">\n\n    <button \n      class=\"battery-status-item active\" \n      data-label=\"Optimal\"\n      data-info=\"Max capacity 100%.<br>12 month guarantee in case of defective battery.\"\n    >\n      Normal\n    </button>\n\n    <button \n      class=\"battery-status-item\" \n      data-label=\"New\"\n      data-info=\"Max capacity 100%.<br>12 month guarantee in case of defective battery.\"\n    >\n      New\n    </button>\n\n  </div>\n\n\n  \n</div>\n\n<style>\n  .battery-section {\n    margin: 10px 0 20px;\n  }\n\n  .battery-heading {\n    font-size: 14px;\n    font-weight: 700;\n    margin-bottom: 10px;\n  }\n\n  .battery-status-wrapper {\n    display: flex;\n    gap: 8px;\n  }\n\n  .battery-status-item {\n    border: 1px solid #d3d3d3;\n    background: #f6f6f6;\n    padding: 8px 16px;\n    border-radius: 6px;\n    font-size: 13px;\n    font-weight: 600;\n    min-width: 90px;\n    cursor: pointer;\n    transition: 0.2s;\n  }\n\n  .battery-status-item.active {\n    background: #000;\n    color: #fff;\n    border-color: #000;\n  }\n\n  .battery-info-text {\n    margin-top: 10px;\n    font-size: 13px;\n    line-height: 1.4;\n  }\n\n  .battery-policy-link {\n    font-size: 12.5px;\n    text-decoration: underline;\n    margin-top: 4px;\n    display: inline-block;\n  }\n</style>\n<script> document.addEventListener(\"DOMContentLoaded\", function () { const buttons = document.querySelectorAll(\".battery-status-item\"); const infoBox = document.getElementById(\"battery-info-box\"); const label = document.getElementById(\"battery-active-label\"); const batteryInput = document.getElementById(\"battery-condition-input\"); const extraInput = document.getElementById(\"battery-extra-input\");  function updatePrice(extra) { const priceElement = document.querySelector(\"[data-product-price]\"); if (!priceElement) return; const originalPrice = Number(priceElement.dataset.original); priceElement.textContent = \"₹\" + (originalPrice + extra).toLocaleString(); }  label.textContent = \"Optimal\"; batteryInput.value = \"Optimal\"; extraInput.value = 0; updatePrice(0); buttons.forEach(btn => { btn.addEventListener(\"click\", () => { buttons.forEach(b => b.classList.remove(\"active\")); btn.classList.add(\"active\");label.textContent = btn.dataset.label; infoBox.innerHTML = btn.dataset.info; batteryInput.value = btn.dataset.label; if (btn.dataset.label === \"New\") { extraInput.value = 1000; updatePrice(1000); } else { extraInput.value = 0; updatePrice(0); } }); }); const variantSelect = document.querySelector('select[name=\"id\"]'); if (variantSelect) { variantSelect.addEventListener(\"change\", () => { const extra = Number(extraInput.value || 0); updatePrice(extra); }); } }); </script>"
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "disabled": true,
+              "settings": {
+                "stacking": true,
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "custom",
+                    "input_background_color": "rgba(0,0,0,0)",
+                    "input_text_color": "#00000087",
+                    "input_border_color": "#00000021"
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button-custom",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.color1 }}",
+                    "custom_button_border": "{{ settings.color_palette.foreground }}"
+                  },
+                  "blocks": {}
+                },
+                "view-product": {
+                  "type": "view-product",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "ai_gen_block_5ef1415_xNJAVA": {
+              "type": "ai_gen_block_5ef1415",
+              "settings": {
+                "heading": "Free Delivery",
+                "text": "<p><a href=\"https://grest.in/pages/shipping\" title=\"https://grest.in/pages/shipping\">Delivered within 4 to 6 working days</a></p>",
+                "text_alignment": "left",
+                "content_width": 800,
+                "padding_top": 15,
+                "padding_bottom": 0,
+                "padding_horizontal": 0,
+                "heading_size": 16,
+                "heading_spacing": 0,
+                "text_size": 12,
+                "line_height": 1.8,
+                "background_color": "#ffffff",
+                "heading_color": "#000000",
+                "text_color": "#000000",
+                "custom_css": ""
+              },
+              "blocks": {}
+            },
+            "ai_gen_block_5ef1415_4ctRtw": {
+              "type": "ai_gen_block_5ef1415",
+              "settings": {
+                "heading": "Upto 12 Month Warranty*",
+                "text": "<p><a href=\"/pages/returns-refund-cancellation\" title=\"Returns, Refund & Cancellation Policy\">7-Day Replacement Guarantee</a></p>",
+                "text_alignment": "left",
+                "content_width": 800,
+                "padding_top": 15,
+                "padding_bottom": 0,
+                "padding_horizontal": 0,
+                "heading_size": 16,
+                "heading_spacing": 0,
+                "text_size": 12,
+                "line_height": 1.8,
+                "background_color": "#ffffff",
+                "heading_color": "#000000",
+                "text_color": "#000000",
+                "custom_css": ""
+              },
+              "blocks": {}
+            },
+            "custom_liquid_RQw6bV": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<div class=\"whats-inside-box\">\n  <h2 class=\"wib-title\">What’s in the Box?</h2>\n\n  <div class=\"wib-image-wrapper\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/in-the-box.webp?v=1763618232\" class=\"wib-main-img\">\n    \n    <div class=\"wib-info-bar\">\n      <div class=\"wib-item\">\n        <img src=\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/11_1.png?v=1764963681\" class=\"wib-icon\" style=\"    width: 39px;\n    height: 33px;\">\n        <p> Upto 12 Month<br>Warranty*</p>\n      </div>\n\n      <div class=\"wib-item\">\n        <img src=\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/10_1.png?v=1764963681\" class=\"wib-icon\" style=\"    width: 38px;\n    height: 36px;\">\n        <p>50+ Quality<br>Checks</p>\n      </div>\n\n      <div class=\"wib-item\">\n        <img src=\"https://cdn.shopify.com/s/files/1/0639/4576/9191/files/9_1.png?v=1764963681\" class=\"wib-icon\" style=\"    width: 38px;\n    height: 36px;\">\n        <p>Free<br>Delivery</p>\n      </div>\n    </div>\n  </div>\n\n</div>\n<p style=\"font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; color:black;\" class=\"box-bottom-text\">\n  The Price is Real : \n  <span style=\"color: teal; font-weight: bold;\">\n    The Value is Grest\n  </span>\n</p>\n\n\n<style>\n.whats-inside-box {\n  margin:8% 0 60px;\nwidth:100%;\n\n}\n\n\n\n.wib-title {\n  font-size: 24px;\n  color:black;\n  font-weight: 700;\n  margin-bottom: 20px;\n}\n\n.wib-image-wrapper {\n  position: relative;\n  width: 100%;\n}\n\n.wib-main-img {\n  width: 100%;\n  border-radius: 18px;\n  display: block;\n}\n\n.wib-info-bar {\n  position: absolute;\n  bottom: -35px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 85%;\n  background: #fff;\n  border-radius: 16px;\n  padding: 10px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  box-shadow: 0 6px 20px rgba(0,0,0,0.15);\n}\n\n.wib-item {\n  text-align: center;\n  width: 33.33%;\n}\n\n.wib-icon {\n  width: 34px;\n  height: 34px;\n  display: block;\n  margin: 0 auto 6px;\n}\n\n.wib-item p {\n  margin: 0;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.2;\n  color: #000;\n}\n\n@media(min-width:600px){\n.whats-inside-box {\nwidth:148%;\n\n}\n.box-bottom-text{\nwidth:148%;\n}\n}\n\n@media(max-width: 600px) {\n.whats-inside-box{\nmargin-top:6%;\n}\n  .wib-info-bar {\n    bottom: -28px;\n    width: 92%;\n    padding: 16px 0;\n  }\n\n  .wib-item p {\n    font-size: 12px;\n  }\n\n  .wib-icon {\n    width: 28px;\n    height: 28px;\n  }\n}\n\n</style>"
+              },
+              "blocks": {}
+            },
+            "text_JmQk7b": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h3><strong>Charging Accessories</strong></h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_9gewzz": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>Each Grest device comes with a compatible Adapter and USB cable.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_aQtNeH": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h3><strong>Your device</strong></h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_bUMLWm": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>Your device is what matters most, we focus on it so you can start using it instantly</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_UgN4Tn": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h3><strong>Warranty card</strong></h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_QQKEHT": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>We stand by our quality. Your device comes with upto 12-month warranty*, which can be availed online or at the GREST STORE.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_jd3qMr": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p><strong>Note : </strong>COD of Rs 999 is applicable on orders below Rs. 50,000. For orders over Rs. 50,000 the COD amount is half the value of the device ordered.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "custom_liquid_PeFtYm": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<style>\n  .spec-table {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 13px;\n    font-family: sans-serif;\n  }\n\n  .spec-row {\n    display: flex;\n    justify-content: space-between;\n    padding: 14px 12px;\n  }\n\n  .spec-title {\n    font-weight: 600;\n    width: 40%;\n    color: #000;\n  }\n\n  .spec-value {\n    width: 60%;\n    color: #333;\n  }\n\n  /* Alternating background exactly like the screenshot */\n  .spec-table .spec-row:nth-child(odd) {\n    background-color: #f3f3f3;\n  }\n\n  .spec-table .spec-row:nth-child(even) {\n    background-color: #ffffff;\n  }\n\n@media(min-width:600px)\n{\n .spec-table {\n    width: 148%;}\n</style>\n\n<div class=\"spec-table\">\n\n  {% assign c = product.metafields.custom %}\n\n  {% if c.display %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Display</div>\n    <div class=\"spec-value\">{{ c.display }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.rear_camera %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Rear Camera</div>\n    <div class=\"spec-value\">{{ c.rear_camera }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.front_camera %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Front Camera</div>\n    <div class=\"spec-value\">{{ c.front_camera }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.storage %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Storage</div>\n    <div class=\"spec-value\">{{ c.storage }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.secure_authentication %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Secure authentication</div>\n    <div class=\"spec-value\">{{ c.secure_authentication }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.processor %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Processor</div>\n    <div class=\"spec-value\">{{ c.processor }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.sim_card %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">SIM card</div>\n    <div class=\"spec-value\">{{ c.sim_card }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.connectors %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Connectors</div>\n    <div class=\"spec-value\">{{ c.connectors }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.bluetooth %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Bluetooth</div>\n    <div class=\"spec-value\">{{ c.bluetooth }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.battery %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Battery</div>\n    <div class=\"spec-value\">{{ c.battery }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.size_weight %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Size and weight</div>\n    <div class=\"spec-value\">{{ c.size_weight }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.operating_system %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Operating system</div>\n    <div class=\"spec-value\">{{ c.operating_system }}</div>\n  </div>\n  {% endif %}\n\n  {% if c.water_resistance %}\n  <div class=\"spec-row\">\n    <div class=\"spec-title\">Water resistance</div>\n    <div class=\"spec-value\">{{ c.water_resistance }}</div>\n  </div>\n  {% endif %}\n\n</div>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "custom_liquid_sticky_buy",
+            "custom_liquid_product_title",
+            "custom_liquid_wearable",
+            "custom_liquid_camera",
+            "custom_liquid_LppAaN",
+            "custom_liquid_ipad",
+            "zippy_zipcode_validator_zippy_widget_Ltqwam",
+            "custom_liquid_wpgz8B",
+            "group_icgrde",
+            "divider_VJhene",
+            "variant_picker_R3rGDr",
+            "custom_liquid_8CtTBr",
+            "custom_liquid_MgaHcT",
+            "buy_buttons_eYQEYi",
+            "ai_gen_block_5ef1415_xNJAVA",
+            "ai_gen_block_5ef1415_4ctRtw",
+            "custom_liquid_RQw6bV",
+            "text_JmQk7b",
+            "text_9gewzz",
+            "text_aQtNeH",
+            "text_bUMLWm",
+            "text_UgN4Tn",
+            "text_QQKEHT",
+            "text_jd3qMr",
+            "custom_liquid_PeFtYm"
+          ]
+        }
+      },
+      "custom_css": [
+        ".variant-option {width: fit-content; grid-template-columns: 1fr 1fr 1fr;}",
+        ".variant-option__button-label:has(:checked) {background: transparent; box-shadow: 3px 3px 0px 0px #00000030;}",
+        ".variant-option__button-label {border-radius: 4px; display: flex; flex-direction: column;}",
+        ".variant-picker__form fieldset[data-option-id*=\"-color\"] {grid-template-columns: repeat( auto-fit, minmax(var(--variant-min-width), 1fr) ); width: 100%;}",
+        ".group-block {padding-top: 0;}",
+        "@media (min-width: 600px) {.custom-typography {max-width: 148%; width: 148%; }}"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 48,
+        "background_color": "{{ settings.color_palette.color1 }}",
+        "padding-block-start": 49,
+        "padding-block-end": 50
+      }
+    },
+    "blocks_TJBe9h": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5ef1415_MaMwRH": {
+          "type": "ai_gen_block_5ef1415",
+          "name": "Text block",
+          "settings": {
+            "heading": "",
+            "text": "<p><strong>Bajaj finance</strong>: No Cost EMI , Zero Downpayment Snapmint : <strong>Cardless EMI</strong> , No card require</p>",
+            "text_alignment": "center",
+            "content_width": 1200,
+            "padding_top": 40,
+            "padding_bottom": 40,
+            "padding_horizontal": 20,
+            "heading_size": 32,
+            "heading_spacing": 16,
+            "text_size": 28,
+            "line_height": 1,
+            "background_color": "rgba(0,0,0,0)",
+            "heading_color": "#000000",
+            "text_color": "#1d3686",
+            "custom_css": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5ef1415_MaMwRH"
+      ],
+      "disabled": true,
+      "name": "Text block",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "full-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": true,
+        "overlay_color": "#aaabf0",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "product_recommendations_qggXJq": {
+      "type": "product-recommendations",
+      "blocks": {
+        "text_cbcgyb": {
+          "type": "text",
+          "name": "t:names.header",
+          "settings": {
+            "text": "<h3>You may also like </h3>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h4",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 8,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_DNizbJ": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_M7MJkb": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_gLWgA6": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_DNizbJ",
+            "product_title_M7MJkb",
+            "price_gLWgA6"
+          ]
+        }
+      },
+      "block_order": [
+        "text_cbcgyb"
+      ],
+      "disabled": true,
+      "name": "t:names.product_recommendations",
+      "settings": {
+        "product": "{{ closest.product }}",
+        "recommendation_type": "related",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 4,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "prod_page_more_JUagp7": {
+      "type": "prod-page-more",
+      "custom_css": [
+        ".custom-badges--top-right {/* top: -27px; right: -7px; */ top: -15px; right: 5px;}"
+      ],
+      "name": "Recommended Collection Section",
+      "settings": {
+        "collection": "certified-refurbished-iphones",
+        "heading": "You May Also Like",
+        "button_text": "View More"
+      }
+    },
+    "prod_faq_iV8mLM": {
+      "type": "prod-faq",
+      "blocks": {
+        "tab_7tdLtm": {
+          "type": "tab",
+          "settings": {
+            "tab_id": "general",
+            "tab_title": "General"
+          }
+        },
+        "faq_m14_1": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "question": "How much does a refurbished iPhone 14 in good condition cost?",
+            "answer": "A refurbished iPhone 14 in \"Good\" condition starts from approximately ₹34,000* for the base 128GB model at Grest. Higher storage adds further cost: around ₹2,800* for 256GB and around ₹7,000* for 512GB. Every unit includes a warranty and 50+ quality checks."
+          }
+        },
+        "faq_m14_2": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "question": "What's the difference between \"Fair\" and \"Good\" condition on a refurbished iPhone 14?",
+            "answer": "\"Fair\" condition means the phone may show visible marks, dents, or scratches on the frame, though the screen and battery health meet minimum standards. \"Good\" condition has fewer cosmetic marks and looks noticeably cleaner. Both grades are fully functional and quality-checked; the difference is mainly in outer appearance, not performance."
+          }
+        },
+        "faq_m14_3": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "question": "Is an iPhone 14 still worth it?",
+            "answer": "Yes, the iPhone 14 is still worth it in 2026 for everyday use like calls, browsing, and photography. It supports current iOS updates, has a reliable A15 Bionic chip, and improved camera features over the iPhone 13. It's a solid mid-range choice, especially as a refurbished buy at a much lower price."
+          }
+        },
+        "faq_m14_4": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "question": "How long is the battery life on a refurbished iPhone 14?",
+            "answer": "A refurbished iPhone 14 typically lasts a full day of normal use, depending on its battery health. Certified refurbished units are required to meet a minimum battery health standard, usually 80% or higher, ensuring reliable performance. Actual battery life varies with usage, screen time, and network conditions."
+          }
+        },
+        "faq_m14_5": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "question": "What warranty period do I get on a refurbished iPhone 14?",
+            "answer": "Every refurbished iPhone 14 from Grest comes with a warranty of up to 12 months. The warranty covers key hardware issues like display, battery, and motherboard, excluding physical or liquid damage."
+          }
+        },
+        "faq_m14_6": {
+          "type": "faq",
+          "settings": {
+            "parent_tab_id": "general",
+            "question": "What is the return or replacement policy if my refurbished iPhone 14 has a defect?",
+            "answer": "If your refurbished iPhone 14 has a defect, Grest offers a 7-day replacement window from the date of delivery. This covers functional issues, condition mismatches, or wrong products, with free doorstep pickup and resolution typically within 3-5 working days."
+          }
+        }
+      },
+      "block_order": [
+        "tab_7tdLtm",
+        "faq_m14_1",
+        "faq_m14_2",
+        "faq_m14_3",
+        "faq_m14_4",
+        "faq_m14_5",
+        "faq_m14_6"
+      ],
+      "custom_css": [
+        ".faq-q {font-size: 17.2px;}",
+        ".faq-icon {display: none;}"
+      ],
+      "name": "FAQ Tabs",
+      "settings": {
+        "heading": "Frequently Asked Question"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "blocks_TJBe9h",
+    "product_recommendations_qggXJq",
+    "prod_page_more_JUagp7",
+    "prod_faq_iV8mLM"
+  ]
+}

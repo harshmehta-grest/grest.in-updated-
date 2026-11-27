@@ -1,0 +1,811 @@
+<style>
+:root {
+  --primary: #EB2652;
+  --primary-dark: #C91E44;
+  --text-dark: #1a1a1a;
+  --text-medium: #555;
+  --bg-light: #fafafa;
+  --bg-white: #fff;
+  --border: #eee;
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+.grest-price-landing {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.grest-hero {
+  background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+  padding: 80px 20px;
+}
+
+.grest-hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.grest-hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+
+.grest-hero-subtitle {
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--text-medium);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.grest-hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grest-btn {
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.grest-btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.grest-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.grest-btn-secondary {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  background: white;
+}
+
+.grest-btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.grest-hero-image img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.grest-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grest-section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.grest-section-header h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.grest-intro-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid var(--primary);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.grest-intro-card p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-medium);
+  margin-bottom: 16px;
+}
+
+.grest-intro-card p:last-child {
+  margin-bottom: 0;
+}
+
+.grest-comparison {
+  background: #f9f9f9;
+  padding: 60px 20px;
+}
+
+.grest-comparison-table {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.grest-comparison-header {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.grest-comparison-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.grest-comparison-row:last-child {
+  border-bottom: none;
+}
+
+.grest-comparison-row:hover {
+  background: rgba(235, 38, 82, 0.03);
+}
+
+.grest-comparison-row strong {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.grest-models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.grest-model-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 28px 20px;
+  text-align: center;
+  border: 2px solid var(--border);
+  transition: all 0.3s ease;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+
+.grest-model-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.grest-model-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--primary);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.grest-model-image {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background: #f8f8f8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.grest-model-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.grest-model-card h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.grest-model-price {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 8px;
+}
+
+.grest-who-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.grest-who-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 28px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.grest-who-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(235, 38, 82, 0.2);
+}
+
+.grest-who-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, #FF4D7A 100%);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.grest-who-card:hover::before {
+  opacity: 1;
+}
+
+.grest-who-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(235, 38, 82, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.grest-who-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.grest-who-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-medium);
+}
+
+.grest-why-section {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 60px 20px;
+}
+
+.grest-why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grest-why-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.grest-why-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.grest-why-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 28px;
+}
+
+.grest-why-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.grest-why-card p {
+  font-size: 14px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.grest-trust-section {
+  background: #f9f9f9;
+  padding: 50px 20px;
+}
+
+.grest-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.grest-trust-number {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.grest-trust-label {
+  font-size: 15px;
+  color: var(--text-medium);
+  font-weight: 600;
+}
+
+.grest-faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.grest-faq-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.grest-faq-question {
+  padding: 20px 24px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.grest-faq-question:hover {
+  color: var(--primary);
+}
+
+.grest-faq-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(235, 38, 82, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.grest-faq-item.active .grest-faq-icon {
+  background: var(--primary);
+  color: white;
+  transform: rotate(45deg);
+}
+
+.grest-faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0 24px;
+  color: var(--text-medium);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.grest-faq-item.active .grest-faq-answer {
+  max-height: 500px;
+  padding: 0 24px 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grest-hero-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .grest-hero h1 {
+    font-size: 28px;
+  }
+  
+  .grest-hero-ctas {
+    flex-direction: column;
+  }
+  
+  .grest-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .grest-intro-card {
+    padding: 28px 20px;
+  }
+  
+  .grest-comparison-header {
+    display: none;
+  }
+  
+  .grest-comparison-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+  }
+  
+  .grest-comparison-row div:first-child {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  
+  .grest-comparison-row div:not(:first-child) {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  
+  .grest-comparison-row div:not(:first-child)::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+  }
+  
+  .grest-models-grid,
+  .grest-who-grid,
+  .grest-why-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .grest-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+
+<div class="grest-price-landing">
+
+<!-- HERO SECTION -->
+<section class="grest-hero">
+  <div class="grest-hero-container">
+    <div>
+      <h1>Best Refurbished iPhones Under ₹25,000 in India (Warranty Included*)</h1>
+      <p class="grest-hero-subtitle">Buy certified refurbished iPhones under ₹25,000 with assured battery health, EMI options, and up to 12-month warranty* from Grest.</p>
+      <div class="grest-hero-ctas">
+        <a href="#models" class="grest-btn grest-btn-primary">Shop Now</a>
+        <a href="#comparison" class="grest-btn grest-btn-secondary">View Available Models</a>
+      </div>
+    </div>
+    <div class="grest-hero-image">
+      {% if section.settings.hero_image != blank %}
+        <img src="{{ section.settings.hero_image | image_url: width: 800 }}" alt="Best Refurbished iPhones Under 25000">
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- INTRO SECTION -->
+<section class="grest-section">
+  <div class="grest-section-header">
+    <h2>Which is the Best iPhone Under ₹25,000?</h2>
+  </div>
+  <div class="grest-intro-card">
+    <p>If you are looking to <strong>buy an iPhone under ₹25,000 in India</strong>, refurbished models like <strong>iPhone 11, iPhone 12</strong> (lower storage variants), and select <strong>iPhone SE</strong> models offer the best balance of performance, camera quality, and battery life.</p>
+    <p>At Grest, every <strong>refurbished iPhone under ₹25,000</strong> undergoes <strong>50+ quality checks</strong> and includes warranty*
+     coverage, making it safer than buying from local resale markets.</p>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section id="comparison" class="grest-comparison">
+  <div class="grest-section-header">
+    <h2>Top iPhones Under ₹25,000</h2>
+  </div>
+
+  <div class="grest-comparison-table">
+    <div class="grest-comparison-header">
+      <div>Model</div>
+      <div>Ideal For</div>
+      <div>Camera</div>
+      <div>Battery</div>
+    </div>
+
+    <div class="grest-comparison-row">
+      <div><strong>iPhone 11</strong></div>
+      <div data-label="Ideal For">Daily Use & Social Media</div>
+      <div data-label="Camera">Dual 12MP</div>
+      <div data-label="Battery">Strong</div>
+    </div>
+
+    <div class="grest-comparison-row">
+      <div><strong>iPhone SE (2020/2022)</strong></div>
+      <div data-label="Ideal For">Compact Users</div>
+      <div data-label="Camera">12MP</div>
+      <div data-label="Battery">Moderate</div>
+    </div>
+
+    <div class="grest-comparison-row">
+      <div><strong>iPhone XR</strong></div>
+      <div data-label="Ideal For">Budget Performance</div>
+      <div data-label="Camera">12MP</div>
+      <div data-label="Battery">Good</div>
+    </div>
+
+    <div class="grest-comparison-row">
+      <div><strong>iPhone 12 (64GB)</strong></div>
+      <div data-label="Ideal For">5G & Better Camera</div>
+      <div data-label="Camera">Dual 12MP</div>
+      <div data-label="Battery">Strong</div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABLE MODELS -->
+<section id="models" class="grest-section">
+  <div class="grest-section-header">
+    <h2>Refurbished iPhone Models Available Under ₹25,000</h2>
+  </div>
+
+  <div class="grest-models-grid">
+    <a href="/products/refurbished-iphone-xr-64gb-price-in-india" class="grest-model-card">
+      <div class="grest-model-badge">Best Seller</div>
+      <div class="grest-model-image">
+        {% if section.settings.iphone_11_image != blank %}
+          <img src="{{ section.settings.iphone_11_image | image_url: width: 400 }}" alt="Refurbished iPhone 11">
+        {% endif %}
+      </div>
+      <h4>Refurbished iPhone XR</h4>
+      <p class="grest-model-price">Starting ₹11,399</p>
+    </a>
+
+    <a href="/products/refurbished-iphone-11" class="grest-model-card">
+      <div class="grest-model-badge">Popular</div>
+      <div class="grest-model-image">
+        {% if section.settings.iphone_12_image != blank %}
+          <img src="{{ section.settings.iphone_12_image | image_url: width: 400 }}" alt="Refurbished iPhone 12">
+        {% endif %}
+      </div>
+      <h4>Refurbished iPhone 11</h4>
+      <p class="grest-model-price">Starting ₹15,399</p>
+    </a>
+
+    <a href="/products/refurbished-apple-iphone-12" class="grest-model-card">
+      <div class="grest-model-image">
+        {% if section.settings.iphone_13_image != blank %}
+          <img src="{{ section.settings.iphone_13_image | image_url: width: 400 }}" alt="Refurbished iPhone 13">
+        {% endif %}
+      </div>
+      <h4>Refurbished iPhone 12</h4>
+      <p class="grest-model-price">Starting ₹19,899</p>
+    </a>
+
+    <a href="/products/refurbished-iphone-12-mini" class="grest-model-card">
+      <div class="grest-model-image">
+        {% if section.settings.iphone_14_image != blank %}
+          <img src="{{ section.settings.iphone_14_image | image_url: width: 400 }}" alt="Refurbished iPhone 14">
+        {% endif %}
+      </div>
+      <h4> iPhone 12 Mini</h4>
+      <p class="grest-model-price">Starting ₹17,799</p>
+    </a>
+  </div>
+</section>
+
+<!-- WHO SHOULD BUY -->
+<section class="grest-section">
+  <div class="grest-section-header">
+    <h2>Who Should Buy an iPhone Under ₹25,000?</h2>
+  </div>
+
+  <div class="grest-who-grid">
+    <div class="grest-who-card">
+      <div class="grest-who-icon">🎓</div>
+      <h3>Students</h3>
+      <p>Perfect for students who need a reliable iPhone for daily tasks, assignments, social media, and staying connected without spending too much.</p>
+    </div>
+
+    <div class="grest-who-card">
+      <div class="grest-who-icon">📱</div>
+      <h3>First-time iPhone Buyers</h3>
+      <p>Experience the Apple ecosystem for the first time without the premium price tag. Get all the essentials of iOS at an affordable price.</p>
+    </div>
+
+    <div class="grest-who-card">
+      <div class="grest-who-icon">🔄</div>
+      <h3>Secondary Device Users</h3>
+      <p>Ideal as a backup phone or secondary device for work, travel, or keeping your primary phone safe. Get Apple quality without overspending.</p>
+    </div>
+
+    <div class="grest-who-card">
+      <div class="grest-who-icon">💼</div>
+      <h3>Budget-Conscious Professionals</h3>
+      <p>Get a professional iPhone for work without breaking your budget. Perfect balance of performance and affordability for business use.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY REFURBISHED -->
+<section class="grest-why-section">
+  <div class="grest-section-header">
+    <h2 style="color: white;">Why Refurbished Makes Sense Under ₹25K</h2>
+  </div>
+
+  <div class="grest-why-grid">
+    <div class="grest-why-card">
+      <div class="grest-why-icon">💰</div>
+      <h3>Depreciation Advantage</h3>
+      <p>New iPhones lose 30-40% value in the first year. Buy refurbished and skip the steep depreciation curve while getting the same device.</p>
+    </div>
+
+    <div class="grest-why-card">
+      <div class="grest-why-icon">⚡</div>
+      <h3>Apple Longevity</h3>
+      <p>iPhones receive 5-6 years of software updates. A 2-year-old iPhone still has years of reliable use ahead with full iOS support.</p>
+    </div>
+
+    <div class="grest-why-card">
+      <div class="grest-why-icon">🎯</div>
+      <h3>Cost vs Performance</h3>
+      <p>Get flagship performance at mid-range prices. The iPhone 11 and 12 still outperform many new Android phones in this price range.</p>
+    </div>
+
+    <div class="grest-why-card">
+      <div class="grest-why-icon">🛡️</div>
+      <h3>Warranty vs Grey Market Risk</h3>
+      <p>Unlike risky local resale markets, Grest provides up to 12-month warranty*, 50+ quality checks, and guaranteed battery health on every device.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BADGES -->
+<section class="grest-trust-section">
+  <div class="grest-section-header">
+    <h2>Trusted by Thousands</h2>
+  </div>
+
+  <div class="grest-trust-grid">
+    <div>
+      <div class="grest-trust-number">50+</div>
+      <div class="grest-trust-label">Quality Checks</div>
+    </div>
+    <div>
+      <div class="grest-trust-number">12</div>
+      <div class="grest-trust-label">Months Warranty*</div>
+    </div>
+    <div>
+      <div class="grest-trust-number">7</div>
+      <div class="grest-trust-label">Days Refund Policy*</div>
+    </div>
+    <div>
+      <div class="grest-trust-number">200,000+</div>
+      <div class="grest-trust-label">Happy Customers</div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const faqQuestions = document.querySelectorAll('.grest-faq-question');
+  
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', function() {
+      const faqItem = this.parentElement;
+      const isActive = faqItem.classList.contains('active');
+      
+      document.querySelectorAll('.grest-faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "iPhone Under 25000",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "iphone_11_image",
+      "label": "iPhone 11 Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "iphone_12_image",
+      "label": "iPhone 12 Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "iphone_13_image",
+      "label": "iPhone 13 Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "iphone_14_image",
+      "label": "iPhone 14 Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "iPhone Under 25000"
+    }
+  ]
+}
+{% endschema %}

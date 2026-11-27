@@ -1,0 +1,856 @@
+{% comment %} GREST Header — standalone, no Instant.io dependency {% endcomment %}
+<div class="grest-header" data-section-id="{{ section.id }}">
+
+  <style>
+    /* ─────────────────────────────────────────────
+       BASE RESET FOR THIS COMPONENT
+    ───────────────────────────────────────────── */
+    .grest-header *,
+    .grest-header *::before,
+    .grest-header *::after {
+      box-sizing: border-box;
+    }
+
+    /* ─────────────────────────────────────────────
+       BODY OFFSET  (desktop: top-row + bottom-nav)
+    ───────────────────────────────────────────── */
+    body { padding-top: 120px; }
+
+    /* ─────────────────────────────────────────────
+       OUTER WRAPPER  (the thin grey strip visible
+       around .grest-header-root comes from this)
+    ───────────────────────────────────────────── */
+    .grest-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      background: rgb(156, 153, 153);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .grest-header-root {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      background: #fff;
+    }
+
+    /* ─────────────────────────────────────────────
+       TOP ROW
+    ───────────────────────────────────────────── */
+    .grest-top-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 0 40px;
+      background: #f2f2f2;
+      height: 72px;
+      gap: 0;
+      position: relative;
+    }
+
+    /* ── Logo ── */
+    .grest-logo { flex-shrink: 0; display: flex; align-items: center; }
+    .grest-logo a { display: flex; align-items: center; }
+    .grest-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ── Desktop search — absolutely centered ── */
+    .grest-search-desktop {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      max-width: calc(100% - 440px);
+      height: 44px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 50px;
+      background: #fff;
+      padding: 0 16px;
+      z-index: 1;
+    }
+    .grest-search-desktop form {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+    .grest-search-desktop input[type="search"] {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #444;
+      background: transparent;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: Inter, sans-serif;
+    }
+    .grest-search-desktop input[type="search"]::placeholder { color: #aaa; }
+    .grest-search-desktop input[type="search"]::-webkit-search-cancel-button { display: none; }
+    .grest-search-desktop button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      color: #666;
+      flex-shrink: 0;
+    }
+
+    /* ── Right icon group ── */
+    .grest-header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .grest-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #111;
+      cursor: pointer;
+      position: relative;
+      transition: opacity 0.2s;
+    }
+    .grest-location:hover { opacity: 0.7; }
+    .grest-location-text {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #111;
+      font-family: Inter, sans-serif;
+      white-space: nowrap;
+    }
+
+    .grest-account { display: flex; align-items: center; text-decoration: none; transition: opacity 0.2s; }
+    .grest-account:hover { opacity: 0.7; }
+    .grest-cart    { display: flex; align-items: center; text-decoration: none; position: relative; transition: opacity 0.2s; }
+    .grest-cart:hover { opacity: 0.7; }
+
+    .grest-cart-badge {
+      position: absolute;
+      top: -6px; right: -8px;
+      background: #E63946;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 17px; height: 17px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Inter, sans-serif;
+      line-height: 1;
+    }
+
+    /* hamburger — hidden on desktop */
+    .grest-hamburger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: #111;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .grest-hamburger:hover { opacity: 0.6; }
+
+    /* accessibility helper */
+    .grest-vh {
+      position: absolute; height: 1px; width: 1px;
+      overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap;
+    }
+
+    /* ─────────────────────────────────────────────
+       MOBILE SEARCH ROW  (hidden on desktop)
+    ───────────────────────────────────────────── */
+    .grest-search-mobile { display: none; }
+
+    /* ─────────────────────────────────────────────
+       BOTTOM NAV
+    ───────────────────────────────────────────── */
+    .grest-bottom-nav {
+      border-top: 1px solid #f0f0f0;
+      background: #fff;
+    }
+    .grest-nav-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .grest-nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .grest-nav-links > a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: Inter, sans-serif;
+      transition: color 0.2s;
+    }
+    .grest-nav-links > a:hover { color: #E63946; }
+
+    /* ── NEW badge (Franchise) ── */
+    .grest-new-badge {
+      display: inline-block;
+      background: #E63946;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 3px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      font-family: Inter, sans-serif;
+    }
+
+    /* ─────────────────────────────────────────────
+       STORE LOCATOR DROPDOWN
+    ───────────────────────────────────────────── */
+    .store-dropdown { position: relative; display: inline-flex; align-items: center; }
+
+    .store-toggle {
+      cursor: pointer;
+      user-select: none;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      font-family: Inter, sans-serif;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .store-toggle:hover { color: #E63946; }
+
+    .store-menu {
+      position: fixed;
+      background: #fff;
+      min-width: 190px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+      border-radius: 10px;
+      padding: 8px 0;
+      display: none;
+      z-index: 99999;
+    }
+    .store-menu span {
+      display: block;
+      padding: 8px 16px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-family: Inter, sans-serif;
+    }
+    .store-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #111;
+      text-decoration: none;
+      font-size: 14px;
+      font-family: Inter, sans-serif;
+      transition: background 0.15s, color 0.15s;
+    }
+    .store-menu a:hover { background: #f5f5f5; color: #E63946; }
+
+    /* ─────────────────────────────────────────────
+       LOCATION DROPDOWN  (mobile only)
+    ───────────────────────────────────────────── */
+    .location-modal {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 220px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+      z-index: 99999;
+      padding: 14px 16px;
+      animation: grestFade 0.18s ease;
+    }
+    .location-modal p { font-size: 13px; margin: 0; color: #444; font-family: Inter, sans-serif; }
+
+    @keyframes grestFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─────────────────────────────────────────────
+       MOBILE SLIDE-IN OVERLAY
+    ───────────────────────────────────────────── */
+    .grest-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .grest-overlay[data-state="open"] {
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .grest-overlay-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .grest-overlay[data-state="open"] .grest-overlay-backdrop { opacity: 1; }
+
+    .grest-overlay-panel {
+      position: absolute;
+      top: 0; left: 0;
+      width: min(300px, 85vw);
+      height: 100%;
+      background: #fff;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .grest-overlay[data-state="open"] .grest-overlay-panel { transform: translateX(0); }
+
+    .grest-overlay-close {
+      display: flex;
+      justify-content: flex-end;
+      padding: 14px 14px 4px;
+    }
+    .grest-overlay-close button {
+      background: none; border: none; cursor: pointer; color: #111;
+      padding: 6px; display: flex; align-items: center;
+    }
+
+    .grest-overlay-nav { display: flex; flex-direction: column; flex: 1; }
+    .grest-overlay-nav a {
+      display: block;
+      padding: 15px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      text-decoration: none;
+      font-family: Inter, sans-serif;
+      border-bottom: 1px solid #f2f2f2;
+      transition: color 0.2s, background 0.2s;
+    }
+    .grest-overlay-nav a:hover { color: #E63946; background: #fafafa; }
+    .grest-overlay-nav a:active { color: #E63946; }
+
+    .grest-overlay-footer {
+      display: flex;
+      gap: 20px;
+      padding: 18px 24px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .grest-overlay-footer a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #111;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: Inter, sans-serif;
+      transition: color 0.2s;
+    }
+    .grest-overlay-footer a:hover { color: #E63946; }
+
+    /* ─────────────────────────────────────────────
+       MOBILE OVERLAY — inline store dropdown
+    ───────────────────────────────────────────── */
+    .grest-overlay-nav .store-dropdown {
+      display: block;
+      width: 100%;
+    }
+    .grest-overlay-nav .store-toggle {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 15px;
+      text-align: left;
+      border-bottom: 1px solid #f2f2f2;
+      justify-content: space-between;
+    }
+    .grest-overlay-nav .store-menu {
+      position: static;
+      display: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      min-width: unset;
+      background: #fafafa;
+      border-bottom: 1px solid #f2f2f2;
+    }
+    .grest-overlay-nav .store-menu.is-open { display: block; }
+    .grest-overlay-nav .store-menu a { padding-left: 36px; }
+    .grest-overlay-nav .store-menu span { padding-left: 36px; }
+
+    /* ═══════════════════════════════════════════
+       TABLET  ≤ 1024px
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .grest-top-row { padding: 0 24px; }
+      .grest-search-desktop { width: 340px; max-width: calc(100% - 360px); }
+      .grest-header-right { gap: 16px; }
+    }
+
+    /* ═══════════════════════════════════════════
+       MOBILE  ≤ 768px
+    ═══════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      body { padding-top: 112px; }
+
+      /* ── top row: [LOGO left] | [icons + hamburger right] ── */
+      .grest-top-row {
+        padding: 0 16px;
+        height: 60px;
+        gap: 0;
+        position: static;
+      }
+
+      /* logo: natural left position */
+      .grest-logo {
+        position: static;
+        left: auto;
+        transform: none;
+      }
+      .grest-logo img { height: 36px; }
+
+      /* search: hidden */
+      .grest-search-desktop { display: none; }
+
+      /* right icons: pushed to right edge */
+      .grest-header-right {
+        margin-left: auto;
+        gap: 14px;
+      }
+
+      /* hamburger: show and place after right icons */
+      .grest-hamburger {
+        display: flex;
+        order: 99;
+      }
+
+      /* hide location label, keep icon */
+      .grest-location-text { display: none; }
+
+      /* scale down icons */
+      .grest-location svg,
+      .grest-account svg,
+      .grest-cart svg { width: 22px; height: 22px; }
+
+      /* cart badge */
+      .grest-cart-badge { top: -4px; right: -6px; width: 15px; height: 15px; font-size: 9px; }
+
+      /* ── mobile search row ── */
+      .grest-search-mobile {
+        display: flex;
+        align-items: center;
+        background: #f2f2f2;
+        padding: 8px 16px 10px;
+      }
+      .grest-search-mobile form {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 40px;
+        background: #fff;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 50px;
+        padding: 0 14px;
+      }
+      .grest-search-mobile input[type="search"] {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 14px;
+        color: #444;
+        background: transparent;
+        padding: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        font-family: Inter, sans-serif;
+      }
+      .grest-search-mobile input[type="search"]::placeholder { color: #aaa; }
+      .grest-search-mobile input[type="search"]::-webkit-search-cancel-button { display: none; }
+      .grest-search-mobile button {
+        background: none; border: none; cursor: pointer;
+        display: flex; align-items: center; color: #666; flex-shrink: 0;
+      }
+
+      .grest-bottom-nav { display: none; }
+    }
+
+    /* ═══════════════════════════════════════════
+       SMALL PHONES  ≤ 375px
+    ═══════════════════════════════════════════ */
+    @media (max-width: 375px) {
+      .grest-header-right { gap: 10px; }
+      .grest-location svg,
+      .grest-account svg,
+      .grest-cart svg { width: 20px; height: 20px; }
+    }
+  </style>
+
+  <div class="grest-header-root">
+
+    <!-- ══════════ TOP ROW ══════════ -->
+    <div class="grest-top-row">
+
+      <!-- hamburger — mobile only -->
+      <button class="grest-hamburger" id="grest-hamburger-btn" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/>
+        </svg>
+      </button>
+
+      <!-- logo -->
+      <div class="grest-logo">
+        <a href="/" rel="noopener noreferrer">
+          <img
+            alt="GREST"
+            src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Group_1296720548.webp?v=1780055413"
+            width="281"
+            height="73"
+            decoding="async"
+            loading="eager"
+            fetchpriority="high"
+          >
+        </a>
+      </div>
+
+      <!-- desktop search -->
+      <div class="grest-search-desktop">
+        <form action="/search" method="get" role="search" aria-label="Site search">
+          <input type="hidden" name="type" value="product">
+          <input type="hidden" name="options[fields]" value="title">
+          <label for="grest-search-d" class="grest-vh">Search</label>
+          <input id="grest-search-d" name="q" type="search" placeholder="Search here..." autocomplete="off">
+          <button type="submit" aria-label="Submit search">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- right icons -->
+      <div class="grest-header-right">
+
+        <!-- location -->
+        <a href="javascript:void(0)" class="grest-location" id="grest-location-btn" aria-label="Select location">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#E63946" stroke-width="2"/>
+            <circle cx="12" cy="9" r="2.5" stroke="#E63946" stroke-width="2"/>
+          </svg>
+          <span class="grest-location-text" id="user-location">Select location</span>
+          <div id="locationModal" class="location-modal" onclick="event.stopPropagation()">
+            <p id="location-status">Getting location…</p>
+          </div>
+        </a>
+
+        <!-- account -->
+        <a href="/account/login" class="grest-account" aria-label="My account">
+          <svg width="26" height="26" viewBox="0 0 256 256" fill="#E63946" aria-hidden="true">
+            <path d="M128 128a48 48 0 1 0-48-48 48 48 0 0 0 48 48zm0 16c-44.18 0-80 26.86-80 60a8 8 0 0 0 16 0c0-24.26 28.65-44 64-44s64 19.74 64 44a8 8 0 0 0 16 0c0-33.14-35.82-60-80-60z"/>
+          </svg>
+        </a>
+
+        <!-- cart -->
+        <a href="{{ routes.cart_url }}" class="grest-cart" aria-label="Cart">
+          <svg width="26" height="26" viewBox="0 0 256 256" fill="#E63946" aria-hidden="true">
+            <path d="M96,216a16,16,0,1,1-16-16A16,16,0,0,1,96,216Zm88-16a16,16,0,1,0,16,16A16,16,0,0,0,184,200ZM231.65,74.35l-28.53,92.71A23.89,23.89,0,0,1,180.18,184H84.07A24.11,24.11,0,0,1,61,166.59L24.82,40H8A8,8,0,0,1,8,24H24.82A16.08,16.08,0,0,1,40.21,35.6L48.32,64H224a8,8,0,0,1,7.65,10.35ZM213.17,80H52.89l23.49,82.2a8,8,0,0,0,7.69,5.8h96.11a8,8,0,0,0,7.65-5.65Z"/>
+          </svg>
+          {%- unless cart == empty -%}
+            <span class="grest-cart-badge" aria-label="{{ cart.item_count }} items in cart">
+              {%- if cart.item_count < 100 -%}{{ cart.item_count }}{%- else -%}99{%- endif -%}
+            </span>
+          {%- endunless -%}
+        </a>
+
+      </div>
+    </div>
+    <!-- /top row -->
+
+    <!-- mobile search (shown below top row on mobile) -->
+    <div class="grest-search-mobile">
+      <form action="/search" method="get" role="search" aria-label="Site search">
+        <input type="hidden" name="type" value="product">
+        <label for="grest-search-m" class="grest-vh">Search</label>
+        <input id="grest-search-m" name="q" type="search" placeholder="Search products…" autocomplete="off">
+        <button type="submit" aria-label="Submit search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- ══════════ BOTTOM NAV (desktop) ══════════ -->
+    <nav class="grest-bottom-nav" aria-label="Main navigation">
+      <div class="grest-nav-inner">
+        <div class="grest-nav-links">
+          <a href="/collections/iphones">iPhones</a>
+          <a href="/collections/macbook">MacBooks</a>
+          <a href="/collections/ipads">iPads</a>
+          <a href="https://grest.in/pages/contact-us" rel="noopener noreferrer">Contact Us</a>
+          <a href="/pages/about" rel="noopener noreferrer">About Us</a>
+          <a href="https://grest.in/blogs/news" rel="noopener noreferrer">Blogs</a>
+          <a href="https://grest.in/pages/franchisepage" rel="noopener noreferrer">Franchise<span class="grest-new-badge">New</span></a>
+
+          <!-- store locator dropdown -->
+          <div class="store-dropdown">
+            <button class="store-toggle" id="store-toggle-btn" aria-haspopup="true" aria-expanded="false">
+              Store Locator ▾
+            </button>
+            <div class="store-menu" id="store-menu" role="menu">          
+              <span>Delhi</span>
+              <a href="/pages/refurbished-iphone-store-ina-delhi" role="menuitem">INA Store</a>
+              <a href="/pages/central-secretariat-page" role="menuitem">CTST Store</a>
+              <a href="/pages/laxminagar-page" role="menuitem">Laxmi Nagar Store</a>
+              <a href="/pages/dwarka-page" role="menuitem">Dwarka Store</a>
+              <a href="/pages/karol-bagh-page" role="menuitem">Karol Bagh Store</a>
+              <span>Haryana</span>
+              <a href="/pages/faridabad-page" role="menuitem">Faridabad Store</a>
+              <a href="/pages/refurbished-iphone-gurgaon" role="menuitem">MG Road Store(Gurugram)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+  <!-- /header root -->
+
+  <!-- ══════════ MOBILE SLIDE-IN OVERLAY ══════════ -->
+  <div class="grest-overlay" id="grest-overlay" data-state="closed" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="grest-overlay-backdrop" id="grest-overlay-backdrop"></div>
+    <div class="grest-overlay-panel">
+
+      <div class="grest-overlay-close">
+        <button id="grest-overlay-close-btn" aria-label="Close menu">
+          <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="grest-overlay-nav" aria-label="Mobile navigation">
+        <a href="/collections/iphones">iPhones</a>
+        <a href="/collections/macbook">MacBook</a>
+        <a href="/collections/ipads">iPads</a>
+        <a href="https://grest.in/pages/contact-us" rel="noopener noreferrer">Contact Us</a>
+        <a href="/pages/about" rel="noopener noreferrer">About Us</a>
+        <a href="https://grest.in/blogs/news" rel="noopener noreferrer">Blogs</a>
+        <a href="https://grest.in/pages/franchisepage" rel="noopener noreferrer">Franchise<span class="grest-new-badge">New</span></a>
+       <!-- store locator dropdown -->
+          <div class="store-dropdown">
+            <button class="store-toggle" id="store-toggle-btn-mobile" aria-haspopup="true" aria-expanded="false">
+              Store Locator ▾
+            </button>
+            <div class="store-menu" id="store-menu-mobile" role="menu">
+              <span>Delhi</span>
+              <a href="/pages/refurbished-iphone-store-ina-delhi" role="menuitem">INA Store</a>
+              <a href="/pages/central-secretariat-page" role="menuitem">CTST Store</a>
+              <a href="/pages/laxminagar-page" role="menuitem">Laxmi Nagar Store</a>
+              <a href="/pages/dwarka-page" role="menuitem">Dwarka Store</a>
+              <a href="/pages/karol-bagh-page" role="menuitem">Karol Bagh Store</a>
+              <span>Haryana</span>
+              <a href="/pages/faridabad-page" role="menuitem">Faridabad Store</a>
+              <a href="/pages/refurbished-iphone-gurgaon" role="menuitem">MG Road Store(Gurugram)</a>
+            </div>
+          </div>
+      </nav>
+    </div>
+  </div>
+  <!-- /mobile overlay -->
+
+  <script>
+    (function () {
+
+      /* ─── Mobile overlay ─── */
+      var overlay   = document.getElementById('grest-overlay');
+      var backdrop  = document.getElementById('grest-overlay-backdrop');
+      var hamburger = document.getElementById('grest-hamburger-btn');
+      var closeBtn  = document.getElementById('grest-overlay-close-btn');
+
+      function openOverlay() {
+        overlay.setAttribute('data-state', 'open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeOverlay() {
+        overlay.setAttribute('data-state', 'closed');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      if (hamburger) hamburger.addEventListener('click', openOverlay);
+      if (closeBtn)  closeBtn.addEventListener('click', closeOverlay);
+      if (backdrop)  backdrop.addEventListener('click', closeOverlay);
+
+      /* close overlay on nav link tap */
+      var overlayLinks = document.querySelectorAll('.grest-overlay-nav a, .grest-overlay-footer a');
+      overlayLinks.forEach(function (l) { l.addEventListener('click', closeOverlay); });
+
+      /* ─── Mobile store locator dropdown (inside overlay) ─── */
+      var mobileStoreToggle = document.getElementById('store-toggle-btn-mobile');
+      var mobileStoreMenu   = document.getElementById('store-menu-mobile');
+
+      if (mobileStoreToggle && mobileStoreMenu) {
+        mobileStoreToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = mobileStoreMenu.classList.contains('is-open');
+          mobileStoreMenu.classList.toggle('is-open', !open);
+          mobileStoreToggle.setAttribute('aria-expanded', String(!open));
+        });
+      }
+
+      /* ─── Store locator dropdown ─── */
+      var storeToggle = document.getElementById('store-toggle-btn');
+      var storeMenu   = document.getElementById('store-menu');
+
+      function positionStoreMenu() {
+        var r = storeToggle.getBoundingClientRect();
+        storeMenu.style.top  = r.bottom + 6 + 'px';
+        storeMenu.style.left = Math.max(0, r.right - storeMenu.offsetWidth) + 'px';
+      }
+
+      if (storeToggle && storeMenu) {
+        storeToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = storeMenu.style.display === 'block';
+          storeMenu.style.display = open ? 'none' : 'block';
+          storeToggle.setAttribute('aria-expanded', String(!open));
+          if (!open) positionStoreMenu();
+        });
+
+        window.addEventListener('scroll', function () {
+          if (storeMenu.style.display === 'block') positionStoreMenu();
+        }, { passive: true });
+
+        document.querySelectorAll('#store-menu a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            storeMenu.style.display = 'none';
+            storeToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* close store menu on outside click */
+      document.addEventListener('click', function () {
+        if (storeMenu) {
+          storeMenu.style.display = 'none';
+          if (storeToggle) storeToggle.setAttribute('aria-expanded', 'false');
+        }
+        var locModal = document.getElementById('locationModal');
+        if (locModal) locModal.style.display = 'none';
+      });
+
+      /* ─── Location button ─── */
+      var locationBtn = document.getElementById('grest-location-btn');
+      if (locationBtn) {
+        locationBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (window.innerWidth <= 768) {
+            var modal   = document.getElementById('locationModal');
+            var statusEl = document.getElementById('location-status');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+            var saved = localStorage.getItem('grest_city');
+            if (statusEl) statusEl.textContent = saved || 'Getting location…';
+            if (modal.style.display === 'block') grestFetchLocation();
+          } else {
+            grestFetchLocation();
+          }
+        });
+      }
+
+      /* ─── DOMContentLoaded ─── */
+      document.addEventListener('DOMContentLoaded', function () {
+        var saved = localStorage.getItem('grest_city');
+        var el    = document.getElementById('user-location');
+        if (saved && el) {
+          el.textContent = saved;
+        } else if (window.innerWidth > 768) {
+          grestFetchLocation();
+        }
+      });
+
+    })();
+
+    /* ─── Location fetch (global, reused) ─── */
+    function grestFetchLocation() {
+      var headerEl = document.getElementById('user-location');
+      var statusEl = document.getElementById('location-status');
+
+      function applyCity(city) {
+        if (headerEl) headerEl.textContent = city;
+        if (statusEl) statusEl.textContent = city;
+        localStorage.setItem('grest_city', city);
+      }
+
+      function fallbackToIP() {
+        fetch('https://ipapi.co/json/')
+          .then(function (r) { return r.json(); })
+          .then(function (d) { applyCity(d.city || 'Your city'); })
+          .catch(function ()  { applyCity('Enable location'); });
+      }
+
+      if (!navigator.geolocation) { applyCity('Not supported'); return; }
+
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          var url = 'https://nominatim.openstreetmap.org/reverse?lat=' +
+                    pos.coords.latitude + '&lon=' + pos.coords.longitude + '&format=json';
+          fetch(url)
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              applyCity(d.address.city || d.address.town || d.address.village || d.address.state || 'Your city');
+            })
+            .catch(fallbackToIP);
+        },
+        fallbackToIP
+      );
+    }
+  </script>
+
+</div>
+
+{% schema %}
+{
+  "name": "GREST Header"
+}
+{% endschema %}

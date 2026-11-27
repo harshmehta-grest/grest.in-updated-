@@ -1,0 +1,147 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "instant_k8_dvkn_oo_mo5_nwnh7_VCTHBi": {
+      "type": "faq",
+      "name": "Faq",
+      "settings": {
+        "text_snmfivamKdu9PNEf": "<h3><strong>Frequently Asked Questions</strong></h3>",
+        "text_3JMoKFf8r60m8Y7I": "<h3><strong>FAQs</strong></h3>",
+        "text_Dg24WXH1bwcGTFBi": "<h3>Know about our seamless buying process, transparent buying policies, swift shipping, robust warranty coverage and more.</h3>",
+        "text_xi6iEvQz4Afm1DOr": "<h3><strong>Delivery</strong></h3>",
+        "text_aJCBlQMhkDckr6eq": "<h3><strong>Where is my order?</strong></h3>",
+        "text_8bgDRHoMf7Y8h5lE": "<p>After placing your order, you can easily track its status on Grest. We keep you informed through timely updates via Email/SMS. These updates cover everything from order confirmation and processing to shipping and delivery.</p>",
+        "text_CLOioFjTJj2abE0J": "<h3><strong>How can I track my order?</strong></h3>",
+        "text_9cmYzj3zYlYSFvOk": "<p>To track your order, simply visit Grest and check its status. We send you regular updates through Email/SMS, notifying you about order confirmation, processing, and shipping, and delivery. You can use the tracking number provided in your registered email/contact number to track your shipment on the courier company’s website.</p>",
+        "text_pX8W0F1wECh6ac5A": "<h3><strong>What courier services do you use?</strong></h3>",
+        "text_ueXdyGMy1uCMw23E": "<p>We partner with reliable courier services to ensure your orders are delivered safely and on time.</p>",
+        "text_HxnMwJbHEde04rsX": "<h3><strong>How long will it take to get my order?</strong></h3>",
+        "text_7Y2N7K7bpfeCUmB3": "<p>Typically, it takes 3 to 5 business days for your order to be delivered after dispatch. We’ll keep you informed with a tracking number via Email/SMS and provide courier/delivery partner details. If your order is not confirmed over the phone, it may be cancelled.</p>",
+        "text_BpgIfNMemTsrDenm": "<h3><strong>Do you ship all over India?</strong></h3>",
+        "text_sTz3DkvI7YFEkZQC": "<p>Yes, we ship all over India, making sure you can get your favorite products delivered no matter where you are.</p>",
+        "text_QbdznbAHIFd7iFpZ": "<h3><strong>Can I change the Shipping Address?</strong></h3>",
+        "text_m7sqGOITL3qRU2JA": "<p>You can request a change of address as long as your order hasn’t been handed over to our courier partner. If your order hasn’t reached the shipment stage, you can easily change your shipping address in the ‘My Account’ section on Grest’s website. For shipped orders, you can still update your Grest Address Book for future deliveries.</p>",
+        "text_J7uZBwZmAyLebF4I": "<h3><strong>What should I do if my product is delivered to the wrong address?</strong></h3>",
+        "text_0JXE1cn7zNUS51cc": "<p>If you find out that your package was delivered to the wrong address, contact us immediately at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. We’ll work with our courier partner to resolve the issue and keep you updated throughout the process. Your satisfaction is our priority.</p>",
+        "text_nYXY0nIDrcZigKL6": "<h3><strong>Why is my order delayed beyond the expected delivery date?</strong></h3>",
+        "text_aJ1BChi7tODYgJAz": "<p>Delays in order delivery can occur due to varioous factors, including your shipping address, courier services, and unfavorable weather conditions. To get real-time updates on your shipment, use the tracking number sent to your registered email or contact number and check the courier company’s website.</p>",
+        "text_xpv1AD0OSSjPyx6m": "<h3><strong>What should I do if there is no update in the shipment after the expected delivery date?</strong></h3>",
+        "text_FCCFDi829nM3ia0T": "<p>If there’s no update in the shipment status, we recommend waiting for an additional 48 hours. Sometimes, delays can be temporary and may resolve within this timeframe. If the issue persists, or if you have concerns about your order, feel free to reach out to our customer support team for assistance. We are here to help and ensure your satisfaction with your order.</p>",
+        "text_sMhDadRZNXGrjNxb": "<h3><strong>Can I schedule the delivery based on my availability?</strong></h3>",
+        "text_8dOKM3LMTIRE4Gt1": "<p>To schedule the day of delivery: If your order has not yet been shipped, we can arrange the shipment to align with your preferred date. To schedule the time of delivery: If your order has already been dispatched, you can track its status on the courier partner’s website and coordinate with them directly to see a convenient delivery time.</p>",
+        "text_ohcyqaD9ZEE4AwYL": "<h3><strong>2. Buying a refurbished phone</strong></h3>",
+        "text_85XG3HBqMeGkrmDp": "<h3><strong>What phones do you sell?</strong></h3>",
+        "text_3j38M0m1ooeaa7OI": "<p>Currently, we exclusively offer premium certified refurbished iPhones. Our selection spans from iPhone X and SE to the latest models like iPhone 15 and 15 Pro Max.</p>",
+        "text_RcijH03p7DuurncO": "<h3><strong>What comes in the box?</strong></h3>",
+        "text_MVE9g5UqD2pWI56R": "<p>Our refurbished iPhones come with everything you’d expect from a new phone and more. In the box, you’ll find a charging cable, a charger, a warranty card, and an invoice.</p>",
+        "text_iJT90owHK5gn4XQr": "<h3><strong>Do you offer a warranty?</strong></h3>",
+        "text_07XLeaCwAfGtzC9J": "<p>Absolutely, Every phone you purchase from us comes with up to 12 months warranty*. The warranty period begins from the date of the invoice.</p>",
+        "text_8EAN4S3CYrj5Fe76": "<h3><strong>What payment options are available?</strong></h3>",
+        "text_C92GT7ZQp8PaG1tO": "<p>We offer various payment methods to cater to your convenience:</p><ul><li><p>Credit/Debit card </p></li><li><p>UPI/Wallet </p></li><li><p>Net Banking</p></li></ul>",
+        "text_Yv6t7ntrB7P1ZlpX": "<h3><strong>3. Returns and warranty</strong></h3>",
+        "text_ajTsrIn6jJHkDoXG": "<h3><strong>Do your phones come with a warranty?</strong></h3>",
+        "text_c2pUKAG7pziDsGiv": "<p>Certainly. Every phone we sell is backed by up to 12 months warranty*.</p>",
+        "text_hLdcnkk0O6jzzAUn": "<h3><strong>What the warranty covers?</strong></h3>",
+        "text_TUMg6h037RDiiQKh": "<p>The warranty covers technical defects and faults caused by parts or materials.</p>",
+        "text_JB8hEsIbyu7HI0Ei": "<h3><strong>What it doesn’t cover?</strong></h3>",
+        "text_x0WN2s0AHddUamkt": "<p>However, the warranty does not cover accidental damage, cracked screens or cases, liquid damage, software defects, or the replacement of any parts.</p>",
+        "text_MJZfQCrCYZz33trQ": "<h3><strong>How do I make a claim?</strong></h3>",
+        "text_jC50y5tL21m266c8": "<p>If your phone is not functioning as expected, reach out to us for support. You can email us at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\">care@grest.in</a> or call us at +91 9818 925 900. We’re here to assist you.</p>",
+        "text_eHO7ieOC4NglGm56": "<h3><strong>How do I return my order?</strong></h3>",
+        "text_YdbTAEf61ts2Mrta": "<p>Returning your phone is a straightforward process. If you’re dissatisfied with your phone or wish to return it, simply send it back within 7 days of the delivery date. Ensure you return the entire package within this 7-day window. Just place everything back in the box and send it back to us.</p>",
+        "text_oiGvnqfBwDf4Mznu": "<h3><strong>What&apos;s your return policy?</strong></h3>",
+        "text_DLzu0LNKmKTynly4": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you’re not entirely satisfied, feel free to return it. You can find all the details about our return policy links in Return and Return policy. Your satisfaction is our priority.</p>",
+        "text_0cNR9umksrY9HnfI": "<h3><strong>What should I do if my product is delivered to the wrong address?</strong></h3>",
+        "text_jhMKweQ67aHkEpU1": "<p>If you find out that your package was delivered to the wrong address, contact us immediately at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. We’ll work with our courier partner to resolve the issue and keep you updated throughout the process. Your satisfaction is our priority.</p>",
+        "text_IiJ3zFDwlznFyCYF": "<h3><strong>Why is my order delayed beyond the expected delivery date?</strong></h3>",
+        "text_uNUswv7l2n3f2HRW": "<p>Delays in order delivery can occur due to varioous factors, including your shipping address, courier services, and unfavorable weather conditions. To get real-time updates on your shipment, use the tracking number sent to your registered email or contact number and check the courier company’s website.</p>",
+        "text_0CQAtv8WID8NA7ZQ": "<h3><strong>What should I do if there is no update in the shipment after the expected delivery date?</strong></h3>",
+        "text_OeuaHBWmc2d1ZSuQ": "<p>If there’s no update in the shipment status, we recommend waiting for an additional 48 hours. Sometimes, delays can be temporary and may resolve within this timeframe. If the issue persists, or if you have concerns about your order, feel free to reach out to our customer support team for assistance. We are here to help and ensure your satisfaction with your order.</p>",
+        "text_ptEzBGPNvAFkyuRs": "<h3><strong>Can I schedule the delivery based on my availability?</strong></h3>",
+        "text_cEbUvkohKoNC0kNR": "<p>To schedule the day of delivery: If your order has not yet been shipped, we can arrange the shipment to align with your preferred date. To schedule the time of delivery: If your order has already been dispatched, you can track its status on the courier partner’s website and coordinate with them directly to see a convenient delivery time.</p>",
+        "text_kCZgNqjFDgnNWF5m": "<h3><strong>4. Orders</strong></h3>",
+        "text_dZEYfLVtyW0EXlhP": "<h3><strong>Is Cash on Delivery (COD) available as a payment option?</strong></h3>",
+        "text_16X1bCZ8585MU5RV": "<p>Partial COD is available.</p>",
+        "text_fAQ7Ykq6SqwZpHae": "<h3><strong>Can I modify the quantity of my prepaid order?</strong></h3>",
+        "text_zvP3LQ0y78wmXxFt": "<p>If you wish to adjust the quantity of a prepaid order, please contact us at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. Important Note: For prepaid orders, the refunded amount will be processed withing 10woring days in accordance with our policy, Please note that cancellation requests cannot be accommodated for prepaid orders.</p>",
+        "text_qs8H3Xiy1k8Bil2U": "<h3><strong>How can I cancel my order?</strong></h3>",
+        "text_J9w5jmYP5eSvTYx4": "<p>You can cancel your order as long as it hs not been shipped. To initiate the cancellation process, please log in to your Grest account and follow these steps:</p><p><strong>Sign-In > My Account > Order History > Cancellation Request.</strong></p>",
+        "text_Qrx3bVvOuVVzTo9U": "<h3><strong>How do I make a claim?</strong></h3>",
+        "text_jVtHrCKCWd09OMLj": "<p>If your phone is not functioning as expected, reach out to us for support. You can email us at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\">care@grest.in</a> or call us at +91 9818 925 900. We’re here to assist you.</p>",
+        "text_6Gvj7OjEhgB9e5JV": "<h3><strong>How do I return my order?</strong></h3>",
+        "text_lWbEozqJV96kc6EE": "<p>Returning your phone is a straightforward process. If you’re dissatisfied with your phone or wish to return it, simply send it back within 7 days of the delivery date. Ensure you return the entire package within this 7-day window. Just place everything back in the box and send it back to us.</p>",
+        "text_gb0MIDBEyQs7IeiX": "<h3><strong>What&apos;s your return policy?</strong></h3>",
+        "text_v4SLdu5OsnvHgMjH": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you’re not entirely satisfied, feel free to return it. You can find all the details about our return policy links in Return and Return policy. Your satisfaction is our priority.</p>",
+        "text_QtcXIR7bTm43sS7o": "<h3><strong>What should I do if my product is delivered to the wrong address?</strong></h3>",
+        "text_iokdrzVSX5kaQs7d": "<p>If you find out that your package was delivered to the wrong address, contact us immediately at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. We’ll work with our courier partner to resolve the issue and keep you updated throughout the process. Your satisfaction is our priority.</p>",
+        "text_xgrAsjx3h5A6bZ5N": "<h3><strong>Why is my order delayed beyond the expected delivery date?</strong></h3>",
+        "text_azqNntb3xk1xmlJd": "<p>Delays in order delivery can occur due to varioous factors, including your shipping address, courier services, and unfavorable weather conditions. To get real-time updates on your shipment, use the tracking number sent to your registered email or contact number and check the courier company’s website.</p>",
+        "text_FVUtzDCusp3KELGw": "<h3><strong>What should I do if there is no update in the shipment after the expected delivery date?</strong></h3>",
+        "text_NR3L0rZQ9b1oxZHk": "<p>If there’s no update in the shipment status, we recommend waiting for an additional 48 hours. Sometimes, delays can be temporary and may resolve within this timeframe. If the issue persists, or if you have concerns about your order, feel free to reach out to our customer support team for assistance. We are here to help and ensure your satisfaction with your order.</p>",
+        "text_ELdutDlWyNH8HxqU": "<h3><strong>Can I schedule the delivery based on my availability?</strong></h3>",
+        "text_k3HvzXC9KYG9Q9hY": "<p>To schedule the day of delivery: If your order has not yet been shipped, we can arrange the shipment to align with your preferred date. To schedule the time of delivery: If your order has already been dispatched, you can track its status on the courier partner’s website and coordinate with them directly to see a convenient delivery time.</p>",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "instant_k8_dvkn_oo_mo5_nwnh7_VCTHBi"
+  ]
+}

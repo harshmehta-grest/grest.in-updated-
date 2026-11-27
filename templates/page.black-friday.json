@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "republic_main_bf": {
+      "type": "republic-main",
+      "name": "Main Banner – Black Friday",
+      "settings": {
+        "image": "shopify://shop_images/Banner_1.png",
+        "image_mobile": "shopify://shop_images/Mobile_banner_1_a927700f-deab-43fb-94f0-eba91eb0b2cb.png",
+        "heading": "",
+        "text": "",
+        "button_label": "",
+        "button_link": "shopify://collections/certified-refurbished-iphones",
+        "banner_link": "shopify://collections/certified-refurbished-iphones"
+      }
+    },
+    "republic_timer_bf": {
+      "type": "republic-timer",
+      "custom_css": [
+        ".coming-soon-bg-img,.heart1,.heart2,.flow1,.countdown-corner-img{display:none!important}",
+        ".coming-soon-section{background:#091739!important}",
+        ".coming-soon-title{color:#fff!important;-webkit-text-fill-color:#fff!important}",
+        ".celebrate{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}"
+      ],
+      "name": "Black Friday Countdown",
+      "settings": {
+        "bg_image": "shopify://shop_images/ebf7b9209294b3f1a48e50ef159886c5df3de99a.png",
+        "emi_pill_image": "shopify://shop_images/Group_1296720399_1.png",
+        "green_bar_image": "shopify://shop_images/Group_1296720401_1.png",
+        "title": "Valid Till",
+        "launch_date": "2026-11-30 23:59",
+        "celebrate_text": "This Black Friday, Upgrade Smarter With Grest",
+        "show_gifts": true
+      }
+    },
+    "christmas_tabs_bf": {
+      "type": "christmas-tabs",
+      "blocks": {
+        "tab_iphone": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "iPhone",
+            "tab_icon": "shopify://shop_images/b2eeea66c4ea9186d11c76c1a5a93c9fe5b89180.png",
+            "collection": "certified-refurbished-iphones",
+            "heading": "iPhones",
+            "view_more_link": "shopify://collections/certified-refurbished-iphones"
+          }
+        },
+        "tab_macbook": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Macbook",
+            "tab_icon": "shopify://shop_images/676d41e6140a62815ce74651c5b62d0ef4895d1d.png",
+            "collection": "macbook",
+            "heading": "Macbook",
+            "view_more_link": "shopify://collections/macbook"
+          }
+        },
+        "tab_ipad": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "iPads",
+            "tab_icon": "shopify://shop_images/c86c4c662579ccbb428001f13f636013434197c1.png",
+            "collection": "certified-refurbished-ipads",
+            "heading": "iPads",
+            "view_more_link": "shopify://collections/certified-refurbished-ipads"
+          }
+        }
+      },
+      "block_order": [
+        "tab_iphone",
+        "tab_macbook",
+        "tab_ipad"
+      ],
+      "custom_css": [],
+      "name": "Apple Tabs Products",
+      "settings": {
+        "section_bg": "shopify://shop_images/Rectangle_42502.png",
+        "card_bg": "shopify://shop_images/4243e32a50bac9b9f945ecb9e9f2e4de995cff6f.jpg",
+        "products_limit": 8,
+        "view_more_text": "View More",
+        "festive_decorations": false,
+        "show_gifts": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "republic_main_bf",
+    "republic_timer_bf",
+    "christmas_tabs_bf"
+  ]
+}

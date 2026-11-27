@@ -1,0 +1,48 @@
+{% assign btn_title = "Secure checkout" %}
+{% if title != blank %}
+    {% assign btn_title = title %}
+{% endif %}
+    
+<!-- Breeze Button -->
+<div class="breezeButtonContainerClass dj_{{ custom_class }}" id="bzCheckoutId"
+  style="margin-bottom: 10px; margin-top: 7px;">
+  <breeze-button
+    buttonradius="14px"
+    buttoncolor="#2e2f81"
+    checkouttext="{{ btn_title }}"
+    buynowtext="{{ btn_title }}"
+    buttonfontsize="18.7px"
+    fontfamily="Poppins,sans-serif"
+    buttonminheight="52px"
+    buttonminwidth="192px"
+    buttontextcolor="#ffffff"
+    buttonhovercolor="#EC2752"
+    buttonpadding="10px 15px 10px 15px"
+    showlogo="false"
+    logocolor="#ffffff"
+    logohovercolor="#ffffff"
+    enablega="false"
+    gaversion=""
+    ga4measurementid=""
+    emittrackerevents="false"
+    enableexternaltrackers="false"
+    selectedproductvariantdata="{{ product.selected_or_first_available_variant | json | base64_encode }}"
+    productdata="{{ product | json | base64_encode }}"
+    enablefbp="false">
+  </breeze-button>
+</div>
+<!-- End of Breeze Button -->
+<style>
+  .breeze-button{padding:5px 10px;}  
+  .breeze-button
+  {
+    flex-direction: var(--breeze-button-flex-direction);
+    width: 100%;
+    min-height: var(--minimum-touch-target) 44px;
+    background: #2e2f81 !important;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    min-width: 191px;
+  }
+</style>

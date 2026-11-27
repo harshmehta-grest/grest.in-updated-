@@ -1,0 +1,558 @@
+<section class="planet-section-{{ section.id }}">
+  <div class="planet-slider" id="planetSlider-{{ section.id }}">
+    {% for block in section.blocks %}
+      <div class="planet-slide {% if forloop.first %}active{% endif %}">
+        {% if block.type == 'panel_one' %}
+          <!-- PANEL 1 : TREE + 3 CARDS -->
+          <div class="planet-grid-one">
+            <div class="planet-left">
+              {% if block.settings.tree_image %}
+                <img src="{{ block.settings.tree_image | image_url: width: 900 }}" alt="">
+              {% endif %}
+              <div class="planet-main-text">
+                {{ block.settings.main_heading }}
+                {{ block.settings.main_subheading }}
+              </div>
+            </div>
+
+            <div class="planet-right-cards">
+              <div class="stat-card">
+                {{ block.settings.card_heading_1 }}
+                {{ block.settings.card_text_1 }}
+                <br>
+                {{ block.settings.card_subtext_1 }}
+                {% if block.settings.card_icon_1 %}
+                  <img src="{{ block.settings.card_icon_1 | image_url: width: 900 }}" alt="">
+                {% endif %}
+              </div>
+
+              <div class="stat-card">
+                {{ block.settings.card_heading_2 }}
+                {{ block.settings.card_text_2 }}
+                <br>
+                {{ block.settings.card_subtext_2 }}
+                {% if block.settings.card_icon_2 %}
+                  <img src="{{ block.settings.card_icon_2 | image_url: width: 900 }}" alt="">
+                {% endif %}
+              </div>
+
+              <div class="stat-card">
+                {{ block.settings.card_heading_3 }}
+                {{ block.settings.card_text_3 }}
+                <br>
+                {{ block.settings.card_subtext_3 }}
+                {% if block.settings.card_icon_3 %}
+                  <img src="{{ block.settings.card_icon_3 | image_url: width: 900 }}" alt="">
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.type == 'panel_two' %}
+          <!-- PANEL 2 : POWER PANEL -->
+          <div class="planet-grid-two">
+            <div class="planet-content-left">
+              {{ block.settings.heading }}
+              {{ block.settings.description }}
+
+              {% if block.settings.button_label != blank %}
+                <a href="{{ block.settings.button_link }}" class="planet-btn">
+                  {{ block.settings.button_label }}
+                </a>
+              {% endif %}
+            </div>
+
+            <div class="planet-content-right">
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | image_url: width: 900 }}" alt="">
+              {% endif %}
+              <div class="image-text">
+                {{ block.settings.image_text }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+      .planet-section-{{ section.id }} {
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* ================= SLIDER ================= */
+
+      .planet-slider {
+        position: relative;
+      }
+
+      .planet-slide {
+        display: none;
+        height:25rem;
+      }
+
+      .planet-slide.active {
+        display: block;
+        animation: fadePlanet 0.8s ease;
+      }
+
+      @keyframes fadePlanet {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      /* ================= PANEL 1 ================= */
+
+      .planet-grid-one {
+        display: grid;
+        grid-template-columns: 40% 60%;
+        gap: 0;
+        align-items: center;
+        padding: 30px 80px;
+        background: url("https://cdn.shopify.com/s/files/1/0639/4576/9191/files/abstract-131-background-wallpaper_1_1.png?v=1772708066");
+        background-size: cover;
+        background-position: center;
+        min-height: 500px;
+      }
+
+      .planet-left {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .planet-left img {
+          max-width: 400px;
+          width: 100%;
+          height: auto;
+          display: block;
+          top:-15rem;
+          position: absolute;
+          left:-1rem;
+      }
+
+      .planet-main-text {
+        position: absolute;
+        right:4rem;
+        bottom:-8rem;
+        text-align: left;
+        max-width: fit-content;
+      }
+    .planet-main-text p:first-of-type{
+      color: #000000;
+    }
+      .planet-main-text h2,
+      .planet-main-text p {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.2;
+        color:rgb(40, 43, 35);
+        margin: 0 0 0 0 !important;
+      }
+
+      .planet-main-text p:last-child {
+        margin: 0;
+      }
+
+      .planet-right-cards {
+        display: flex;
+        gap: 2rem;
+        padding-left: 40px;
+        margin-top:-6rem;
+        align-items:center;
+      }
+
+      .stat-card {
+        background: #ffffff;
+        padding: 28px 24px 32px;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        flex: 1;
+        width: fit-content;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .stat-card h3,
+      .stat-card h2 {
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #3F5440;
+        margin: 0 0 12px 0;
+      }
+
+
+      .stat-card h4,
+      .stat-card p:first-of-type {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.4;
+        color:#3F5440;
+        margin: 0 0 16px 0;
+      }
+
+      .stat-card p {
+        font-size: 16px;
+        font-weight: 400;
+        text-align:left;
+        line-height: 1.5;
+        color: #3F5440;
+        margin: 0;
+      }
+      .stat-card img{
+        width: auto;
+        height:4rem;
+        margin-left:6rem;
+      }
+
+      /* ================= PANEL 2 ================= */
+
+      .planet-grid-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        padding: 20px 80px 20px 80px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #E0DFCB 100%);
+        background-size: cover;
+        background-position: center;
+        min-height: 400px;
+      }
+      .planet-content-left{
+         display: flex;
+        align-content: flex-start;
+        justify-content: space-between;
+        flex-direction: column;
+        flex-wrap: wrap;
+      }
+      .planet-content-left p:first-of-type {
+        font-size:56px;
+        color:#415642;
+         margin:0 !important;
+      }
+      .planet-content-left p {
+        font-size:18px;
+        color:#415642;
+         margin:0 !important;
+      }
+      .planet-content-right{
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      height: 400px;
+      }
+      .planet-content-right img {
+        width: auto;
+        height:100%;
+        padding-bottom:4rem;
+        border-radius: 28px;
+      }
+      .image-text{
+      position: absolute;
+      top: 14rem;
+      right: 5rem;
+      color: white;
+      width: fit-content;
+      height: fit-content;
+      font-size: 24px;
+      font-weight: 700;
+      line-height:1.0;
+      }
+       .image-text p{
+      margin: 0 !important;
+      }
+      .image-text p:last-of-type{
+      margin: 0 !important;
+      }
+      .image-text p strong{
+          font-size: 34px;
+      }
+      .planet-btn {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 14px 30px;
+        background: #2f4f36;
+        color: #fff;
+        border-radius: 40px;
+        text-decoration: none;
+        width:fit-content;
+      }
+      .planet-btn:hover {
+        background:rgb(0, 0, 0);
+        color: white !important;
+      }
+
+      /* ================= RESPONSIVE — tablet ================= */
+
+      @media (max-width: 992px) {
+
+        /* PANEL 1 */
+        .planet-grid-one {
+          grid-template-columns: 1fr;
+          padding: 24px 16px 32px;
+          min-height: 360px;
+          height: auto;
+          box-sizing: border-box;
+        }
+
+        .planet-slide {
+          height: auto;
+        }
+
+        .planet-left {
+          display: none;
+        }
+
+        .planet-right-cards {
+          flex-direction: row;
+          flex-wrap: nowrap;
+          padding-left: 0;
+          margin-top: 0;
+          gap: 12px;
+          align-items: stretch;
+        }
+
+        .stat-card {
+          flex: 1 1 0;
+          min-width: 0;
+          padding: 14px 12px 16px;
+          border-radius: 14px;
+          height: auto;
+          box-sizing: border-box;
+        }
+
+        .stat-card h3,
+        .stat-card h2 {
+          font-size: 13px;
+          margin: 0 0 6px 0;
+        }
+
+        .stat-card h4,
+        .stat-card p:first-of-type {
+          font-size: 13px;
+          margin: 0 0 8px 0;
+        }
+
+        .stat-card p {
+          font-size: 11px;
+          text-align: justify;
+        }
+
+        .stat-card img {
+          height: 1.8rem;
+          margin-left: auto;
+          display: block;
+        }
+
+        /* PANEL 2 */
+        .planet-grid-two {
+          grid-template-columns: 1fr;
+          padding: 24px 16px;
+          min-height: 360px;
+          height: auto;
+          box-sizing: border-box;
+          gap: 16px;
+        }
+
+        .planet-content-right {
+          display: none;
+        }
+
+        .planet-content-left p:first-of-type {
+          font-size: 32px;
+        }
+
+        .planet-content-left p {
+          font-size: 15px;
+        }
+
+        .planet-btn {
+          padding: 10px 22px;
+          font-size: 14px;
+        }
+      }
+
+      /* ================= RESPONSIVE — mobile ================= */
+
+      @media (max-width: 640px) {
+
+        .planet-grid-one {
+          padding: 16px 12px 20px;
+          height: auto;
+          min-height: 300px;
+          box-sizing: border-box;
+        }
+
+        .planet-right-cards {
+          flex-direction: row;
+          flex-wrap: nowrap;
+          overflow: visible;
+          gap: 8px;
+          align-items: stretch;
+        }
+
+        .stat-card {
+          flex: 1 1 0;
+          min-width: 0;
+          padding: 10px 8px 12px;
+          border-radius: 12px;
+          height: auto;
+          box-sizing: border-box;
+        }
+
+        .stat-card h3,
+        .stat-card h2 {
+          font-size: 11px;
+          margin: 0 0 4px 0;
+        }
+
+        .stat-card h4,
+        .stat-card p:first-of-type {
+          font-size: 11px;
+          margin: 0 0 6px 0;
+        }
+
+        .stat-card p {
+          font-size: 10px;
+          text-align: left;
+        }
+
+        .stat-card img {
+          height: 1.6rem;
+          margin-left: auto;
+        }
+
+        /* PANEL 2 */
+        .planet-grid-two {
+          padding: 16px 12px 20px!important ;
+          height: auto;
+          min-height: 300px;
+          box-sizing: border-box;
+          gap: 10px;
+        }
+
+        .planet-content-left p:first-of-type {
+          font-size: 26px;
+        }
+
+        .planet-content-left p {
+          font-size: 13px;
+          line-height: 1.5;
+        }
+
+        .planet-btn {
+          margin-top: 12px;
+          padding: 8px 18px;
+          font-size: 13px;
+        }
+      }
+
+        /* PANEL 2 */
+        .planet-grid-two {
+          padding: 20px 0px 20px 80px;
+          gap: 12px;
+        }
+
+        .planet-content-left p:first-of-type {
+          font-size: 40px;
+        }
+
+        .planet-content-left p {
+          font-size: 20px;
+          line-height: 1.5;
+        }
+
+        .planet-btn {
+          margin-top: 16px;
+          padding: 10px 20px;
+          font-size: 14px;
+        }
+      }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const slider = document.getElementById('planetSlider-{{ section.id }}');
+    const slides = slider.querySelectorAll('.planet-slide');
+
+    let current = 0;
+    let interval;
+
+    if (slides.length < 2) return;
+
+    function startSlider() {
+      interval = setInterval(function () {
+        slides[current].classList.remove('active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('active');
+      }, 5000);
+    }
+
+    function stopSlider() {
+      clearInterval(interval);
+    }
+
+    startSlider();
+
+    slider.addEventListener('mouseenter', stopSlider);
+    slider.addEventListener('mouseleave', startSlider);
+  });
+</script>
+{% schema %}
+{
+  "name": "Planet Two Panel Fade",
+  "tag": "section",
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "type": "panel_one",
+      "name": "Panel 1 - Tree + 3 Cards",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "tree_image", "label": "Tree Image" },
+        { "type": "richtext", "id": "main_heading", "label": "Main Heading" },
+        { "type": "richtext", "id": "main_subheading", "label": "Subheading" },
+
+        { "type": "richtext", "id": "card_heading_1", "label": "Card 1 Heading" },
+        { "type": "richtext", "id": "card_text_1", "label": "Card 1 Text" },
+        { "type": "richtext", "id": "card_subtext_1", "label": "Card 1 Subtext" },
+        { "type": "image_picker", "id": "card_icon_1", "label": "Card 1 Icon" },
+
+        { "type": "richtext", "id": "card_heading_2", "label": "Card 2 Heading" },
+        { "type": "richtext", "id": "card_text_2", "label": "Card 2 Text" },
+        { "type": "richtext", "id": "card_subtext_2", "label": "Card 2 Subtext" },
+        { "type": "image_picker", "id": "card_icon_2", "label": "Card 2 Icon" },
+
+        { "type": "richtext", "id": "card_heading_3", "label": "Card 3 Heading" },
+        { "type": "richtext", "id": "card_text_3", "label": "Card 3 Text" },
+        { "type": "richtext", "id": "card_subtext_3", "label": "Card 3 Subtext" },
+        { "type": "image_picker", "id": "card_icon_3", "label": "Card 3 Icon" }
+      ]
+    },
+
+    {
+      "type": "panel_two",
+      "name": "Panel 2 - Power Layout",
+      "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "description", "label": "Description" },
+        { "type": "text", "id": "button_label", "label": "Button Label" },
+        { "type": "url", "id": "button_link", "label": "Button Link" },
+        { "type": "image_picker", "id": "image", "label": "Right Image" },
+        { "type": "richtext", "id": "image_text", "label": "Image Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Planet Two Panel Fade" }]
+}
+{% endschema %}

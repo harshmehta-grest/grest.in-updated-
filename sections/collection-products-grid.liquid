@@ -1,0 +1,296 @@
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+.clp { background: #fff; display: flex; flex-direction: column; align-items: center; }
+.clp *, .clp *::before, .clp *::after { box-sizing: border-box; margin: 0; }
+
+.clp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  width: 1200px;
+  max-width: 100%;
+  padding: 0;
+}
+
+.clp-card {
+  align-items: center;
+  background: #f3f4f6;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 12px 11px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.clp-card__img {
+  height: 100px;
+  max-width: 100px;
+  width: auto;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.clp-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.clp-card__body {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  flex: 1;
+  justify-content: space-between;
+  gap: 6px;
+  position: relative;
+  min-height: 0;
+}
+
+.clp-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.clp-card__title {
+  color: #000;
+  font-family: Ubuntu, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.clp-card__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clp-card__compare {
+  color: rgba(0, 0, 0, 0.5);
+  text-decoration: line-through;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.clp-card__price {
+  color: #000;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.clp-card__actions {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clp-buy-btn {
+  align-items: flex-end;
+  background: #000;
+  border-radius: 99px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 4px 15px;
+  color: #fff;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 125ms ease-in-out, color 125ms ease-in-out;
+}
+
+.clp-buy-btn:hover { background: #f9fafb; color: #000; }
+
+.clp-load-more-wrap {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.clp-load-more {
+  align-items: center;
+  background: #000;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px 16px;
+  transition: background 0.2s ease;
+}
+
+.clp-load-more:hover { background: #333; }
+.clp-load-more:disabled { opacity: 0.6; cursor: default; }
+.clp-load-more__icon { height: 18px; width: 18px; flex-shrink: 0; }
+
+@media (max-width: 768px) {
+  .clp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 575px) {
+  .clp-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+}
+</style>
+
+<div class="clp" id="clp-{{ section.id }}">
+
+  {%- liquid
+    assign preload = true
+    if section.location == 'footer'
+      assign preload = false
+    elsif section.location == 'template' and section.index > 2
+      assign preload = false
+    endif
+  -%}
+
+  <div class="clp-grid" id="clp-grid-{{ section.id }}">
+    {%- paginate collection.products by 12 -%}
+      {%- for product in collection.products -%}
+        {%- liquid
+          assign product_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image
+          assign compare_at_price = product.selected_or_first_available_variant.compare_at_price
+          assign variant_price = product.selected_or_first_available_variant.price
+          if product.selected_or_first_available_variant.selected_selling_plan_allocation
+            assign compare_at_price = product.selected_or_first_available_variant.selected_selling_plan_allocation.compare_at_price
+            assign variant_price = product.selected_or_first_available_variant.selected_selling_plan_allocation.price
+          endif
+        -%}
+        <a class="clp-card" href="{{ product.url }}?variant={{ product.selected_or_first_available_variant.id }}">
+          <div class="clp-card__img">
+            <img
+              alt="{{ product_image.alt | escape }}"
+              src="{{ product_image | image_url: width: 320 }}"
+              width="{{ product_image.width }}"
+              height="{{ product_image.height }}"
+              srcset="{{ product_image | image_url: width: 320 }} 320w"
+              sizes="(max-width: 320px) 100vw, 320px"
+              loading="{% if forloop.first and preload %}eager{% else %}lazy{% endif %}"
+              decoding="async"
+              {% if forloop.first and preload %}fetchpriority="high"{% endif %}
+            >
+          </div>
+          <div class="clp-card__body">
+            <div class="clp-card__info">
+              <p class="clp-card__title">{{ product.title }}</p>
+              <div class="clp-card__prices">
+                {%- if compare_at_price > variant_price -%}
+                  <span class="clp-card__compare">{{ compare_at_price | money }}</span>
+                {%- endif -%}
+                <p class="clp-card__price">{{ variant_price | money }}</p>
+              </div>
+            </div>
+            <div class="clp-card__actions">
+              <span class="clp-buy-btn">Buy</span>
+            </div>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- endpaginate -%}
+  </div>
+
+  {%- if collection.products_count > 12 -%}
+  <div class="clp-load-more-wrap" id="clp-lm-wrap-{{ section.id }}">
+    <button
+      class="clp-load-more"
+      id="clp-load-more-{{ section.id }}"
+      data-collection="{{ collection.handle }}"
+      data-total="{{ collection.products_count }}"
+    >
+      <svg class="clp-load-more__icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256">
+        <path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/>
+      </svg>
+      Load More
+    </button>
+  </div>
+  {%- endif -%}
+
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('clp-load-more-{{ section.id }}');
+  if (!btn) return;
+
+  var grid = document.getElementById('clp-grid-{{ section.id }}');
+  var wrap = document.getElementById('clp-lm-wrap-{{ section.id }}');
+  var handle  = btn.dataset.collection;
+  var total   = parseInt(btn.dataset.total, 10);
+  var page    = 1;
+  var perPage = 12;
+
+  function fmt(cents) {
+    return '&#8377;' + Math.round(cents / 100).toLocaleString('en-IN');
+  }
+
+  function cardHtml(p) {
+    var v   = p.variants.find(function (v) { return v.available; }) || p.variants[0];
+    var cmp = v.compare_at_price ? parseInt(v.compare_at_price, 10) : 0;
+    var pr  = parseInt(v.price, 10);
+    var img = p.images && p.images[0] ? p.images[0].src : '';
+    var compareHtml = cmp > pr ? '<span class="clp-card__compare">' + fmt(cmp) + '</span>' : '';
+    return '<a class="clp-card" href="/products/' + p.handle + '?variant=' + v.id + '">' +
+      '<div class="clp-card__img">' +
+        (img ? '<img src="' + img + '" alt="' + p.title.replace(/"/g, '&quot;') + '" loading="lazy">' : '') +
+      '</div>' +
+      '<div class="clp-card__body">' +
+        '<div class="clp-card__info">' +
+          '<p class="clp-card__title">' + p.title + '</p>' +
+          '<div class="clp-card__prices">' + compareHtml + '<p class="clp-card__price">' + fmt(pr) + '</p></div>' +
+        '</div>' +
+        '<div class="clp-card__actions"><span class="clp-buy-btn">Buy</span></div>' +
+      '</div>' +
+    '</a>';
+  }
+
+  btn.addEventListener('click', function () {
+    page += 1;
+    btn.disabled = true;
+
+    fetch('/collections/' + encodeURIComponent(handle) + '/products.json?limit=' + perPage + '&page=' + page)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        (data.products || []).forEach(function (p) {
+          grid.insertAdjacentHTML('beforeend', cardHtml(p));
+        });
+        if (page * perPage >= total) wrap.style.display = 'none';
+        btn.disabled = false;
+      })
+      .catch(function () { btn.disabled = false; });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Collection Products Grid",
+  "settings": []
+}
+{% endschema %}

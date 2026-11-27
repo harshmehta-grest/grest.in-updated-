@@ -1,0 +1,153 @@
+{% comment %}
+  Custom Two-Column Blog Grid Section
+  Matches layout shown in user image (image on top, text below)
+{% endcomment %}
+
+<section class="custom-blog-grid-featured">
+  <div class="container">
+    {% assign blog_handle = section.settings.blog | default: 'news' %}
+    {% assign posts = blogs[blog_handle].articles  | slice: 1, 2  %}
+
+    <div class="blog-grid">
+      {% for article in posts %}
+        <div class="blog-card">
+          {% if article.image %}
+            <div class="blog-card-image">
+              <a href="{{ article.url }}">
+                <img src="{{ article.image | img_url: '900x' }}" alt="{{ article.title }}">
+              </a>
+            </div>
+          {% endif %}
+
+          <div class="blog-card-content">
+            <h2 class="blog-card-title">
+              <a href="{{ article.url }}">{{ article.title }}</a>
+            </h2>
+            <p class="blog-card-date">{{ article.published_at | date: "%B %d, %Y" }}</p>
+
+            {% if article.excerpt != blank %}
+              <p class="blog-card-excerpt">{{ article.excerpt | strip_html | truncate: 220 }}</p>
+            {% else %}
+              <p class="blog-card-excerpt">{{ article.content | strip_html | truncate: 220 }}</p>
+            {% endif %}
+
+            <a href="{{ article.url }}" class="blog-card-readmore">Read more...</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.custom-blog-grid-featured {
+  padding: 50px 5%;
+  background: #fff;
+}
+.custom-blog-grid-featured .container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+  gap: 40px;
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 27px;
+}
+.blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.blog-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-card-content {
+  padding: 25px 20px 30px;
+}
+
+.blog-card-title a {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.blog-card-title a:hover {
+  color: #d60000;
+}
+
+.blog-card-date {
+  font-size: 0.95rem;
+  color: #777;
+  margin: 10px 0 15px;
+}
+
+.blog-card-excerpt {
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.blog-card-readmore {
+  color: #d60000;
+  font-weight: 600;
+  text-decoration: none;
+}
+.blog-card-readmore:hover {
+  text-decoration: underline;
+}
+
+.blog-card-title{
+    line-height:15px;
+    margin-bottom:5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Blog Grid Section",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Select Blog"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Number of posts to show",
+      "min": 1,
+      "max": 6,
+      "default": 2
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Blog Grid Section (2 Posts)"
+    }
+  ]
+}
+{% endschema %}

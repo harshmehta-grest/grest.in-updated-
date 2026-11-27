@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "instant_r_j8_ysyj_b0a9337q_z_Qn3E8h": {
+      "type": "about-us",
+      "disabled": true,
+      "name": "About us",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "grest_store_locator_HWGzP7": {
+      "type": "grest-store-locator",
+      "blocks": {
+        "store_mEEJeJ": {
+          "type": "store",
+          "settings": {
+            "store_key": "ctst",
+            "store_name": "Central Secretariat",
+            "image": "shopify://shop_images/IMG_0381_1_1.png",
+            "address": "Central Secretariat Metro Station, New Delhi",
+            "contact": "+91 9217003229",
+            "contact_link": "",
+            "timing": "10 AM - 9 PM",
+            "btn_link": ""
+          }
+        },
+        "store_4rDhEq": {
+          "type": "store",
+          "settings": {
+            "store_key": "ina",
+            "store_name": "Grest - INA Store",
+            "image": "shopify://shop_images/IMG_0381_1_1.png",
+            "address": "INA Metro Station, New Delhi",
+            "contact": "+91 9217003228",
+            "contact_link": "",
+            "timing": "10 AM - 9 PM",
+            "btn_link": ""
+          }
+        },
+        "store_wJhfhA": {
+          "type": "store",
+          "settings": {
+            "store_key": "mg-road",
+            "store_name": "Grest - MG Road Store",
+            "image": "shopify://shop_images/IMG_0381_1_1.png",
+            "address": "MG Road Metro Station Gate No. 2, Gurugram Haryana",
+            "contact": "+91 9311146778",
+            "contact_link": "",
+            "timing": "10 AM - 9 PM",
+            "btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "store_mEEJeJ",
+        "store_4rDhEq",
+        "store_wJhfhA"
+      ],
+      "custom_css": [
+        ".grest-store__subheading {color: #000000;}",
+        ".grest-store__storetitle {font-size: 42.94px;}",
+        ".grest-store__item {font-size: 23.12px !important;}",
+        "h2.grest-store__heading {font-size: 43.91px !important; color: black !important;}",
+        "p.grest-store__subheading {font-size: 30.95px !important;}",
+        "a.grest-store__btn {padding: 15px 40px 15px 40px !important; border-radius: 14px !important;}",
+        ".grest-store__card {padding-top: 40px !important; padding-bottom: 30px !important;}",
+        "a.grest-store__btn {margin-top: 45px;}"
+      ],
+      "name": "Grest Store (2 Images + Info)",
+      "settings": {
+        "max_width": 1600,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "padding_x": 20,
+        "heading": "Trusted by 2 Lakh+ Customers",
+        "subheading": "Experience the quality, visit us now.",
+        "heading_size": 40,
+        "heading_size_mobile": 30,
+        "subheading_size": 22,
+        "show_icons": true,
+        "address_icon": "shopify://shop_images/map-pin.png",
+        "contact_icon": "shopify://shop_images/phone-call.png",
+        "timing_icon": "shopify://shop_images/Open_Sign.png",
+        "image_radius": 0,
+        "image_min_height": 320,
+        "image_min_height_mobile": 220,
+        "store_title_size": 16,
+        "card_padding": 12,
+        "card_padding_mobile": 18,
+        "radius": 12,
+        "btn_text_label": "Get Direction",
+        "btn_pad_x": 18,
+        "btn_pad_y": 10,
+        "btn_radius": 8,
+        "btn_min_width": 120,
+        "section_bg": "#ffffff",
+        "title_color": "#2e2f81",
+        "subtitle_color": "#5a5a5a",
+        "text_color": "#111111",
+        "card_bg": "#ffffff",
+        "card_border": "#e9e9e9",
+        "btn_bg": "#2e2f81",
+        "btn_bg_hover": "#eb284f",
+        "btn_text": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "instant_r_j8_ysyj_b0a9337q_z_Qn3E8h",
+    "grest_store_locator_HWGzP7"
+  ]
+}

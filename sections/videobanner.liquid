@@ -1,0 +1,388 @@
+{% schema %}
+{
+  "name": "Video banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "top_heading",
+      "label": "Top Heading",
+      "default": "Welcome to Our Story",
+      "info": "Enter the heading text to display above the video."
+    },
+    {
+      "type": "color",
+      "id": "top_heading_color",
+      "label": "Top Heading Color",
+      "default": "#000000",
+      "info": "Choose the color for the top heading."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL",
+      "default": "https://example.com/video.mp4",
+      "info": "Enter the URL of your video in MP4 format."
+    },
+    {
+      "type": "range",
+      "id": "video_height",
+      "label": "Video Height (in px) for Desktop",
+      "min": 300,
+      "max": 1000,
+      "step": 10,
+      "default": 500,
+      "info": "Adjust the height of the video container for desktop."
+    },
+    {
+      "type": "range",
+      "id": "video_height_mobile",
+      "label": "Video Height (in px) for Mobile",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "default": 300,
+      "info": "Adjust the height of the video container for mobile."
+    },
+    {
+      "type": "text",
+      "id": "overlay_heading",
+      "label": "Overlay Heading",
+      "default": "Get started with us",
+      "info": "Enter the heading text to display as overlay on the video."
+    },
+    {
+      "type": "textarea",
+      "id": "overlay_paragraph",
+      "label": "Overlay Paragraph",
+      "default": "0",
+      "info": "Enter the paragraph text to display as overlay on the video."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff",
+      "info": "Choose the color for overlay text."
+    },
+    {
+      "type": "color",
+      "id": "overlay_paragraph_color",
+      "label": "Paragraph Text Color",
+      "default": "#ffffff",
+      "info": "Choose the color for overlay paragraph text."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Book Call",
+      "info": "Enter the text for the button."
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mobiVideo banner",
+      "category": "Slider"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+  {% if section.settings.top_heading != blank %}
+    <div class="top-heading-wrapper">
+      <h4 class="top-heading-banner" style="color: {{ section.settings.top_heading_color }}">
+        {{ section.settings.top_heading }}
+      </h4>
+    </div>
+  {% endif %}
+{% endcomment %}
+
+<div class="container-video">
+  <div class="video-slider">
+    <video id="banner-video" autoplay muted loop playsinline preload="metadata">
+      <source src="{{ section.settings.video_url | video_url:'original' }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- Video Controls -->
+    <div class="video-controls-wrapper">
+      <button class="video-control-btn play-pause-btn" aria-label="Play/Pause">
+        <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+        </svg>
+        <svg class="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+          <path d="M6 4H10V20H6V4Z M14 4H18V20H14V4Z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <button class="video-control-btn mute-btn" aria-label="Mute/Unmute">
+        <svg class="mute-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 9V15H7L12 20V4L7 9H3Z" fill="currentColor"/>
+          <path d="M18 8L22 12M22 12L18 16M22 12L26 12M22 12L18 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="unmute-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+          <path d="M3 9V15H7L12 20V4L7 9H3Z" fill="currentColor"/>
+          <path d="M14 5C15.5 6.5 16 8.2 16 12C16 15.8 15.5 17.5 14 19M19 3C21 5.5 22 8.5 22 12C22 15.5 21 18.5 19 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="text-overlay">
+      {% if section.settings.overlay_heading != blank %}
+        <h2 class="overlay-heading" style="color: {{ section.settings.overlay_paragraph_color }}">
+          {{ section.settings.overlay_heading }}
+        </h2>
+      {% endif %}
+      {% if section.settings.overlay_paragraph != blank and section.settings.overlay_paragraph != '0' %}
+        <p class="overlay-paragraph" style="color: {{ section.settings.overlay_paragraph_color }}">
+          {{ section.settings.overlay_paragraph }}
+        </p>
+      {% endif %}
+      {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+        <a href="{{ section.settings.button_url }}">
+          <button class="Button Button--primary btnn">{{ section.settings.button_text }}</button>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .top-heading-wrapper {
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+
+  .top-heading-banner {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+  }
+
+  .video-slider {
+    width: 100%;
+  }
+
+  .btnnnn:hover {
+    background: transparent;
+    color: white !important;
+    border-color: white;
+  }
+
+  video#banner-video {
+    width: 100%;
+  }
+
+  .container-video {
+    position: relative;
+    width: 100%;
+    height: {{ section.settings.video_height }}px;
+    overflow: hidden;
+  }
+
+  .video-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  #banner-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Video Controls */
+  .video-controls-wrapper {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .video-control-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+
+  .video-control-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: #ffffff;
+    transform: scale(1.1);
+  }
+
+  .video-control-btn svg {
+    pointer-events: none;
+  }
+
+  .text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 80%;
+    max-width: 600px;
+    color: {{ section.settings.text_color }};
+  }
+
+  .overlay-heading {
+    font-size: 36px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .overlay-paragraph {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .btnn {
+    padding: 0.8em 1.8em;
+    border: 2px solid #ffffff;
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 16px;
+    transition: .3s;
+    z-index: 1;
+    font-family: inherit;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .btnn::before {
+    content: '';
+    width: 0;
+    height: 300%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #ffffff;
+    transition: .5s ease;
+    display: block;
+    z-index: -1;
+    background-color: #fff;
+    color: #000;
+  }
+
+  @media (max-width: 768px) {
+    .top-heading-wrapper {
+      padding: 30px 15px 15px;
+    }
+
+    .top-heading-banner {
+      font-size: 28px;
+    }
+
+    .container-video {
+      height: auto;
+      min-height: 200px;
+    }
+
+    #banner-video {
+      position: relative;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .video-controls-wrapper {
+      bottom: 15px;
+      right: 15px;
+      gap: 8px;
+    }
+
+    .video-control-btn {
+      width: 40px;
+      height: 40px;
+    }
+
+    .text-overlay {
+      position: absolute;
+      width: 90%;
+    }
+
+    .overlay-heading {
+      font-size: 24px;
+    }
+
+    .overlay-paragraph {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const video = document.getElementById('banner-video');
+    const playPauseBtn = document.querySelector('.play-pause-btn');
+    const muteBtn = document.querySelector('.mute-btn');
+    const playIcon = document.querySelector('.play-icon');
+    const pauseIcon = document.querySelector('.pause-icon');
+    const muteIcon = document.querySelector('.mute-icon');
+    const unmuteIcon = document.querySelector('.unmute-icon');
+
+    // Play/Pause functionality
+    playPauseBtn.addEventListener('click', function () {
+      if (video.paused) {
+        video.play();
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+      } else {
+        video.pause();
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+      }
+    });
+
+    // Mute/Unmute functionality
+    muteBtn.addEventListener('click', function () {
+      if (video.muted) {
+        video.muted = false;
+        muteIcon.style.display = 'none';
+        unmuteIcon.style.display = 'block';
+      } else {
+        video.muted = true;
+        muteIcon.style.display = 'block';
+        unmuteIcon.style.display = 'none';
+      }
+    });
+
+    // Update play/pause icon based on video state
+    video.addEventListener('play', function () {
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+    });
+
+    video.addEventListener('pause', function () {
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+    });
+  });
+</script>

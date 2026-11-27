@@ -1,0 +1,547 @@
+{% comment %}
+Updated Collection Tabs Section
+- Replace your existing sections/collection-tabs.liquid with this file
+- Features:
+  * Server-rendered product cards for editor/initial view
+  * Client-side fetch only when panel is empty
+  * Quick view (AJAX), instant variant picker (first option), add-to-cart (AJAX)
+  * Mobile-friendly, columns customizable
+  * Tab title setting: default "Collection" acts as placeholder and will show actual collection title unless overridden
+{% endcomment %}
+
+<section id="collection-tabs-{{ section.id }}" class="collection-tabs-section"
+  data-section-id="{{ section.id }}"
+  data-mobile-columns="{{ section.settings.mobile_columns }}"
+  data-desktop-columns="{{ section.settings.desktop_columns }}"
+>
+  <style>
+    /* Layout (override in theme CSS if you want) */
+    #collection-tabs-{{ section.id }}{padding:20px;background:transparent}
+    /* Tabs - pill style like your screenshot */
+    #collection-tabs-{{ section.id }} .ct-tabs{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+    #collection-tabs-{{ section.id }} .ct-tab{
+      cursor:pointer;
+      padding:12px 20px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,0.08);
+      background:#fff;
+      color:#111;
+      font-size:16px;
+      box-shadow:none;
+    }
+    #collection-tabs-{{ section.id }} .ct-tab.active{
+      background:#0b0b0b;
+      color:#fff;
+      border-color:transparent;
+    }
+    /* Panel & grid */
+    #collection-tabs-{{ section.id }} .ct-panel{margin-top:8px}
+    #collection-tabs-{{ section.id }} .ct-grid{display:grid;gap:14px}
+    #collection-tabs-{{ section.id }} .ct-grid.cols-1{grid-template-columns:repeat(1,1fr)}
+    #collection-tabs-{{ section.id }} .ct-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    #collection-tabs-{{ section.id }} .ct-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    #collection-tabs-{{ section.id }} .ct-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+    /* Product card */
+    #collection-tabs-{{ section.id }} .ct-card{
+      border:1px solid rgba(0,0,0,0.06);
+      border-radius:10px;
+      padding:12px;
+      background:#fff;
+      display:flex;
+      flex-direction:column;
+      min-height:220px;
+    }
+    #collection-tabs-{{ section.id }} .ct-media{position:relative;padding-bottom:100%;overflow:hidden;border-radius:8px;background:#f7f7f7}
+    #collection-tabs-{{ section.id }} .ct-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    #collection-tabs-{{ section.id }} .ct-title{font-size:14px;margin:10px 0 6px;color:#111;line-height:1.2}
+    #collection-tabs-{{ section.id }} .ct-price{font-weight:600;color:#111}
+    #collection-tabs-{{ section.id }} .ct-actions{margin-top:auto;display:flex;gap:8px;align-items:center}
+    #collection-tabs-{{ section.id }} .ct-button{padding:8px 10px;border-radius:8px;border:0;cursor:pointer;font-size:14px}
+    #collection-tabs-{{ section.id }} .ct-quickview{background:transparent;border:1px solid rgba(0,0,0,0.08)}
+    #collection-tabs-{{ section.id }} .ct-add{background:#0b0b0b;color:#fff}
+    #collection-tabs-{{ section.id }} .ct-variants{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+    #collection-tabs-{{ section.id }} .ct-variant{padding:6px 8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;font-size:13px}
+    #collection-tabs-{{ section.id }} .ct-variant.active{background:#0b0b0b;color:#fff;border-color:transparent}
+    /* Quick view modal */
+    .ct-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:10000;padding:20px}
+    .ct-modal.open{display:flex}
+    .ct-modal .ct-modal-panel{background:#fff;border-radius:12px;max-width:920px;width:100%;max-height:90vh;overflow:auto;padding:18px;position:relative}
+    .ct-modal .ct-modal-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:22px;cursor:pointer}
+    /* Editor visuals and responsive */
+    @media (max-width:767px){
+      #collection-tabs-{{ section.id }} .ct-tabs{overflow:auto;white-space:nowrap;padding-bottom:6px}
+      #collection-tabs-{{ section.id }} .ct-grid.cols-4{grid-template-columns:repeat(2,1fr)}
+      #collection-tabs-{{ section.id }} .ct-grid.cols-3{grid-template-columns:repeat(2,1fr)}
+      #collection-tabs-{{ section.id }} .ct-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+
+  <!-- Tabs -->
+  <div class="ct-tabs" role="tablist" aria-label="Collections">
+    {% for block in section.blocks %}
+      {% assign col = block.settings.collection %}
+      {% if col %}
+        {% comment %}
+          Use a default placeholder "Collection" in schema but if the editor value is unchanged,
+          show the actual collection title in the tab by stripping and checking equality.
+        {% endcomment %}
+        {% assign t = block.settings.title | default: "Collection" | strip %}
+        <button
+          type="button"
+          class="ct-tab{% if forloop.first %} active{% endif %}"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          aria-controls="ct-panel-{{ section.id }}-{{ forloop.index }}"
+          data-collection-handle="{{ col.handle }}"
+        >
+          {% if t == "" or t == "Collection" %}
+            {{ col.title }}
+          {% else %}
+            {{ block.settings.title }}
+          {% endif %}
+        </button>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Panels (server-rendered cards for editor & initial paint) -->
+  {% for block in section.blocks %}
+    {% assign col = block.settings.collection %}
+    {% if col %}
+      <div id="ct-panel-{{ section.id }}-{{ forloop.index }}" class="ct-panel" role="tabpanel"
+        {% unless forloop.first %}hidden{% endunless %}
+      >
+        <div class="ct-grid cols-{{ section.settings.desktop_columns }}" data-collection="{{ col.handle }}" data-panel-index="{{ forloop.index }}">
+          {% comment %} Server-render up to limit_products for initial view / editor {% endcomment %}
+          {% assign limit = section.settings.limit_products | default: 8 %}
+          {% if col.products_count > 0 %}
+            {% assign show_products = col.products | slice: 0, limit %}
+            {% for product in show_products %}
+              {% comment %} product card markup (server-rendered) {% endcomment %}
+              <div class="ct-card" data-product-handle="{{ product.handle }}">
+                <div class="ct-media" aria-hidden="true">
+                  {% if product.featured_image %}
+                    <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.title | escape }}">
+                  {% else %}
+                    <img src="{{ product.images.first | img_url: '600x' }}" alt="{{ product.title | escape }}">
+                  {% endif %}
+                </div>
+
+                <div class="ct-title">{{ product.title }}</div>
+                <div class="ct-price">
+                  {% if product.price_min == product.price_max %}
+                    {{ product.price_min | money }}
+                  {% else %}
+                    {{ product.price_min | money }} - {{ product.price_max | money }}
+                  {% endif %}
+                </div>
+
+                {% if product.options.size > 0 and product.variants.size > 1 %}
+                  <div class="ct-variants" aria-label="Choose {{ product.options.first }}">
+                    {% assign values = '' | split: ',' %}
+                    {% for v in product.variants %}
+                      {% if values contains v.option1 %}
+                        {% continue %}
+                      {% endif %}
+                      {% assign values = values | push: v.option1 %}
+                      <button type="button" class="ct-variant" data-variant-id="{{ v.id }}">{{ v.option1 }}</button>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                <div class="ct-actions">
+                  <button class="ct-button ct-quickview" data-handle="{{ product.handle }}">Quick view</button>
+                  <button class="ct-button ct-add" data-default-variant-id="{{ product.variants.first.id }}">Add</button>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <div class="ct-empty">No products found in this collection.</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <!-- Quick view modal -->
+  <div id="ct-quickview-{{ section.id }}" class="ct-modal" aria-hidden="true">
+    <div class="ct-modal-panel" role="dialog" aria-modal="true" aria-label="Quick view">
+      <button class="ct-modal-close" aria-label="Close quick view">&times;</button>
+      <div id="ct-quickview-content-{{ section.id }}">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const sectionId = "{{ section.id }}";
+      const sectionEl = document.getElementById('collection-tabs-' + sectionId);
+      if(!sectionEl) return;
+
+      const defaultLimit = {{ section.settings.limit_products | default: 8 }};
+      const desktopCols = parseInt(sectionEl.dataset.desktopColumns || {{ section.settings.desktop_columns | default: 4 }});
+      const mobileCols = parseInt(sectionEl.dataset.mobileColumns || {{ section.settings.mobile_columns | default: 2 }});
+
+      // DOM helpers
+      const qs = (s, c=document) => c.querySelector(s);
+      const qsa = (s, c=document) => Array.from((c||document).querySelectorAll(s));
+      function escapeHtml(str){ if(!str) return ''; return String(str).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]; }); }
+      function formatMoney(value){ try { return Number(value).toFixed(2) + ' {{ shop.currency }}'; } catch(e){ return Number(value).toFixed(2); } }
+
+      // Tabs
+      const tabs = qsa('#collection-tabs-{{ section.id }} .ct-tab');
+      tabs.forEach(tab => tab.addEventListener('click', onTabClick));
+      function onTabClick(e){
+        const clicked = e.currentTarget;
+        tabs.forEach(t => t.classList.remove('active'));
+        tabs.forEach(t => t.setAttribute('aria-selected','false'));
+        clicked.classList.add('active');
+        clicked.setAttribute('aria-selected','true');
+
+        // hide panels and show selected
+        qsa('#collection-tabs-{{ section.id }} .ct-panel').forEach(panel => panel.setAttribute('hidden',''));
+        const index = tabs.indexOf(clicked) + 1;
+        const panel = document.getElementById('ct-panel-{{ section.id }}-' + index);
+        if(panel) panel.removeAttribute('hidden');
+
+        // if panel has no .ct-card children, load via AJAX
+        const grid = panel ? qs('.ct-grid', panel) : null;
+        if(grid && !grid.querySelector('.ct-card') && !grid.querySelector('.ct-empty')){
+          const handle = clicked.dataset.collectionHandle;
+          if(handle) loadCollectionProducts(handle, grid);
+        }
+      }
+
+      // Load products only when panel is empty (server-rendered panels skip fetch)
+      const panels = qsa('#collection-tabs-{{ section.id }} .ct-grid');
+      panels.forEach(panel => {
+        if(!panel.querySelector('.ct-card') && !panel.querySelector('.ct-empty')){
+          const handle = panel.dataset.collection;
+          if(handle) loadCollectionProducts(handle, panel);
+        } else {
+          // attach event listeners for server-rendered cards
+          bindCardEvents(panel);
+        }
+      });
+
+      function loadCollectionProducts(handle, panel){
+        const url = '/collections/' + handle + '/products.json?limit=' + defaultLimit;
+        panel.innerHTML = '<div class="ct-loading">Loading products...</div>';
+        fetch(url).then(r => {
+          if(!r.ok) throw new Error('Network response not ok');
+          return r.json();
+        }).then(data => {
+          const products = data.products || [];
+          panel.innerHTML = '';
+          if(!products.length){ panel.innerHTML = '<div class="ct-empty">No products found in this collection.</div>'; return; }
+          const cols = (window.innerWidth <= 767) ? mobileCols : desktopCols;
+          panel.classList.remove('cols-1','cols-2','cols-3','cols-4');
+          panel.classList.add('cols-' + cols);
+
+          products.forEach(prod => {
+            const card = renderProductCardFromAjax(prod);
+            panel.appendChild(card);
+          });
+          bindCardEvents(panel);
+        }).catch(err => {
+          console.error('Collection load error', err);
+          panel.innerHTML = '<div class="ct-error">Failed to load products</div>';
+        });
+      }
+
+      // Build DOM node for product returned by AJAX
+      function renderProductCardFromAjax(prod){
+        const img = (prod.images && prod.images[0]) ? prod.images[0] : '';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'ct-card';
+        wrapper.setAttribute('data-product-handle', prod.handle);
+
+        let variantsHtml = '';
+        if(prod.options && prod.options.length > 0 && prod.variants.length > 1){
+          const seen = {};
+          variantsHtml = '<div class="ct-variants" aria-label="Choose ' + escapeHtml(prod.options[0]) + '">';
+          prod.variants.forEach(v => {
+            if(!seen[v.option1]){
+              seen[v.option1] = true;
+              variantsHtml += '<button type="button" class="ct-variant" data-variant-id="' + v.id + '">' + escapeHtml(v.option1) + '</button>';
+            }
+          });
+          variantsHtml += '</div>';
+        }
+
+        wrapper.innerHTML = ''
+          + '<div class="ct-media" aria-hidden="true"><img src="' + img + '" alt="' + escapeHtml(prod.title) + '"></div>'
+          + '<div class="ct-title">' + escapeHtml(prod.title) + '</div>'
+          + '<div class="ct-price">' + formatMoney((prod.variants[0].price/100) || 0) + '</div>'
+          + variantsHtml
+          + '<div class="ct-actions">'
+            + '<button class="ct-button ct-quickview" data-handle="' + prod.handle + '">Quick view</button>'
+            + '<button class="ct-button ct-add" data-default-variant-id="' + prod.variants[0].id + '">Add</button>'
+          + '</div>';
+
+        return wrapper;
+      }
+
+      // Bind quickview and add-to-cart and variant pickers within a container
+      function bindCardEvents(container){
+        const quicks = qsa('.ct-quickview', container);
+        quicks.forEach(q => q.removeEventListener('click', onQuickViewClick));
+        quicks.forEach(q => q.addEventListener('click', onQuickViewClick));
+
+        const adds = qsa('.ct-add', container);
+        adds.forEach(a => a.removeEventListener('click', onAddToCartClick));
+        adds.forEach(a => a.addEventListener('click', onAddToCartClick));
+
+        const variantBtns = qsa('.ct-variant', container);
+        variantBtns.forEach(btn => {
+          btn.removeEventListener('click', onVariantClick);
+          btn.addEventListener('click', onVariantClick);
+        });
+      }
+
+      function onVariantClick(e){
+        const btn = e.currentTarget;
+        const parent = btn.closest('.ct-card');
+        if(!parent) return;
+        const variantButtons = parent.querySelectorAll('.ct-variant');
+        variantButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const variantId = btn.dataset.variantId;
+        const addBtn = parent.querySelector('.ct-add');
+        if(addBtn) addBtn.dataset.defaultVariantId = variantId;
+      }
+
+      // Quick view modal
+      const qvModal = document.getElementById('ct-quickview-{{ section.id }}');
+      const qvContent = document.getElementById('ct-quickview-content-{{ section.id }}');
+      if(qvModal){
+        const closeBtn = qvModal.querySelector('.ct-modal-close');
+        if(closeBtn) closeBtn.addEventListener('click', closeQuickView);
+      }
+
+      function onQuickViewClick(e){
+        const handle = e.currentTarget.dataset.handle;
+        if(!handle) return;
+        openQuickViewLoading();
+        fetch('/products/' + handle + '.js').then(r => r.json()).then(prod => {
+          renderQuickViewProduct(prod);
+        }).catch(err => {
+          qvContent.innerHTML = '<div class="ct-error">Failed to load product</div>';
+        });
+      }
+
+      function openQuickViewLoading(){
+        if(!qvModal) return;
+        qvContent.innerHTML = '<div class="ct-loading">Loading...</div>';
+        qvModal.classList.add('open');
+        qvModal.setAttribute('aria-hidden','false');
+      }
+      function closeQuickView(){
+        if(!qvModal) return;
+        qvModal.classList.remove('open');
+        qvModal.setAttribute('aria-hidden','true');
+        qvContent.innerHTML = '';
+      }
+
+      function renderQuickViewProduct(prod){
+        let imagesHtml = '';
+        if(prod.images && prod.images.length){
+          imagesHtml = '<div style="display:flex;gap:8px;overflow:auto;margin-bottom:8px">';
+          prod.images.slice(0,6).forEach(img => {
+            imagesHtml += '<img src="' + img + '" style="width:120px;height:120px;object-fit:cover;border-radius:6px">';
+          });
+          imagesHtml += '</div>';
+        }
+
+        let optionsHtml = '';
+        (prod.options || []).forEach((opt, idx) => {
+          optionsHtml += '<div style="margin-bottom:8px"><label>' + escapeHtml(opt) + '</label><select name="option' + (idx+1) + '" data-option-index="' + idx + '">';
+          const vals = [];
+          prod.variants.forEach(v => {
+            const val = (idx === 0 ? v.option1 : (idx === 1 ? v.option2 : v['option' + (idx+1)]));
+            if(vals.indexOf(val) === -1) vals.push(val);
+          });
+          vals.forEach(vv => { optionsHtml += '<option value="' + escapeHtml(vv) + '">' + escapeHtml(vv) + '</option>'; });
+          optionsHtml += '</select></div>';
+        });
+
+        const defaultVariantId = prod.variants[0].id;
+
+        qvContent.innerHTML = ''
+          + '<div style="display:flex;gap:16px;flex-direction:column">'
+            + '<div>' + imagesHtml + '</div>'
+            + '<h2 style="margin:8px 0">' + escapeHtml(prod.title) + '</h2>'
+            + '<div style="font-weight:700">' + formatMoney(prod.variants[0].price / 100) + '</div>'
+            + '<form id="ct-quickview-form-' + sectionId + '">'
+              + optionsHtml
+              + '<div style="margin:8px 0"><label>Quantity</label><input type="number" name="quantity" value="1" min="1" style="width:80px"></div>'
+              + '<input type="hidden" name="id" value="' + defaultVariantId + '">'
+              + '<div style="display:flex;gap:8px;align-items:center">'
+                + '<button type="submit" class="ct-button ct-add">Add to cart</button>'
+                + '<button type="button" class="ct-button ct-close-quickview">Close</button>'
+                + '<div id="ct-qv-msg" style="margin-left:8px"></div>'
+              + '</div>'
+            + '</form>'
+          + '</div>';
+
+        const qvForm = qs('#ct-quickview-form-' + sectionId);
+        const optionSelects = qvForm ? Array.from(qvForm.querySelectorAll('select')) : [];
+
+        function updateQVVariant(){
+          const selected = optionSelects.map(s => s.value);
+          const found = prod.variants.find(v => {
+            return selected.every((val, idx) => {
+              const vval = idx === 0 ? v.option1 : (idx === 1 ? v.option2 : v['option' + (idx+1)]);
+              return vval === val;
+            });
+          });
+          if(found) qvForm.querySelector('input[name="id"]').value = found.id;
+          if(found) {
+            const priceEl = qvContent.querySelector('div[style*="font-weight:700"]');
+            if(priceEl) priceEl.textContent = formatMoney(found.price / 100);
+          }
+        }
+        optionSelects.forEach(s => s.addEventListener('change', updateQVVariant));
+
+        qvForm.addEventListener('submit', function(evt){
+          evt.preventDefault();
+          const formData = new FormData(qvForm);
+          const payload = { id: parseInt(formData.get('id')), quantity: parseInt(formData.get('quantity')||1) };
+          fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept':'application/json' },
+            body: JSON.stringify({ id: payload.id, quantity: payload.quantity })
+          }).then(r => r.json()).then(res => {
+            const msg = qs('#ct-qv-msg');
+            if(msg) msg.textContent = 'Added to cart';
+            document.dispatchEvent(new CustomEvent('ct:product-added', { detail: res }));
+          }).catch(err => {
+            const msg = qs('#ct-qv-msg');
+            if(msg) msg.textContent = 'Failed to add';
+          });
+        });
+
+        const closeQuick = qs('.ct-close-quickview', qvContent);
+        if(closeQuick) closeQuick.addEventListener('click', closeQuickView);
+      }
+
+      // Add-to-cart from card
+      function onAddToCartClick(e){
+        const btn = e.currentTarget;
+        const variantId = btn.dataset.defaultVariantId;
+        if(!variantId){ alert('No variant selected'); return; }
+        btn.disabled = true;
+        const prevText = btn.textContent;
+        btn.textContent = 'Adding...';
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept':'application/json' },
+          body: JSON.stringify({ id: parseInt(variantId), quantity: 1 })
+        }).then(r => r.json()).then(res => {
+          btn.disabled = false;
+          btn.textContent = prevText;
+          document.dispatchEvent(new CustomEvent('ct:product-added', { detail: res }));
+        }).catch(err => {
+          btn.disabled = false;
+          btn.textContent = prevText;
+          console.error(err);
+        });
+      }
+
+      // Resize handler for columns
+      window.addEventListener('resize', function(){
+        panels.forEach(panel => {
+          panel.classList.remove('cols-1','cols-2','cols-3','cols-4');
+          const cols = window.innerWidth <= 767 ? mobileCols : desktopCols;
+          panel.classList.add('cols-' + cols);
+        });
+      });
+
+      // Escape: close quickview on Escape
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') closeQuickView();
+      });
+
+    })();
+  </script>
+
+  {% schema %}
+  {
+    "name": "Collection Tabs",
+    "settings": [
+      {
+        "type": "range",
+        "id": "limit_products",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "default": 8,
+        "label": "Products per collection"
+      },
+      {
+        "type": "select",
+        "id": "desktop_columns",
+        "label": "Desktop columns",
+        "default": "4",
+        "options": [
+          {"value":"1","label":"1"},
+          {"value":"2","label":"2"},
+          {"value":"3","label":"3"},
+          {"value":"4","label":"4"}
+        ]
+      },
+      {
+        "type": "select",
+        "id": "mobile_columns",
+        "label": "Mobile columns",
+        "default": "2",
+        "options": [
+          {"value":"1","label":"1"},
+          {"value":"2","label":"2"},
+          {"value":"3","label":"3"}
+        ]
+      },
+      {
+        "type": "text",
+        "id": "empty_text",
+        "label": "Empty text when collection has no products",
+        "default": "No products found in this collection."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "collection_tab",
+        "name": "Collection tab",
+        "settings": [
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Select collection"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Tab title (override)",
+            "default": "Collection"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 8,
+    "presets": [
+      {
+        "name": "Collection tabs",
+        "category": "Products",
+        "blocks": [
+          {
+            "type": "collection_tab"
+          },
+          {
+            "type": "collection_tab"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+
+</section>

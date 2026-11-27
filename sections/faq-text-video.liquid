@@ -1,0 +1,239 @@
+<section class="faq-video-section">
+  <div class="faq-container page-width">
+    <!-- LEFT SIDE – FAQ -->
+    <div class="faq-left">
+      <h2>{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="faq-subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% if block.type == 'faq_group' %}
+          <div class="faq-block">
+            <h3>{{ block.settings.group_title }}</h3>
+            {% for i in (1..7) %}
+              {% assign q = 'question_' | append: i %}
+              {% assign a = 'answer_' | append: i %}
+              {% if block.settings[q] != blank %}
+                <details>
+                  <summary>
+                    <span class="summary-text">{{ block.settings[q] }}</span>
+                    <span class="arrow"></span>
+                  </summary>
+                  <p>{{ block.settings[a] }}</p>
+                </details>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <p class="faq-price-note">*Prices are subject to change without prior notice.</p>
+    </div>
+
+    <!-- RIGHT SIDE – STICKY VIDEO -->
+    <div class="faq-right">
+      <div class="video-wrapper">
+        <iframe
+          width="100%"
+          height="315"
+          src="https://www.youtube.com/embed/{{ section.settings.video_id }}"
+          title="YouTube video player"
+          frameborder="0"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq-video-section {
+  {% comment %} background: #f9f9fb; {% endcomment %}
+  padding: 60px 0;
+  font-family: var(--font-body-family, Arial, sans-serif);
+}
+
+.faq-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+}
+
+.faq-left {
+  width: 60%;
+}
+
+.faq-right {
+  width: 35%;
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
+}
+
+.faq-subtitle {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.faq-block {
+  margin-bottom: 40px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.faq-left h2{
+    font-size:25px;
+}
+
+.faq-block h3 {
+  color: #2e2c7b;
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-size:25px;
+}
+
+details {
+  {% comment %} margin-bottom: 12px; {% endcomment %}
+  {% comment %} border: 1px solid #ddd; {% endcomment %}
+  border-radius: 6px;
+  padding: 0px 15px;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.summary-text{
+font-size:20px}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #000;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details .arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%232E2C7B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+}
+
+details[open] .arrow {
+  transform: rotate(180deg);
+}
+
+details[open] summary {
+  color: #2e2c7b;
+}
+
+details p {
+  margin-top: 10px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  {% comment %} box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15); {% endcomment %}
+}
+
+@media (max-width: 900px) {
+  .faq-container {
+    flex-direction: column;
+  }
+  .faq-left, .faq-right {
+    width: 100%;
+  }
+  .faq-right {
+    position: relative;
+    top: 0;
+    margin-top: 30px;
+  }
+}
+
+#shopify-section-template--19950295875815__faq_text_video_JntzAt{
+    width:90%;
+    margin:0 auto;
+}
+
+.faq-price-note {
+    color: #666;
+    font-size: 13px;
+    font-style: italic;
+    margin: 20px 0 0;
+}
+</style>
+
+{% schema %}
+{
+  "name": "FAQ with Sticky Video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main heading",
+      "default": "FAQs"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Know about our seamless buying process, transparent policies, swift shipping, robust warranty coverage and more."
+    },
+    {
+      "type": "text",
+      "id": "video_id",
+      "label": "YouTube Video ID",
+      "default": "dQw4w9WgXcQ",
+      "info": "Paste only the YouTube video ID (the part after v=)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_group",
+      "name": "FAQ Group",
+      "settings": [
+        { "type": "text", "id": "group_title", "label": "Group Title", "default": "1. Why Refurbished Devices" },
+        { "type": "text", "id": "question_1", "label": "Question 1" },
+        { "type": "textarea", "id": "answer_1", "label": "Answer 1" },
+        { "type": "text", "id": "question_2", "label": "Question 2" },
+        { "type": "textarea", "id": "answer_2", "label": "Answer 2" },
+        { "type": "text", "id": "question_3", "label": "Question 3" },
+        { "type": "textarea", "id": "answer_3", "label": "Answer 3" },
+        { "type": "text", "id": "question_4", "label": "Question 4" },
+        { "type": "textarea", "id": "answer_4", "label": "Answer 4" },
+        { "type": "text", "id": "question_5", "label": "Question 5" },
+        { "type": "textarea", "id": "answer_5", "label": "Answer 5" },
+        { "type": "text", "id": "question_6", "label": "Question 6" },
+        { "type": "textarea", "id": "answer_6", "label": "Answer 6" },
+        { "type": "text", "id": "question_7", "label": "Question 7" },
+        { "type": "textarea", "id": "answer_7", "label": "Answer 7" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "FAQ with Sticky Video",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,812 @@
+{%- liquid
+  assign product_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image
+  assign images_without_variant = '' | split: ''
+  assign featured_image = product.selected_or_first_available_variant.featured_image | default: product_image
+  for image in product.images
+    if image.id != featured_image.id
+      assign image_element = image | sort
+      assign images_without_variant = images_without_variant | concat: image_element
+    endif
+  endfor
+  assign images = featured_image | sort | concat: images_without_variant
+-%}
+
+<div class="pdp" id="pdp-{{ section.id }}">
+
+<style>
+.pdp { font-family: 'Inter', system-ui, -apple-system, sans-serif; max-width: 1200px; margin: 0 auto; padding: 16px; }
+.pdp *, .pdp *::before, .pdp *::after { box-sizing: border-box; }
+.pdp h1,.pdp h2,.pdp h3,.pdp h4,.pdp p,.pdp ul,.pdp ol { margin: 0; }
+
+/* —— Layout —— */
+.pdp-container { display: flex; gap: 40px; align-items: flex-start; }
+
+/* —— Gallery —— */
+.pdp-gallery { position: sticky; top: 80px; display: flex; gap: 14px; flex: 0 0 52%; max-width: 52%; }
+.pdp-thumbs { display: flex; flex-direction: column; gap: 14px; width: 76px; flex-shrink: 0; overflow-y: auto; max-height: 560px; }
+.pdp-thumb { width: 76px; height: 76px; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; background: #f5f5f5; flex-shrink: 0; }
+.pdp-thumb.active, .pdp-thumb:hover { border-color: #111; }
+.pdp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pdp-main { position: relative; flex: 1; min-width: 0; }
+.pdp-slides { position: relative; overflow: hidden; border-radius: 12px; background: #f7f7f7; aspect-ratio: 1; }
+.pdp-slide { display: none; width: 100%; height: 100%; }
+.pdp-slide.active { display: block; }
+.pdp-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pdp-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.9); border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.12); padding: 0; }
+.pdp-nav:hover { background: #fff; }
+.pdp-nav--prev { left: 10px; }
+.pdp-nav--next { right: 10px; }
+
+/* ATC buttons below gallery */
+.pdp-atc-wrap { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.pdp-atc-link { display: flex; align-items: center; justify-content: center; gap: 10px; background: #1a1a1a; color: #fff; padding: 14px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; transition: background 0.2s; }
+.pdp-atc-link:hover { background: #333; }
+.pdp-atc-link.sold-out { background: #bbb; pointer-events: none; opacity: 0.7; }
+
+/* —— Right panel —— */
+.pdp-right { flex: 1; min-width: 0; }
+.pdp-refurb { font-size: 11px; font-weight: 700; color: #888; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px; }
+.pdp-title { font-size: 22px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+.pdp-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+
+/* Price */
+.save_percent_column { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.save_percent_column span { font-size: 13px; color: #666; }
+.save_percent_field { background: #EB2652; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.pdp-price { font-size: 24px; font-weight: 900; color: #111; display: block; margin-bottom: 4px; }
+.starting_from_column { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
+.starting_from_column > span { font-size: 13px; color: #666; }
+.comparison_price_field { font-size: 14px; color: #999; text-decoration: line-through; }
+
+/* —— Variant pickers —— */
+.instant-variant { margin-bottom: 14px; }
+.instant-variant > div > p { font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.instant-variant-picker { display: flex; flex-wrap: wrap; gap: 8px; border: none; padding: 0; margin: 0; }
+.instant-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.instant-variant-picker input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+label.variant { display: inline-block; border: 1.5px solid #ddd; border-radius: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+.instant-variant-picker input:checked + label.variant { border-color: #111; background: #111; color: #fff; }
+.instant-variant-picker input[data-instant-disabled="true"] + label.variant { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+
+/* Condition description */
+.pdp-condition-desc { font-size: 13px; color: #444; background: #f4f4f4; border-radius: 8px; padding: 10px 14px; margin-top: 8px; line-height: 1.6; }
+
+/* What's in the box (right panel) */
+.pdp-itb-heading { margin-top: 20px; }
+.pdp-itb-heading h3 { font-size: 16px; font-weight: 800; }
+
+/* —— In-the-Box section —— */
+.pdp-itb { margin-top: 32px; }
+.pdp-itb__card { display: flex; gap: 24px; align-items: center; }
+.pdp-itb__img { flex: 0 0 58%; }
+.pdp-itb__img img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.pdp-itb__badges { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.pdp-itb__badge { display: flex; align-items: center; gap: 10px; }
+.pdp-itb__badge img { width: 36px; height: auto; flex-shrink: 0; object-fit: contain; }
+.pdp-itb__badge h3 { font-size: 14px; font-weight: 700; }
+.pdp-itb__items { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+.pdp-itb__item h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.pdp-itb__item p { font-size: 14px; color: #555; line-height: 1.6; }
+
+/* —— Specs —— */
+.pdp-specs { margin-top: 32px; }
+.pdp-specs__heading h3 { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+.pdp-spec-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ececec; font-size: 14px; }
+.pdp-spec-label { font-weight: 700; min-width: 170px; flex-shrink: 0; color: #333; }
+.pdp-spec-value { color: #555; }
+
+/* —— Accordion —— */
+.pdp-accordion { margin-top: 24px; }
+.pdp-acc { border-top: 1px solid #e5e5e5; }
+.pdp-acc:last-child { border-bottom: 1px solid #e5e5e5; }
+.pdp-acc__btn { width: 100%; background: none; border: none; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; cursor: pointer; text-align: left; gap: 12px; }
+.pdp-acc__btn h3 { font-size: 15px; font-weight: 700; margin: 0; }
+.pdp-acc__icon { flex-shrink: 0; color: #555; transition: transform 0.2s; }
+.pdp-acc.open .pdp-acc__icon { transform: rotate(45deg); }
+.pdp-acc__content { display: none; padding-bottom: 14px; font-size: 14px; color: #444; line-height: 1.6; }
+.pdp-acc.open .pdp-acc__content { display: block; }
+.pdp-acc__content h3 { font-size: 14px; font-weight: 400; }
+
+/* —— Mobile —— */
+@media (max-width: 768px) {
+  .pdp-container { flex-direction: column; }
+  .pdp-gallery { position: static; flex-direction: column-reverse; flex: none; max-width: 100%; width: 100%; }
+  .pdp-thumbs { flex-direction: row; width: 100%; max-height: none; overflow-x: auto; overflow-y: hidden; }
+  .pdp-thumb { width: 64px; height: 64px; }
+  .pdp-itb__card { flex-direction: column; }
+  .pdp-spec-label { min-width: 120px; }
+}
+</style>
+
+<form class="pdp-form" id="pdp-form-{{ section.id }}">
+
+  <div class="pdp-container">
+
+    <!-- ===== GALLERY ===== -->
+    <div class="pdp-gallery">
+      <div class="pdp-thumbs">
+        {%- for image in images -%}
+          <div class="pdp-thumb{% if forloop.first %} active{% endif %}" data-slide="{{ forloop.index0 }}">
+            <img src="{{ image | image_url: width: 160 }}" alt="{{ image.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="pdp-main">
+        <div class="pdp-slides">
+          {%- for image in images -%}
+            <div class="pdp-slide{% if forloop.first %} active{% endif %}" data-slide="{{ forloop.index0 }}">
+              <img
+                src="{{ image | image_url: width: 1280 }}"
+                alt="{{ image.alt | escape }}"
+                width="{{ image.width }}"
+                height="{{ image.height }}"
+                srcset="{{ image | image_url: width: 1080 }} 1080w, {{ image | image_url: width: 828 }} 828w, {{ image | image_url: width: 640 }} 640w, {{ image | image_url: width: 1280 }} 1280w"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
+                decoding="async"
+              >
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <button class="pdp-nav pdp-nav--prev" type="button" aria-label="Previous image">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>
+        </button>
+        <button class="pdp-nav pdp-nav--next" type="button" aria-label="Next image">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+        </button>
+
+        <div class="pdp-atc-wrap">
+          <a
+            class="pdp-atc-link{% unless product.selected_or_first_available_variant.available %} sold-out{% endunless %}"
+            href="{{ routes.cart_url }}/{{ product.selected_or_first_available_variant.id }}:1?storefront=true"
+            id="pdp-atc-link-{{ section.id }}"
+            rel="noopener noreferrer"
+          >
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M216,60H179.83A52,52,0,0,0,76.17,60H40A20,20,0,0,0,20,80V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V80A20,20,0,0,0,216,60ZM128,36a28,28,0,0,1,27.71,24H100.29A28,28,0,0,1,128,36Zm84,160H44V84H212Z"/></svg>
+            <span id="pdp-atc-text-{{ section.id }}" class="customClasss">
+              {%- if product.selected_or_first_available_variant.available -%}Add To Cart{%- else -%}Sold Out{%- endif -%}
+            </span>
+          </a>
+          {%- if product.available -%}
+            {%- assign class_custom = 'avail_custom_product' -%}
+          {%- else -%}
+            {%- assign class_custom = 'sold_custom_product' -%}
+          {%- endif -%}
+          {%- render 'breeze-button', title: 'Buy Now', custom_class: class_custom -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RIGHT PANEL ===== -->
+    <div class="pdp-right">
+      <p class="pdp-refurb">Refurbished</p>
+
+      <div>
+        <h3 class="pdp-title">{{ product.title }}</h3>
+      </div>
+
+      <!-- Rating -->
+      {%- liquid
+        assign rating_mf = product.metafields.reviews.rating
+        assign rating_val = rating_mf | metafield_text
+      -%}
+      {%- if rating_val != blank and rating_val != '' -%}
+        <div class="pdp-rating">
+          {{ product.metafields.reviews.rating | metafield_tag }}
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg>
+        </div>
+      {%- endif -%}
+
+      <!-- Price -->
+      {%- liquid
+        assign compare_at_price = product.selected_or_first_available_variant.compare_at_price
+        assign variant_price = product.selected_or_first_available_variant.price
+        if product.selected_or_first_available_variant.selected_selling_plan_allocation
+          assign compare_at_price = product.selected_or_first_available_variant.selected_selling_plan_allocation.compare_at_price
+          assign variant_price = product.selected_or_first_available_variant.selected_selling_plan_allocation.price
+        endif
+        assign saved_amount = compare_at_price | minus: variant_price | times: 100 | divided_by: compare_at_price
+      -%}
+      <div class="save_percent_column">
+        <span>Save </span>
+        {%- if compare_at_price > variant_price and saved_amount > 0 -%}
+          <span class="save_percent_field" id="pdp-save-{{ section.id }}">{{ saved_amount }}%</span>
+        {%- endif -%}
+      </div>
+      <span class="pdp-price" id="pdp-price-{{ section.id }}">{{ variant_price | money }}</span>
+      <div class="starting_from_column">
+        <span>Starting from:</span>
+        {%- if compare_at_price > variant_price -%}
+          <span class="comparison_price_field" id="pdp-compare-{{ section.id }}">{{ compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+
+      <!-- Variant: Color -->
+      {%- liquid
+        assign selected_options = product.selected_or_first_available_variant.options
+        assign variants_option1 = product.variants | map: 'option1'
+        assign variants_option2 = product.variants | map: 'option2'
+        assign variants_option3 = product.variants | map: 'option3'
+        assign color_option = product.options_with_values | where: 'name', 'Color' | first
+        if color_option == null
+          assign color_option = product.options_with_values[0]
+        endif
+        assign hide_color_picker = false
+        if product.has_only_default_variant or color_option == null
+          assign hide_color_picker = true
+        endif
+        assign color_pos_idx = color_option.position | minus: 1
+      -%}
+      {%- unless hide_color_picker -%}
+        <div class="instant-variant">
+          <div><p>Color</p></div>
+          <fieldset class="instant-variant-picker">
+            <legend class="instant-visually-hidden">{{ color_option.name }}</legend>
+            {%- for value in color_option.values -%}
+              {%- liquid
+                assign option_disabled = true
+                assign selected_variant = ''
+                for option1_name in variants_option1
+                  if color_option.position == 1 and option1_name == value and variants_option2[forloop.index0] == selected_options[1] and variants_option3[forloop.index0] == selected_options[2]
+                    assign option_disabled = false
+                  elsif color_option.position == 2 and option1_name == selected_options[0] and variants_option2[forloop.index0] == value and variants_option3[forloop.index0] == selected_options[2]
+                    assign option_disabled = false
+                  elsif color_option.position == 3 and option1_name == selected_options[0] and variants_option2[forloop.index0] == selected_options[1] and variants_option3[forloop.index0] == value
+                    assign option_disabled = false
+                  endif
+                endfor
+                for variant in product.variants
+                  if color_option.position == 1 and variant.option1 == value and variant.option2 == selected_options[1] and variant.option3 == selected_options[2]
+                    assign selected_variant = variant
+                  elsif color_option.position == 2 and variant.option1 == selected_options[0] and variant.option2 == value and variant.option3 == selected_options[2]
+                    assign selected_variant = variant
+                  elsif color_option.position == 3 and variant.option1 == selected_options[0] and variant.option2 == selected_options[1] and variant.option3 == value
+                    assign selected_variant = variant
+                  endif
+                endfor
+                if selected_variant.available == false
+                  assign option_disabled = true
+                endif
+                assign label_title = value
+                if option_disabled
+                  assign label_title = label_title | append: ' - Unavailable'
+                endif
+              -%}
+              <input
+                id="color-{{ section.id }}-{{ forloop.index0 }}"
+                value="{{ value | escape }}"
+                name="pdp__Color"
+                type="radio"
+                {%- if selected_options[color_pos_idx] == value -%} checked{%- endif -%}
+                {%- if option_disabled -%} data-instant-disabled="true"{%- endif -%}
+              >
+              <label for="color-{{ section.id }}-{{ forloop.index0 }}" class="variant" title="{{ label_title }}">{{ value }}</label>
+            {%- endfor -%}
+          </fieldset>
+        </div>
+      {%- endunless -%}
+
+      <!-- Variant: Storage -->
+      {%- liquid
+        assign storage_option = product.options_with_values | where: 'name', 'Storage' | first
+        if storage_option == null
+          assign storage_option = product.options_with_values[1]
+        endif
+        assign hide_storage_picker = false
+        if product.has_only_default_variant or storage_option == null
+          assign hide_storage_picker = true
+        endif
+        assign storage_pos_idx = storage_option.position | minus: 1
+      -%}
+      {%- unless hide_storage_picker -%}
+        <div class="instant-variant">
+          <div><p>Size</p></div>
+          <fieldset class="instant-variant-picker">
+            <legend class="instant-visually-hidden">{{ storage_option.name }}</legend>
+            {%- for value in storage_option.values -%}
+              {%- liquid
+                assign option_disabled = true
+                assign selected_variant = ''
+                for option1_name in variants_option1
+                  if storage_option.position == 1 and option1_name == value and variants_option2[forloop.index0] == selected_options[1] and variants_option3[forloop.index0] == selected_options[2]
+                    assign option_disabled = false
+                  elsif storage_option.position == 2 and option1_name == selected_options[0] and variants_option2[forloop.index0] == value and variants_option3[forloop.index0] == selected_options[2]
+                    assign option_disabled = false
+                  elsif storage_option.position == 3 and option1_name == selected_options[0] and variants_option2[forloop.index0] == selected_options[1] and variants_option3[forloop.index0] == value
+                    assign option_disabled = false
+                  endif
+                endfor
+                for variant in product.variants
+                  if storage_option.position == 1 and variant.option1 == value and variant.option2 == selected_options[1] and variant.option3 == selected_options[2]
+                    assign selected_variant = variant
+                  elsif storage_option.position == 2 and variant.option1 == selected_options[0] and variant.option2 == value and variant.option3 == selected_options[2]
+                    assign selected_variant = variant
+                  elsif storage_option.position == 3 and variant.option1 == selected_options[0] and variant.option2 == selected_options[1] and variant.option3 == value
+                    assign selected_variant = variant
+                  endif
+                endfor
+                if selected_variant.available == false
+                  assign option_disabled = true
+                endif
+                assign label_title = value
+                if option_disabled
+                  assign label_title = label_title | append: ' - Unavailable'
+                endif
+              -%}
+              <input
+                id="storage-{{ section.id }}-{{ forloop.index0 }}"
+                value="{{ value | escape }}"
+                name="pdp__Storage"
+                type="radio"
+                {%- if selected_options[storage_pos_idx] == value -%} checked{%- endif -%}
+                {%- if option_disabled -%} data-instant-disabled="true"{%- endif -%}
+              >
+              <label for="storage-{{ section.id }}-{{ forloop.index0 }}" class="variant" title="{{ label_title }}">{{ value }}</label>
+            {%- endfor -%}
+          </fieldset>
+        </div>
+      {%- endunless -%}
+
+      <!-- Variant: Condition -->
+      {%- liquid
+        assign condition_option = product.options_with_values | where: 'name', 'Condition' | first
+        if condition_option == null
+          assign condition_option = product.options_with_values[2]
+        endif
+        assign hide_condition_picker = false
+        if product.has_only_default_variant or condition_option == null
+          assign hide_condition_picker = true
+        endif
+        assign condition_pos_idx = condition_option.position | minus: 1
+      -%}
+      {%- unless hide_condition_picker -%}
+        <div class="instant-variant">
+          <div><p>Condition</p></div>
+          <fieldset class="instant-variant-picker">
+            <legend class="instant-visually-hidden">{{ condition_option.name }}</legend>
+            {%- for value in condition_option.values -%}
+              {%- liquid
+                assign option_disabled = true
+                assign selected_variant = ''
+                for option1_name in variants_option1
+                  if condition_option.position == 1 and option1_name == value and variants_option2[forloop.index0] == selected_options[1] and variants_option3[forloop.index0] == selected_options[2]
+                    assign option_disabled = false
+                  elsif condition_option.position == 2 and option1_name == selected_options[0] and variants_option2[forloop.index0] == value and variants_option3[forloop.index0] == selected_options[2]
+                    assign option_disabled = false
+                  elsif condition_option.position == 3 and option1_name == selected_options[0] and variants_option2[forloop.index0] == selected_options[1] and variants_option3[forloop.index0] == value
+                    assign option_disabled = false
+                  endif
+                endfor
+                for variant in product.variants
+                  if condition_option.position == 1 and variant.option1 == value and variant.option2 == selected_options[1] and variant.option3 == selected_options[2]
+                    assign selected_variant = variant
+                  elsif condition_option.position == 2 and variant.option1 == selected_options[0] and variant.option2 == value and variant.option3 == selected_options[2]
+                    assign selected_variant = variant
+                  elsif condition_option.position == 3 and variant.option1 == selected_options[0] and variant.option2 == selected_options[1] and variant.option3 == value
+                    assign selected_variant = variant
+                  endif
+                endfor
+                if selected_variant.available == false
+                  assign option_disabled = true
+                endif
+                assign label_title = value
+                if option_disabled
+                  assign label_title = label_title | append: ' - Unavailable'
+                endif
+              -%}
+              <input
+                id="condition-{{ section.id }}-{{ forloop.index0 }}"
+                value="{{ value | escape }}"
+                name="pdp__Condition"
+                type="radio"
+                {%- if selected_options[condition_pos_idx] == value -%} checked{%- endif -%}
+                {%- if option_disabled -%} data-instant-disabled="true"{%- endif -%}
+              >
+              <label for="condition-{{ section.id }}-{{ forloop.index0 }}" class="variant" title="{{ label_title }}">{{ value }}</label>
+            {%- endfor -%}
+          </fieldset>
+
+          <!-- Condition descriptions -->
+          {%- liquid
+            assign selected_condition = selected_options[condition_pos_idx]
+          -%}
+          {%- liquid
+            assign cond_val_0 = condition_option.values[0]
+            assign cond_val_1 = condition_option.values[1]
+            assign cond_val_2 = condition_option.values[2]
+          -%}
+          <div class="pdp-condition-desc" data-condition="{{ cond_val_0 | escape }}"{% unless selected_condition == cond_val_0 %} style="display:none"{% endunless %}>
+            <strong>Fair:</strong> The phone displays numerous marks, dents, and scratches on the frame, with visible scratches on the screen. However, the screen remains uncracked and fully intact. When equipped with a case, this phone will perform just as capably as any other for your daily needs. Battery health 80% and above.
+          </div>
+          <div class="pdp-condition-desc" data-condition="{{ cond_val_1 | escape }}"{% unless selected_condition == cond_val_1 %} style="display:none"{% endunless %}>
+            <strong>Good:</strong> The phone will exhibit noticeable indications of use, including scratches and blemishes on the frame and screen. The screen scratches are hardly noticeable when the phone is powered on. Battery health 80% and above.
+          </div>
+          <div class="pdp-condition-desc" data-condition="{{ cond_val_2 | escape }}"{% unless selected_condition == cond_val_2 %} style="display:none"{% endunless %}>
+            <strong>Superb:</strong> The phone you will receive is in superb condition. While there might be a few extremely faint scratches on the frame and screen, there are no significant signs of usage. Battery health 85% and above.
+          </div>
+        </div>
+      {%- endunless -%}
+
+      <div class="pdp-itb-heading"><h3>What's inside the box?</h3></div>
+    </div>
+  </div>
+
+  <!-- ===== IN-THE-BOX ===== -->
+  {%- liquid
+    assign product_rhgPIcOfy6rOQOZ4_handle = 'iphone-16'
+    assign product_rhgPIcOfy6rOQOZ4 = section.settings.product_rhgPIcOfy6rOQOZ4 | default: all_products[product_rhgPIcOfy6rOQOZ4_handle]
+  -%}
+  <div class="pdp-itb">
+    <div class="pdp-itb__card">
+      <div class="pdp-itb__img">
+        <img alt="" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/umjv6n19miYOUEBW/in-the-box.jpg?width=900" loading="eager" fetchpriority="high" width="1118" height="834">
+      </div>
+      <div class="pdp-itb__badges">
+        <div class="pdp-itb__badge">
+          <img alt="" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/3AaF31GjuBLBU587/warrenty1.jpg?width=80" width="36" height="20" loading="eager">
+          <h3>Upto 12 Months Warranty*</h3>
+        </div>
+        <div class="pdp-itb__badge">
+          <img alt="" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/XShWC6XhiyupMAfj/protect.jpg?width=80" width="36" height="21" loading="eager">
+          <h3>50+ Quality Checks</h3>
+        </div>
+        <div class="pdp-itb__badge">
+          <img alt="" src="https://cdn.instant.so/sites/lgjZGyx2fTSWkbrS/assets/oMO71fGSDwweZ0mf/delivery.jpg?width=80" width="36" height="26" loading="eager">
+          <h3>Free Delivery</h3>
+        </div>
+      </div>
+    </div>
+    <div class="pdp-itb__items">
+      <div class="pdp-itb__item">
+        <h3>Charging Accessories</h3>
+        <p>Each Grest device comes with a compatible Adapter and USB cable.</p>
+      </div>
+      <div class="pdp-itb__item">
+        <h3>Your device</h3>
+        <p>Your device is what matters most, we focus on it so you can start using it instantly.</p>
+      </div>
+      <div class="pdp-itb__item">
+        <h3>Warranty card</h3>
+        <p>We stand by our quality, your device comes with up to 12 months warranty* which can be availed online or at GREST STORE.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT SPECS ===== -->
+  {%- liquid
+    assign product_rhgPIcOfy6rOQOZ4_handle = 'iphone-16'
+    assign product_lIBNuA0ozw7NJcqb_handle = 'iphone-16'
+    assign product_UXk0TrRsrxGun9K9_handle = 'iphone-16'
+    assign product_lIBNuA0ozw7NJcqb = section.settings.product_lIBNuA0ozw7NJcqb | default: all_products[product_lIBNuA0ozw7NJcqb_handle]
+    assign product_UXk0TrRsrxGun9K9 = section.settings.product_UXk0TrRsrxGun9K9 | default: all_products[product_UXk0TrRsrxGun9K9_handle]
+  -%}
+  <div class="pdp-specs">
+    <div class="pdp-specs__heading"><h3>Product Details</h3></div>
+
+    {%- liquid
+      assign display_metafield = product_UXk0TrRsrxGun9K9.metafields.custom.rear_camera | metafield_text
+      assign show_display = true
+      if display_metafield == '12MP, 12MP, 12MP '
+        assign show_display = false
+      endif
+    -%}
+    {%- if show_display -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Display</span><span class="pdp-spec-value">6.7 inches, 110.2 cm2 (~89.8% screen-to-body ratio)</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign rear_cam_val = product_lIBNuA0ozw7NJcqb.metafields.custom.rear_camera | metafield_text
+      assign show_rear = false
+      if rear_cam_val == 'Dual – 48MP (wide f/1.6), 12MP (ultra-wide f/2.4)'
+        assign show_rear = true
+      endif
+    -%}
+    {%- if show_rear -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Rear Camera</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.rear_camera | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    <div class="pdp-spec-row"><span class="pdp-spec-label">Front Camera</span><span class="pdp-spec-value">12 MP, f/1.9, 23mm (wide)</span></div>
+
+    {%- liquid
+      assign storage_val = product_lIBNuA0ozw7NJcqb.metafields.custom.storage | metafield_text
+      assign show_storage = false
+      if storage_val == '128GB / 256GB / 512GB'
+        assign show_storage = true
+      endif
+    -%}
+    {%- if show_storage -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Storage</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.storage | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign auth_val = product_lIBNuA0ozw7NJcqb.metafields.custom.secure_authentication | metafield_text
+      assign show_auth = false
+      if auth_val == 'Face ID'
+        assign show_auth = true
+      endif
+    -%}
+    {%- if show_auth -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Secure Authentication</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.secure_authentication | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign cpu_val = product_lIBNuA0ozw7NJcqb.metafields.custom.processor | metafield_text
+      assign show_cpu = false
+      if cpu_val == 'Apple A18'
+        assign show_cpu = true
+      endif
+    -%}
+    {%- if show_cpu -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Processor</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.processor | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign sim_val = product_lIBNuA0ozw7NJcqb.metafields.custom.sim_card | metafield_text
+      assign show_sim = false
+      if sim_val == 'Nano sim and esim'
+        assign show_sim = true
+      endif
+    -%}
+    {%- if show_sim -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">SIM Card</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.sim_card | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign conn_val = product_lIBNuA0ozw7NJcqb.metafields.custom.connectors | metafield_text
+      assign show_conn = false
+      if conn_val == 'USB-C'
+        assign show_conn = true
+      endif
+    -%}
+    {%- if show_conn -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Connectors</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.connectors | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign bt_val = product_lIBNuA0ozw7NJcqb.metafields.custom.bluetooth | metafield_text
+      assign show_bt = false
+      if bt_val == ' 5.3'
+        assign show_bt = true
+      endif
+    -%}
+    {%- if show_bt -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Bluetooth</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.bluetooth | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign batt_val = product_lIBNuA0ozw7NJcqb.metafields.custom.battery | metafield_text
+      assign show_batt = false
+      if batt_val == '3561 mAh'
+        assign show_batt = true
+      endif
+    -%}
+    {%- if show_batt -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Battery</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.battery | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign size_val = product_lIBNuA0ozw7NJcqb.metafields.custom.size_and_weight | metafield_text
+      assign show_size = false
+      if size_val == '147.6 x 71.6 x 7.8 mm; 170g'
+        assign show_size = true
+      endif
+    -%}
+    {%- if show_size -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Size &amp; Weight</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.size_and_weight | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign os_val = product_lIBNuA0ozw7NJcqb.metafields.custom.operating_system | metafield_text
+      assign show_os = false
+      if os_val == ' iOS 18'
+        assign show_os = true
+      endif
+    -%}
+    {%- if show_os -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Operating System</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.operating_system | metafield_tag }}</span></div>
+    {%- endif -%}
+
+    {%- liquid
+      assign water_val = product_lIBNuA0ozw7NJcqb.metafields.custom.water_resistance | metafield_text
+      assign show_water = false
+      if water_val == 'IP68 (up to 6m for 30 min)'
+        assign show_water = true
+      endif
+    -%}
+    {%- if show_water -%}
+      <div class="pdp-spec-row"><span class="pdp-spec-label">Water Resistance</span><span class="pdp-spec-value">{{ product_lIBNuA0ozw7NJcqb.metafields.custom.water_resistance | metafield_tag }}</span></div>
+    {%- endif -%}
+  </div>
+
+  <!-- ===== ACCORDION ===== -->
+  <div class="pdp-accordion">
+    <div class="pdp-acc open">
+      <button class="pdp-acc__btn" type="button">
+        <h3>Ingredients</h3>
+        <svg class="pdp-acc__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+      </button>
+      <div class="pdp-acc__content">
+        <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</h3>
+      </div>
+    </div>
+    <div class="pdp-acc">
+      <button class="pdp-acc__btn" type="button">
+        <h3>Frequently Asked</h3>
+        <svg class="pdp-acc__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+      </button>
+      <div class="pdp-acc__content">
+        <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</h3>
+      </div>
+    </div>
+    <div class="pdp-acc">
+      <button class="pdp-acc__btn" type="button">
+        <h3>Shipping &amp; Returns</h3>
+        <svg class="pdp-acc__icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+      </button>
+      <div class="pdp-acc__content">
+        <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variant + selling plan data for JS -->
+  <script type="application/json" id="variants__pdp-{{ section.id }}">{{ product.variants | json }}</script>
+  <script type="application/json" id="options__pdp-{{ section.id }}">{{ product.options_with_values | json }}</script>
+  {%- assign selling_plans_json = '' -%}
+  {%- for variant in product.variants -%}
+    {%- for allocation in variant.selling_plan_allocations -%}
+      {%- capture allocation_json -%}{"variantId":"{{ variant.id }}","sellingPlanId":"{{ allocation.selling_plan.id }}","sellingPlanName":"{{ allocation.selling_plan.name | escape }}","price":"{{ allocation.price | money | escape }}","compareAtPrice":"{{ allocation.compare_at_price | money | escape }}"}{%- endcapture -%}
+      {%- assign selling_plans_json = selling_plans_json | append: allocation_json | append: ',' -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign selling_plans_json_array = selling_plans_json | split: ',' -%}
+  {%- if selling_plans_json_array.size > 0 -%}
+    <script type="application/json" id="selling_plans__pdp-{{ section.id }}">[{{ selling_plans_json | remove_last: ',' }}]</script>
+  {%- endif -%}
+
+</form>
+</div>
+
+<script>
+(function () {
+  var sid = '{{ section.id }}';
+  var pdp = document.getElementById('pdp-' + sid);
+  if (!pdp) return;
+
+  /* ---- Gallery ---- */
+  var slides = Array.from(pdp.querySelectorAll('.pdp-slide'));
+  var thumbs = Array.from(pdp.querySelectorAll('.pdp-thumb'));
+  var cur = 0;
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    thumbs[cur].classList.remove('active');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    thumbs[cur].classList.add('active');
+  }
+
+  thumbs.forEach(function (t) {
+    t.addEventListener('click', function () { goTo(parseInt(t.dataset.slide)); });
+  });
+  var prevBtn = pdp.querySelector('.pdp-nav--prev');
+  var nextBtn = pdp.querySelector('.pdp-nav--next');
+  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(cur - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(cur + 1); });
+
+  /* ---- Variant selection ---- */
+  var variantsData = JSON.parse(document.getElementById('variants__pdp-' + sid).textContent);
+  var optionsData  = JSON.parse(document.getElementById('options__pdp-' + sid).textContent);
+  var moneyFormat  = {{ shop.money_format | json }};
+
+  function formatMoney(cents) {
+    return moneyFormat.replace('{{amount}}', (cents / 100).toFixed(2))
+                      .replace('{{amount_with_comma_separator}}', (cents / 100).toLocaleString('en-IN', {minimumFractionDigits: 2}))
+                      .replace('{{amount_no_decimals}}', Math.round(cents / 100));
+  }
+
+  function getSelectedOptions() {
+    var opts = {};
+    pdp.querySelectorAll('.instant-variant-picker input[type="radio"]:checked').forEach(function (inp) {
+      opts[inp.name.replace('pdp__', '')] = inp.value;
+    });
+    return opts;
+  }
+
+  function findVariant(opts) {
+    return variantsData.find(function (v) {
+      return optionsData.every(function (opt, i) {
+        var key = opt.name;
+        return !opts[key] || opts[key] === v.options[i];
+      });
+    });
+  }
+
+  function updatePage(variant) {
+    if (!variant) return;
+
+    var priceEl   = document.getElementById('pdp-price-' + sid);
+    var compareEl = document.getElementById('pdp-compare-' + sid);
+    var saveEl    = document.getElementById('pdp-save-' + sid);
+    var atcLink   = document.getElementById('pdp-atc-link-' + sid);
+    var atcText   = document.getElementById('pdp-atc-text-' + sid);
+    var bzBtn     = document.getElementById('bzCheckoutId');
+
+    if (priceEl)   priceEl.textContent   = formatMoney(variant.price);
+    if (compareEl) compareEl.textContent = variant.compare_at_price > variant.price ? formatMoney(variant.compare_at_price) : '';
+    if (saveEl && variant.compare_at_price > variant.price) {
+      var pct = Math.round((variant.compare_at_price - variant.price) * 100 / variant.compare_at_price);
+      saveEl.textContent = pct + '%';
+      saveEl.style.display = '';
+    } else if (saveEl) {
+      saveEl.style.display = 'none';
+    }
+
+    if (atcLink) {
+      if (variant.available) {
+        atcLink.href = '/cart/' + variant.id + ':1?storefront=true';
+        atcLink.classList.remove('sold-out');
+        if (atcText) atcText.textContent = 'Add To Cart';
+        if (bzBtn) bzBtn.style.display = 'block';
+      } else {
+        atcLink.classList.add('sold-out');
+        if (atcText) atcText.textContent = 'Sold Out';
+        if (bzBtn) bzBtn.style.display = 'none';
+      }
+    }
+
+    // Update URL
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set('variant', variant.id);
+      window.history.replaceState({}, '', url.toString());
+    } catch (e) {}
+  }
+
+  pdp.querySelectorAll('.instant-variant-picker input[type="radio"]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      // Condition description toggle
+      if (inp.name === 'pdp__Condition') {
+        pdp.querySelectorAll('.pdp-condition-desc').forEach(function (d) {
+          d.style.display = d.dataset.condition === inp.value ? '' : 'none';
+        });
+      }
+      var variant = findVariant(getSelectedOptions());
+      updatePage(variant);
+    });
+  });
+
+  /* ---- Accordion ---- */
+  pdp.querySelectorAll('.pdp-acc__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btn.closest('.pdp-acc').classList.toggle('open');
+    });
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Product Template",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product_rhgPIcOfy6rOQOZ4",
+      "label": "In-the-box product"
+    },
+    {
+      "type": "product",
+      "id": "product_lIBNuA0ozw7NJcqb",
+      "label": "Specs product"
+    },
+    {
+      "type": "product",
+      "id": "product_UXk0TrRsrxGun9K9",
+      "label": "Display spec product"
+    }
+  ]
+}
+{% endschema %}

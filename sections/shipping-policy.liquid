@@ -1,0 +1,470 @@
+{% comment %}
+  Section: Shipping Policy
+  Design: Matches Privacy Policy (harsh4.liquid) layout
+{% endcomment %}
+
+<div class="shipping-policy-section" data-section-id="{{ section.id }}">
+  {%- style -%}
+    .shipping-policy-section {
+      --primary: #eb2652;
+      --neutral: #e7e7e7;
+      --white: #ffffff;
+      --black: #000000;
+      --text-light: #333333;
+      --text-secondary: #666666;
+      --border-light: #f0f0f0;
+
+      background: var(--white);
+      color: var(--text-light);
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 20px;
+      line-height: 1.8;
+    }
+
+    @media screen and (min-width: 769px) {
+      .shipping-policy-section {
+        padding: {{ section.settings.padding_top }}px 60px {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    /* ===== Container ===== */
+    .shipping-policy-section .sp-container {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+
+    /* ===== Header ===== */
+    .shipping-policy-section .sp-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding-bottom: 40px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .shipping-policy-section .sp-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--black);
+      letter-spacing: -1px;
+    }
+
+    .shipping-policy-section .sp-header p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ===== Layout ===== */
+    .shipping-policy-section .sp-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media screen and (min-width: 1024px) {
+      .shipping-policy-section .sp-content {
+        grid-template-columns: 280px 1fr;
+        gap: 50px;
+      }
+    }
+
+    /* ===== Sidebar ===== */
+    .shipping-policy-section .sp-nav {
+      position: sticky;
+      top: 135px;
+      height: fit-content;
+      background: var(--border-light);
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--neutral);
+      margin-top: 20px;
+    }
+
+    .shipping-policy-section .sp-nav h3 {
+      font-size: 0.95rem;
+      color: var(--black);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .shipping-policy-section .sp-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .shipping-policy-section .sp-nav li {
+      margin-bottom: 6px;
+    }
+
+    .shipping-policy-section .sp-nav li::before {
+      content: attr(data-number) ". ";
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .shipping-policy-section .sp-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s ease;
+      padding: 5px 10px;
+      display: inline;
+      border-radius: 4px;
+    }
+
+    .shipping-policy-section .sp-nav a:hover {
+      color: var(--black);
+    }
+
+    /* ===== Main ===== */
+    .shipping-policy-section .sp-main {
+      min-width: 0;
+    }
+
+    .shipping-policy-section .sp-section {
+      margin-bottom: 50px;
+      scroll-margin-top: 180px;
+    }
+
+    .shipping-policy-section .sp-section h2 {
+      font-size: 1.9rem;
+      color: var(--black);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--neutral);
+      font-weight: 700;
+    }
+
+    .shipping-policy-section .sp-section h3 {
+      font-size: 1.3rem;
+      color: var(--black);
+      margin-top: 25px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .shipping-policy-section .sp-section p {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .shipping-policy-section .sp-section ul,
+    .shipping-policy-section .sp-section ol {
+      margin: 18px 0 18px 30px;
+      padding: 0;
+    }
+
+    .shipping-policy-section .sp-section li {
+      margin-bottom: 14px;
+      color: var(--text-light);
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    .shipping-policy-section .sp-section strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .shipping-policy-section .sp-section a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .shipping-policy-section .sp-section a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Highlight box ===== */
+    .shipping-policy-section .sp-note {
+      background: #fff8f9;
+      border-left: 4px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+    }
+
+    .shipping-policy-section .sp-note p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    /* ===== Contact box ===== */
+    .shipping-policy-section .contact-box {
+      background: transparent;
+      border: none;
+      border-left: 4px solid var(--primary);
+      padding: 30px 0 30px 30px;
+      margin-top: 40px;
+    }
+
+    .shipping-policy-section .contact-box h3 {
+      color: var(--black);
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .shipping-policy-section .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+
+    .shipping-policy-section .contact-info a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .shipping-policy-section .contact-info a:hover {
+      color: var(--black);
+      text-decoration: underline;
+    }
+
+    /* ===== Footer ===== */
+    .shipping-policy-section .last-updated {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 50px;
+      padding-top: 25px;
+      border-top: 1px solid var(--neutral);
+      text-align: center;
+      font-weight: 300;
+    }
+
+    /* ===== Responsive ===== */
+    @media screen and (max-width: 768px) {
+      .shipping-policy-section .sp-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .shipping-policy-section .sp-section h2 {
+        font-size: 1.5rem;
+      }
+
+      .shipping-policy-section .sp-section h3 {
+        font-size: 1.15rem;
+      }
+
+      .shipping-policy-section .sp-section {
+        scroll-margin-top: 20px;
+      }
+
+      .shipping-policy-section .sp-nav {
+        position: relative;
+        top: 0;
+      }
+
+      .shipping-policy-section .sp-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="sp-container">
+
+    <!-- Header -->
+    <div class="sp-header">
+      <h1>Shipping Policy</h1>
+      <p>Everything you need to know about how we process, pack, and deliver your order.</p>
+    </div>
+
+    <!-- Content -->
+    <div class="sp-content">
+
+      <!-- Sidebar -->
+      <div class="sp-nav">
+        <h3>Quick Links</h3>
+        <ul>
+          <li data-number="1"><a href="#sp-promise">Our Shipping Promise</a></li>
+          <li data-number="2"><a href="#sp-processing">Order Processing</a></li>
+          <li data-number="3"><a href="#sp-delivery">Delivery &amp; Timelines</a></li>
+          <li data-number="4"><a href="#sp-tracking">Order Tracking</a></li>
+          <li data-number="5"><a href="#sp-packaging">Packaging</a></li>
+          <li data-number="6"><a href="#sp-note">Please Note</a></li>
+          <li data-number="7"><a href="#sp-returns">Replacement &amp; Warranty</a></li>
+          <li data-number="8"><a href="#sp-contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Main -->
+      <div class="sp-main">
+
+        <!-- 1. Our Shipping Promise -->
+        <div class="sp-section" id="sp-promise">
+          <h2>1. Our Shipping Promise</h2>
+          <p>At Grest, we promise stress-free shipping for all your orders. We ensure this by focusing on key aspects like proper packaging, timely delivery, order updates, and assistance from our reliable logistics partners.</p>
+          <p>Once your order is placed, relax knowing that we've got it covered. Timely delivery matters most to us — and we've teamed up with top courier services to make sure your device reaches you safely and on time.</p>
+        </div>
+
+        <!-- 2. Order Processing -->
+        <div class="sp-section" id="sp-processing">
+          <h2>2. Order Processing</h2>
+          <p>All orders are typically processed within <strong>48 hours</strong> of placement, subject to product availability and payment confirmation.</p>
+          <ul>
+            <li>Orders placed on weekdays before cut-off time are processed the same or next business day.</li>
+            <li>Orders placed on weekends or public holidays are processed on the next working day.</li>
+            <li>You will receive an order confirmation email immediately after placing your order.</li>
+          </ul>
+        </div>
+
+        <!-- 3. Delivery & Timelines -->
+        <div class="sp-section" id="sp-delivery">
+          <h2>3. Delivery &amp; Timelines</h2>
+          <p>Delivery timelines depend on your shipping address and product availability. Estimated timelines are:</p>
+          <ul>
+            <li><strong>Metro cities:</strong> 2–4 working days after dispatch.</li>
+            <li><strong>Tier 2 &amp; Tier 3 cities:</strong> 4–7 working days after dispatch.</li>
+            <li><strong>Remote areas:</strong> 7–10 working days after dispatch.</li>
+          </ul>
+          <div class="sp-note">
+            <p>Actual delivery time depends on product availability and your shipping address. Unforeseen delays due to logistics or weather may occasionally affect timelines.</p>
+          </div>
+        </div>
+
+        <!-- 4. Order Tracking -->
+        <div class="sp-section" id="sp-tracking">
+          <h2>4. Order Tracking</h2>
+          <p>We'll keep you informed at every step — from placing your order to delivery. Once your order is dispatched, you will receive:</p>
+          <ul>
+            <li>A dispatch confirmation with your courier tracking number.</li>
+            <li>Real-time tracking updates via SMS or email.</li>
+            <li>Delivery confirmation once the order is received.</li>
+          </ul>
+          <p>You can track your order anytime by visiting our website or contacting our customer support.</p>
+        </div>
+
+        <!-- 5. Packaging -->
+        <div class="sp-section" id="sp-packaging">
+          <h2>5. Packaging</h2>
+          <p>All devices are carefully inspected and packed before dispatch. We use protective packaging to ensure your device arrives in the same condition it left our facility.</p>
+          <ul>
+            <li>Each device is tested and quality-checked before packing.</li>
+            <li>Accessories and documents are included as specified on the product page.</li>
+            <li>Fragile items are bubble-wrapped and secured to prevent transit damage.</li>
+          </ul>
+        </div>
+
+        <!-- 6. Please Note -->
+        <div class="sp-section" id="sp-note">
+          <h2>6. Please Note</h2>
+          <ul>
+            <li>The warranty is valid only for devices purchased from Grest and can be availed by the person whose name appears on the invoice.</li>
+            <li>Warranty is <strong>not transferable</strong> between devices or if the device is sold or transferred to another individual.</li>
+            <li>Grest is not responsible for delays caused by incorrect or incomplete shipping addresses provided at the time of order.</li>
+            <li>In case of non-delivery or failed delivery attempts, please contact our support team within 48 hours.</li>
+          </ul>
+        </div>
+
+        <!-- 7. Replacement & Warranty -->
+        <div class="sp-section" id="sp-returns">
+          <h2>7. Replacement &amp; Warranty</h2>
+
+          <h3>How to Claim Warranty</h3>
+          <p>To claim your warranty, follow these steps:</p>
+          <ol>
+            <li>Share a short video of the device demonstrating the issue to <a href="mailto:care@grest.in">care@grest.in</a>.</li>
+            <li>Send your phone number, order number, or IMEI number to <a href="mailto:care@grest.in">care@grest.in</a>.</li>
+            <li>Our team will acknowledge your claim within 24 hours and guide you through the next steps.</li>
+          </ol>
+
+          <h3>Replacement Window</h3>
+          <p>If you're dissatisfied with your purchase, you may request a replacement within <strong>7 days</strong> of the delivery date. Ensure the complete package — device, accessories, and box — is returned within this window.</p>
+          <div class="sp-note">
+            <p>Our <strong>7-day replacement policy</strong> allows you to get a replacement if the device has an issue, subject to the applicable replacement terms and conditions. Your satisfaction is our priority.</p>
+          </div>
+        </div>
+
+        <!-- 8. Contact -->
+        <div class="sp-section" id="sp-contact">
+          <h2>8. Contact Us</h2>
+          <p>Have questions about your shipment or order? Our support team is always ready to help.</p>
+
+          <div class="contact-box">
+            <h3>Contact Information</h3>
+            <div class="contact-info">
+              <div>
+                <strong>Helpline:</strong><br>
+                <a href="tel:+918800901200">+91 8800901200</a> (Monday–Saturday: 10:00 AM – 7:00 PM)
+              </div>
+              <div>
+                <strong>Email:</strong><br>
+                <a href="mailto:care@grest.in">care@grest.in</a>
+              </div>
+              <div>
+                <strong>Website:</strong><br>
+                <a href="http://www.grest.in">www.grest.in</a>
+              </div>
+              <div>
+                <strong>Registered Office:</strong><br>
+                Khasra No. 34/22, Ground Floor, NK Tower, Kanhai Road,<br>
+                Sector-45, Gurugram, Haryana-122003
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Last Updated -->
+        <div class="last-updated">
+          <p><strong>Last Updated: April 01, 2026</strong></p>
+          <p>© 2026 Radical Retail Private Limited. All rights reserved.</p>
+          <p style="margin-top: 15px; font-size: 0.9rem;">This Shipping Policy is effective immediately and supersedes all previous shipping policies.</p>
+        </div>
+
+      </div><!-- /sp-main -->
+    </div><!-- /sp-content -->
+  </div><!-- /sp-container -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</div>
+
+{% schema %}
+{
+  "name": "Shipping Policy",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "presets": [{ "name": "Shipping Policy" }]
+}
+{% endschema %}

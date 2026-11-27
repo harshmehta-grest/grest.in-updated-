@@ -1,0 +1,261 @@
+<section class="recent-news-section page-width" data-section-id="{{ section.id }}">
+  <div class="recent-news-header">
+    <h2>Recent News</h2>
+    <a href="/blogs/news" class="see-all">See all</a>
+  </div>
+
+  <div class="recent-news-slider">
+    {% assign blog_handle = section.settings.blog | default: 'news' %}
+    {% assign articles = blogs[blog_handle].articles | slice: 0, 6 %}
+
+    {% for article in articles %}
+      <div class="news-card">
+        <a href="{{ article.url }}">
+          <div class="news-image">
+            {% if article.image %}
+              <img src="{{ article.image | img_url: '600x400' }}" alt="{{ article.title }}">
+            {% else %}
+              <img src="//cdn.shopify.com/s/files/1/0000/0001/t/1/assets/no-image.png" alt="No image">
+            {% endif %}
+          </div>
+          <div class="news-content">
+            <h3>{{ article.title | truncate: 70 }}</h3>
+            <p>{{ article.excerpt_or_content | strip_html | truncate: 60 }}</p>
+            <span class="news-date">{{ article.published_at | date: "%-d %b %Y" }}</span>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <button class="news-slider-next">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</section>
+<style>
+.recent-news-section {
+
+  padding: 80px 110px;
+  position: relative;
+  overflow: hidden; /* ✅ Prevents scrollbar line showing outside section */
+}
+
+/* Hide scrollbar (cross-browser) */
+.recent-news-slider::-webkit-scrollbar {
+  display: none;
+}
+.recent-news-slider {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.recent-news-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0px;
+}
+
+.recent-news-header h2 {
+
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.recent-news-header .see-all {
+  color: #eb2852;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.recent-news-slider {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden; /* ✅ Hides vertical scrollbar trace */
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  margin-bottom: -10px; /* ✅ Removes subpixel overflow line */
+}
+
+/* Hide scrollbar again for extra safety */
+.recent-news-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.news-card {
+  flex: 0 0 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+}
+
+.news-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.news-image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 12px 14px 16px;
+}
+
+.news-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.news-content p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.news-date {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.news-slider-next {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+  padding: 8px;
+  z-index: 5;
+  display:none;
+
+}
+
+.news-slider-next svg {
+  color: #333;
+}
+/* =========================================
+   RESPONSIVE FIX – RECENT NEWS
+========================================= */
+
+/* -------- Tablet -------- */
+@media (max-width: 1024px) {
+
+  .recent-news-section {
+    padding: 60px 40px !important;
+  }
+
+  .news-card {
+    flex: 0 0 280px;
+  }
+
+  .recent-news-header h2 {
+    font-size: 26px;
+  }
+}
+
+
+/* -------- Mobile -------- */
+@media (max-width: 750px) {
+
+  .recent-news-section {
+    padding: 40px 16px !important;
+  }
+
+  .recent-news-header {
+    margin-bottom: 12px;
+  }
+
+  .recent-news-header h2 {
+    font-size: 22px;
+  }
+
+  .recent-news-header .see-all {
+    font-size: 14px;
+  }
+
+  /* Slider spacing */
+  .recent-news-slider {
+    gap: 14px !important;
+    padding-bottom: 6px;
+  }
+
+  /* Card size smaller */
+  .news-card {
+    flex: 0 0 240px;
+    border-radius: 10px;
+  }
+
+  /* Image height reduce */
+  .news-image img {
+    height: 140px;
+  }
+
+  /* Text scaling */
+  .news-content {
+    padding: 10px 12px 14px;
+  }
+
+  .news-content h3 {
+    font-size: 0.9rem;
+  }
+
+  .news-content p {
+    font-size: 0.8rem;
+  }
+
+  .news-date {
+    font-size: 0.7rem;
+  }
+
+  /* Hide arrow button (bad UX on mobile swipe) */
+  .news-slider-next {
+    display: none !important;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.querySelector('.recent-news-section[data-section-id="{{ section.id }}"]');
+  const slider = section.querySelector('.recent-news-slider');
+  const nextBtn = section.querySelector('.news-slider-next');
+
+  nextBtn.addEventListener('click', () => {
+    slider.scrollBy({ left: 350, behavior: 'smooth' });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Recent News",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Select Blog"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recent News"
+    }
+  ]
+}
+{% endschema %}
+

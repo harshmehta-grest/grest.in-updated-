@@ -1,0 +1,1348 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .faq-root {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 769px) {
+    #shopify-section-{{ section.id }} .faq-root {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .faq-root { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .faq-heading-bar { background: #ec2b53; display: flex; align-items: center; justify-content: center; padding: 50px 20px; width: 100%; box-sizing: border-box; }
+  .faq-heading-bar .faq-heading-text { color: #fff; font-size: 30px; font-weight: 700; }
+  .faq-body { max-width: 1200px; margin: 0 auto; padding: 30px 20px 50px; box-sizing: border-box; }
+  .faq-col-label { color: #2e3280; font-size: 25px; font-weight: 700; }
+  .faq-col-subtitle { color: #000; font-size: 14px; font-weight: 400; line-height: 1.38; padding: 10px 0 20px; }
+  .faq-group-title { color: #2e3280; font-size: 25px; font-weight: 700; padding: 20px 0; }
+  .faq-accordion { border: 1px solid #dadada; margin: 0; padding: 0; }
+  .faq-item { overflow: hidden; padding: 0 10px; }
+  .faq-item-btn { align-items: center; background: none; border: none; cursor: pointer; display: flex; flex-direction: row; justify-content: space-between; padding: 16px 0; width: 100%; text-align: left; font-family: inherit; gap: 12px; }
+  .faq-item-q { color: #0a0a0a; font-size: 14px; font-weight: 500; flex: 1; }
+  .faq-icon { color: #000; height: 20px; width: 20px; flex-shrink: 0; transition: transform 125ms ease-in-out; }
+  .faq-item.open .faq-icon { transform: rotate(180deg); }
+  .faq-item-content { display: none; }
+  .faq-item.open .faq-item-content { display: block; }
+  .faq-item-a { color: #0a0a0a; font-size: 14px; font-weight: 300; line-height: 1.38; padding: 0 0 24px; }
+  .faq-video { position: relative; width: 100%; padding-bottom: 56.5%; margin-top: 32px; overflow: hidden; }
+  .faq-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .faq-price-note { color: #666; font-size: 13px; font-style: italic; text-align: center; margin: 24px 0 0; }
+{%- endstyle -%}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<div class="faq-root">
+  <div class="faq-heading-bar">
+    <div class="faq-heading-text">{{ section.settings.text_snmfivamKdu9PNEf }}</div>
+  </div>
+
+  <div class="faq-body">
+    <div class="faq-col-label">{{ section.settings.text_Aeimtp7MvUqfHtgT }}</div>
+    <div class="faq-col-subtitle">{{ section.settings.text_r94leClb34203Hf2 }}</div>
+
+    <!-- Group 1: Why Refurbished Devices -->
+    <div class="faq-group">
+      <div class="faq-group-title">{{ section.settings.text_jIBF5tbSPsLCYTti }}</div>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_L9DNNJWA1lP2wtsW }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_3Fefkz1g6UyO7EY2 }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_XYc2qpzvGVlMUXmF }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_T7MRI0CgLCfrZnWS }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_UM9DQx57eA9TZJFK }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_0SwPSINoJzqqfdZR }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_Qf6asZZgxd3FQlJr }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_LxHCkdxSLu6wzV7F }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_uR13pkrnG92D3xf0 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_HKHfoua97vyWGH2v }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_bZF6laI7KSq6vKGg }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_zisH3oDJkH6ak8as }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_8OmqCThJRJtff9IX }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_LCaJSMlecDjIQPeB }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 2: Process and Checks -->
+    <div class="faq-group">
+      <div class="faq-group-title">{{ section.settings.text_oNvFDwiHKk2Gw0Lm }}</div>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_baunJApcSLtgQnxU }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_Adi1l0NrQmXbsL3c }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_52cdPSbjR1Ac1W9n }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_MoGgHq3FHcRWi95O }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_3LPZmhFsjv7YNjoB }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_gvieujVOnUHVHxCv }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_pr77l8Ay23sKM8fp }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_GrBQsBEaNtBmoSQB }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_4tdRQLydKbvxGQOo }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_lpSN7NLzvVsenDIB }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_xrx74jQI1w7DikuO }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_WxZoikyoJ99GDCWf }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_qSLRsRdEcUWV3PX8 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_TYrunSw7dNchjx91 }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 3: Warranty -->
+    <div class="faq-group">
+      <div class="faq-group-title">{{ section.settings.text_x4dOz4yZ6uNDSxy8 }}</div>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_pFAQa607zSG58Ub0 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_NPyAPRM41zzqYZ1P }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_3JM74CNFbHxnW29b }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_nMS4fhEun1xKS4SO }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_DhsPdGuSqk40OpL8 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_w53gDUSHCbGrbryd }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_tL1ESAur4D7DstzE }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_JNjLV2YmldpXepGB }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_YSCrfu41LT16Y5lr }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_ZnTe5UVVgVnIgxUw }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_J2wiX0F7kavoh7lS }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_sfUrA7XD2MnOZ1U4 }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_hc7ee2234qpIjGAp }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_p5Qi3n46tbqLgXWj }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_0uJA6Lm6zg2ArI78 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_VVBjBdFF6li2Gj5N }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_0WJvO4lVqaO7RnAH }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_4MzuOFAHjEM1OtlA }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 4: Payment Related -->
+    <div class="faq-group">
+      <div class="faq-group-title">{{ section.settings.text_kSH7atFD138RBzb1 }}</div>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_LaBKdb5pFaHUBk7b }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_lCLxD5FwLa5oAgC5 }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_msA6ugNkunxZL3Sz }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_6BhEI0XBKSq54FH8 }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_2WvnglczLM6fHct0 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_Z3i6G5mQWaOf8eon }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_9ua4sAQ9sqxg4QQw }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_Vn4hKLLnL4gNzj8r }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_E4ryINf3FyqXCkO9 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_2Z8o7mmsOFuubvOv }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_2EnNjuxeW5p7JBQ0 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_WQDoAgEf93C2Jnbf }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 5: Delivery Related -->
+    <div class="faq-group">
+      <div class="faq-group-title">{{ section.settings.text_boKp7Xmex8cSnxVf }}</div>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_xgesUrEHwJWrjmjr }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_c9prrxWqzKgcbFjh }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_Lz2eMEN78f2XQE3o }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_esmmzY3gYNBZ48WO }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_OVOMog4Elx0f29Mq }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_R1Syeh2WRAnnf1he }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_hivbfBA25Wsxy4kF }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_aNK1l5qqaBeBMqVL }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_2EYOVqmHX5RK4Eb3 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_8kNAZ5WsTt2quiov }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_hBX8vHprpcwGSdav }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_OoIZgJcu6ZrztO5Q }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_QxLYEsD1rSLXXyRN }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_JIoYB8ivxe4zyQHA }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 6: Device Troubleshooting -->
+    <div class="faq-group">
+      <div class="faq-group-title">{{ section.settings.text_KaSA1HsUSbBxFqxL }}</div>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_jR1wdTqD0MpG39iZ }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_R7NC20HnxC9uGDAO }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_IqhJGn3Alg3PzWsm }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_4k10EjIH9hoD7oF3 }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_IxPVg2DFm2Yn6doW }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_rETXn5nMVWI092BM }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_dG6p5OGSWHfz5UbR }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_6FIgi0Dl5RMqPdGE }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_smKYWPC9w0qCL5yf }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_yIi4611FDJn51poS }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_bzoDSosXYpL9v5F7 }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_Bl9qLfkj1O7ubSC8 }}</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item-btn" type="button"><span class="faq-item-q">{{ section.settings.text_DAEymyfnpVZTQZdR }}</span><svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <div class="faq-item-content"><div class="faq-item-a">{{ section.settings.text_FtBPhePfSHVQjVJL }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-video">
+      <iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/wGREV1W2Mi4?si=8wcSVfJp0wpeIUW1&autoplay=1&color=white&enablejsapi=1&state=1&modestbranding=1&loop=0&mute=1&playsinline=1" title="What are Refurbished Phones?"></iframe>
+    </div>
+
+    <p class="faq-price-note">*Prices are subject to change without prior notice.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.faq-item-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = this.closest('.faq-item');
+      var accordion = item.closest('.faq-accordion');
+      accordion.querySelectorAll('.faq-item.open').forEach(function (o) {
+        if (o !== item) o.classList.remove('open');
+      });
+      item.classList.toggle('open');
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Faq",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ]
+  },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text_snmfivamKdu9PNEf",
+      "label": "Text",
+      "default": "<h3><strong>Frequently Asked Questions</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Aeimtp7MvUqfHtgT",
+      "label": "Text",
+      "default": "<h3><strong>FAQs</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_1XDnGzp8pUCGa3OE",
+      "label": "Text",
+      "default": "<p>Why should I buy a refurbished iPhone instead of a new one?</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_r94leClb34203Hf2",
+      "label": "Text",
+      "default": "<h3>Know about our seamless buying process, transparent buying policies, swift shipping, robust warranty coverage and more.</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_jIBF5tbSPsLCYTti",
+      "label": "Text",
+      "default": "<h3><strong>1. Why Refurbished Devices</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_L9DNNJWA1lP2wtsW",
+      "label": "Text",
+      "default": "<h3><strong>What does “refurbished iPhone” mean at Grest?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_3Fefkz1g6UyO7EY2",
+      "label": "Text",
+      "default": "<p>A refurbished iPhone at Grest is a pre-owned device that has been carefully restored to full working condition by our certified experts. Every phone undergoes a rigorous 50+ quality checks from hardware to software before being graded and made available for sale. Unlike “used” phones sold without checks, Grest devices are professionally tested, certified, and backed by warranty, so you get performance you can trust.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_XYc2qpzvGVlMUXmF",
+      "label": "Text",
+      "default": "<h3><strong>How is a refurbished device different from a second-hand or used phone?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_T7MRI0CgLCfrZnWS",
+      "label": "Text",
+      "default": "<p>A used phone is sold in “as-is” condition, with no guarantee of quality or performance. A refurbished iPhone at Grest, however, goes through repairs, part replacements (if required), and 50+ quality checks. We also verify authenticity, sanitize data, reset the system, and certify it for sale. The difference is simple: used is uncertain, refurbished is assured.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_UM9DQx57eA9TZJFK",
+      "label": "Text",
+      "default": "<h3><strong>Why should I buy a refurbished iPhone instead of a new one?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_0SwPSINoJzqqfdZR",
+      "label": "Text",
+      "default": "<p>With a refurbished iPhone, you get the same Apple experience at up to 60% lower cost. It’s a smarter purchase because you’re not just saving money, you’re also helping reduce e-waste. For many of our customers, buying refurbished means owning aspirational devices without overspending.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Qf6asZZgxd3FQlJr",
+      "label": "Text",
+      "default": "<h3><strong>Are refurbished iPhones at Grest as reliable as brand-new ones?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_LxHCkdxSLu6wzV7F",
+      "label": "Text",
+      "default": "<p>Yes. Each phone is professionally tested, graded, and certified, ensuring it performs just like new. With up to 12 months warranty* included, you can be confident you’re getting a reliable device.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_uR13pkrnG92D3xf0",
+      "label": "Text",
+      "default": "<h3><strong>Do refurbished devices come with original parts?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_HKHfoua97vyWGH2v",
+      "label": "Text",
+      "default": "<p>Wherever possible, we retain original Apple parts. If replacements are needed, we use high-quality, compatible parts that pass all technical and performance standards. Battery and display are given special attention, as these matter most to performance.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_bZF6laI7KSq6vKGg",
+      "label": "Text",
+      "default": "<h3><strong>How does buying refurbished help the environment?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_zisH3oDJkH6ak8as",
+      "label": "Text",
+      "default": "<p>By choosing refurbished, you’re reducing e-waste, saving resources, and contributing to a circular economy,without compromising on style or quality.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_8OmqCThJRJtff9IX",
+      "label": "Text",
+      "default": "<h3><strong>Will people know if I am using a refurbished iPhone?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_LCaJSMlecDjIQPeB",
+      "label": "Text",
+      "default": "<p>No, there’s no visible difference. A Grest refurbished iPhone looks, feels, and functions like new. Only your wallet (and the planet) will know the difference.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_oNvFDwiHKk2Gw0Lm",
+      "label": "Text",
+      "default": "<h3><strong>2. Process and Checks</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_baunJApcSLtgQnxU",
+      "label": "Text",
+      "default": "<h3><strong>What quality checks does Grest perform on each device?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Adi1l0NrQmXbsL3c",
+      "label": "Text",
+      "default": "<p>Every phone undergoes 50+ technical and functional tests . These cover: screen, battery health, speakers, camera, microphone, sensors, software, connectivity, and physical condition. Only devices that pass all benchmarks are listed on our platform.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_52cdPSbjR1Ac1W9n",
+      "label": "Text",
+      "default": "<h3><strong>How many tests does a phone go through before being sold?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_MoGgHq3FHcRWi95O",
+      "label": "Text",
+      "default": "<p>At Grest, each device is subjected to three levels of testing:</p><ul><li><p>Initial diagnostic (hardware + software check),</p></li><li><p>Expert inspection &amp; repair</p></li><li><p>Final certification &amp; grading</p></li></ul>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_3LPZmhFsjv7YNjoB",
+      "label": "Text",
+      "default": "<h3><strong>What do the grades (Superb, Good, Fair) mean?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_gvieujVOnUHVHxCv",
+      "label": "Text",
+      "default": "<ol><li><p>Superb: Near-mint condition, minimal signs of use, >85% battery health.</p></li><li><p>Good: Light signs of use, excellent performance, >80% battery health.</p></li><li><p>Fair: Visible signs of use but fully functional, >80% battery health.</p></li><li><p>This grading system helps you choose based on budget and preference.</p></li></ol>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_pr77l8Ay23sKM8fp",
+      "label": "Text",
+      "default": "<h3><strong>Are Grest’s devices certified and verified by professionals?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_GrBQsBEaNtBmoSQB",
+      "label": "Text",
+      "default": "<p>Yes. All devices are checked and certified by trained technicians who specialize in Apple refurbishment. Only after passing our multi-step verification do they get listed on Grest.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_4tdRQLydKbvxGQOo",
+      "label": "Text",
+      "default": "<h3><strong>How do you ensure the battery health of refurbished iPhones?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_lpSN7NLzvVsenDIB",
+      "label": "Text",
+      "default": "<p>We guarantee a minimum 80% battery health for every iPhone. If the original battery doesn’t meet standards, it is replaced with a high-quality battery that meets performance benchmarks.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_xrx74jQI1w7DikuO",
+      "label": "Text",
+      "default": "<h3><strong>Are software and iCloud locks checked?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_WxZoikyoJ99GDCWf",
+      "label": "Text",
+      "default": "<p>Yes, every iPhone is verified to ensure it is completely unlocked, iCloud-free, and reset to factory settings. This means you get a phone with a clean slate, just like new.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_qSLRsRdEcUWV3PX8",
+      "label": "Text",
+      "default": "<h3><strong>Do Grest devices come with genuine accessories?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_TYrunSw7dNchjx91",
+      "label": "Text",
+      "default": "<p>Yes. Every phone comes with compatible charging accessories, tested for safety and performance.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_x4dOz4yZ6uNDSxy8",
+      "label": "Text",
+      "default": "<h3><strong>3. Warranty</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_pFAQa607zSG58Ub0",
+      "label": "Text",
+      "default": "<h3><strong>Do refurbished iPhones from Grest come with a warranty?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_NPyAPRM41zzqYZ1P",
+      "label": "Text",
+      "default": "<p>Yes. Every iPhone you buy from Grest is backed by a 6 + 6 month warranty for complete peace of mind.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_3JM74CNFbHxnW29b",
+      "label": "Text",
+      "default": "<h3><strong>How long is the warranty period?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_nMS4fhEun1xKS4SO",
+      "label": "Text",
+      "default": "<p>Most Grest devices come with a 6-month warranty, starting from your purchase date. We offer extended warranty for 6 months at Rs 1499 for each customer.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_DhsPdGuSqk40OpL8",
+      "label": "Text",
+      "default": "<h3><strong>What does the warranty cover?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_w53gDUSHCbGrbryd",
+      "label": "Text",
+      "default": "<p>Our warranty covers software issues, and functional problems like, speaker, microphone, and performance glitches.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_tL1ESAur4D7DstzE",
+      "label": "Text",
+      "default": "<h3><strong>What is not covered under warranty?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_JNjLV2YmldpXepGB",
+      "label": "Text",
+      "default": "<p>If your phone is not functioning as expected, reach out to us for support. You can email us at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\">care@grest.in</a> or call us at +91 9818 925 900. We’re here to assist you.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_YSCrfu41LT16Y5lr",
+      "label": "Text",
+      "default": "<h3><strong>How do I return my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ZnTe5UVVgVnIgxUw",
+      "label": "Text",
+      "default": "<p>Physical damage, display damage, water damage, and unauthorized repairs are not covered under warranty. Accessories such as chargers and cables are covered only for manufacturing defects.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_J2wiX0F7kavoh7lS",
+      "label": "Text",
+      "default": "<h3><strong>How can I claim warranty service if needed?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_sfUrA7XD2MnOZ1U4",
+      "label": "Text",
+      "default": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you’re not entirely satisfied, feel free to return it. You can find all the details about our return policy links in Return and Return policy. Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_hc7ee2234qpIjGAp",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if my product is delivered to the wrong address?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_p5Qi3n46tbqLgXWj",
+      "label": "Text",
+      "default": "<p>You can raise a request by contacting our customer support team via phone, email, or our website. Our service team will guide you through the pickup and repair/replacement process.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_0uJA6Lm6zg2ArI78",
+      "label": "Text",
+      "default": "<h3><strong>Is warranty valid across India?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_VVBjBdFF6li2Gj5N",
+      "label": "Text",
+      "default": "<p>Yes. No matter where you are in India, your warranty remains valid. We provide nationwide support with hassle-free service.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_0WJvO4lVqaO7RnAH",
+      "label": "Text",
+      "default": "<h3><strong>Can I extend my warranty?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_4MzuOFAHjEM1OtlA",
+      "label": "Text",
+      "default": "<p>Yes, you can purchase an extended warranty for 6 months at the time of buying your iPhone. This gives you even longer protection and peace of mind.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_kSH7atFD138RBzb1",
+      "label": "Text",
+      "default": "<h3><strong>4. Payment Related</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_LaBKdb5pFaHUBk7b",
+      "label": "Text",
+      "default": "<h3><strong>What payment methods are available on Grest?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_lCLxD5FwLa5oAgC5",
+      "label": "Text",
+      "default": "<p>We accept all major payment options - credit/debit cards, UPI, net banking, wallets, and EMI. We also support Cash on Delivery (COD), giving you flexibility and peace of mind.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_msA6ugNkunxZL3Sz",
+      "label": "Text",
+      "default": "<h3><strong>Is it safe to make online payments on Grest?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_6BhEI0XBKSq54FH8",
+      "label": "Text",
+      "default": "<p>Absolutely. All transactions are secured with industry-standard encryption and trusted payment gateways. Your payment information is completely safe.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2WvnglczLM6fHct0",
+      "label": "Text",
+      "default": "<h3><strong>Do you offer EMI or Buy Now, Pay Later options?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Z3i6G5mQWaOf8eon",
+      "label": "Text",
+      "default": "<p>Yes. We offer easy EMI options on credit cards/ bajaj finance as well as Buy Now, Pay Later solutions through leading partners. This lets you own an iPhone without the upfront burden.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_9ua4sAQ9sqxg4QQw",
+      "label": "Text",
+      "default": "<h3><strong>Can I use multiple payment methods for one purchase?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Vn4hKLLnL4gNzj8r",
+      "label": "Text",
+      "default": "<p>Currently, only one payment method per order is allowed. However, you can use discount coupons along with your preferred payment method.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_E4ryINf3FyqXCkO9",
+      "label": "Text",
+      "default": "<h3><strong>Do I get an invoice for my purchase?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2Z8o7mmsOFuubvOv",
+      "label": "Text",
+      "default": "<p>Yes. A GST invoice is provided for every purchase, making your device officially billed and eligible for warranty and business claims (if applicable).</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2EnNjuxeW5p7JBQ0",
+      "label": "Text",
+      "default": "<h3><strong>Is Cash on Delivery (COD) available for refurbished iPhones?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_WQDoAgEf93C2Jnbf",
+      "label": "Text",
+      "default": "<p>If you find out that your package was delivered to the wrong address, contact us immediately at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. We’ll work with our courier partner to resolve the issue and keep you updated throughout the process. Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_NWXHVcuwYoGHMpUE",
+      "label": "Text",
+      "default": "<p>If there’s no update in the shipment status, we recommend waiting for an additional 48 hours. Sometimes, delays can be temporary and may resolve within this timeframe. If the issue persists, or if you have concerns about your order, feel free to reach out to our customer support team for assistance. We are here to help and ensure your satisfaction with your order.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_boKp7Xmex8cSnxVf",
+      "label": "Text",
+      "default": "<h3><strong>5. Delivery Related</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_xgesUrEHwJWrjmjr",
+      "label": "Text",
+      "default": "<h3><strong>How long will it take to receive my refurbished iPhone?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_c9prrxWqzKgcbFjh",
+      "label": "Text",
+      "default": "<p>We ship within 24-48 hours of order confirmation. Delivery typically takes 4–6 business days depending on your location. Metro cities often receive faster deliveries.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Lz2eMEN78f2XQE3o",
+      "label": "Text",
+      "default": "<h3><strong>Do you provide free shipping?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_esmmzY3gYNBZ48WO",
+      "label": "Text",
+      "default": "<p>Yes, Grest offers free standard shipping across India. Express shipping may be available at an additional cost.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_OVOMog4Elx0f29Mq",
+      "label": "Text",
+      "default": "<h3><strong>Can I track my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_R1Syeh2WRAnnf1he",
+      "label": "Text",
+      "default": "<p>Yes. Once your order is shipped, you’ll receive a tracking ID  to follow your package in real time.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_hivbfBA25Wsxy4kF",
+      "label": "Text",
+      "default": "<h3><strong>What if I receive a damaged or wrong product?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_aNK1l5qqaBeBMqVL",
+      "label": "Text",
+      "default": "<p>In the rare case of damage or incorrect delivery, you can raise a request with our support team within 12 hours of delivery. We’ll arrange for a free return, replacement, or refund.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2EYOVqmHX5RK4Eb3",
+      "label": "Text",
+      "default": "<h3><strong>Do you deliver refurbished iPhones pan-India?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_8kNAZ5WsTt2quiov",
+      "label": "Text",
+      "default": "<p>Yes. Grest delivers to over 25,000+ pin codes across India.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_hBX8vHprpcwGSdav",
+      "label": "Text",
+      "default": "<h3><strong>Can I schedule delivery for a specific date/time?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_OoIZgJcu6ZrztO5Q",
+      "label": "Text",
+      "default": "<p>Currently, scheduled deliveries are not available. However, you can coordinate with the delivery partner once the order is out for delivery.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_QxLYEsD1rSLXXyRN",
+      "label": "Text",
+      "default": "<h3><strong>What packaging is used for delivery?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_JIoYB8ivxe4zyQHA",
+      "label": "Text",
+      "default": "<p>Your iPhone is packed in secure, tamper-proof packaging to ensure it arrives safe and ready to use.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_KaSA1HsUSbBxFqxL",
+      "label": "Text",
+      "default": "<h3><strong>6. Device Troubleshooting</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_jR1wdTqD0MpG39iZ",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if my refurbished iPhone isn’t turning on?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_R7NC20HnxC9uGDAO",
+      "label": "Text",
+      "default": "<p>We accept all major payment options - credit/debit cards, UPI, net banking, wallets, and EMI. We also support Cash on Delivery (COD), giving you flexibility and peace of mind.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_IqhJGn3Alg3PzWsm",
+      "label": "Text",
+      "default": "<h3><strong>My iPhone battery seems to drain quickly. What can I do?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_4k10EjIH9hoD7oF3",
+      "label": "Text",
+      "default": "<p>Battery performance depends on usage. Ensure background apps are minimized, update to the latest iOS, and reduce brightness. If the issue persists, contact Grest support.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_IxPVg2DFm2Yn6doW",
+      "label": "Text",
+      "default": "<h3><strong>The camera or speaker isn’t working properly. What’s next?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_rETXn5nMVWI092BM",
+      "label": "Text",
+      "default": "<p>Restart the device and check for software updates. If the issue continues, our warranty covers functional issues like camera, speaker, or microphone problems, simply raise a support request.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_dG6p5OGSWHfz5UbR",
+      "label": "Text",
+      "default": "<h3><strong>How do I know if my refurbished iPhone is genuine?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_6FIgi0Dl5RMqPdGE",
+      "label": "Text",
+      "default": "<p>Every Grest iPhone is verified against Apple’s IMEI/serial number database. You can check your device’s authenticity through Apple’s official website.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_smKYWPC9w0qCL5yf",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if my iPhone gets locked or asks for an iCloud ID?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_yIi4611FDJn51poS",
+      "label": "Text",
+      "default": "<p>This should never happen with Grest phones as they are certified iCloud-unlocked. In case you face such an issue, contact our support team immediately for resolution.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_bzoDSosXYpL9v5F7",
+      "label": "Text",
+      "default": "<h3><strong> My iPhone isn’t connecting to WiFi or Bluetooth. What should I try?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Bl9qLfkj1O7ubSC8",
+      "label": "Text",
+      "default": "<p>Restart your device, reset network settings (Settings > General > Reset > Reset Network Settings). If it still doesn’t work, contact Grest support for assistance.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_DAEymyfnpVZTQZdR",
+      "label": "Text",
+      "default": "<h3><strong>Where can I get my Grest iPhone serviced if something goes wrong?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_FtBPhePfSHVQjVJL",
+      "label": "Text",
+      "default": "<p>Simply raise a warranty claim request through our website or customer care. We’ll arrange for your device to be picked up, serviced by certified technicians, and returned to you.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_3JMoKFf8r60m8Y7I",
+      "label": "Text",
+      "default": "<h3><strong>FAQs</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Dg24WXH1bwcGTFBi",
+      "label": "Text",
+      "default": "<h3>Know about our seamless buying process, transparent buying policies, swift shipping, robust warranty coverage and more.</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_xi6iEvQz4Afm1DOr",
+      "label": "Text",
+      "default": "<h3><strong>Delivery</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_aJCBlQMhkDckr6eq",
+      "label": "Text",
+      "default": "<h3><strong>Where is my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_8bgDRHoMf7Y8h5lE",
+      "label": "Text",
+      "default": "<p>After placing your order, you can easily track its status on Grest. We keep you informed through timely updates via Email/SMS. These updates cover everything from order confirmation and processing to shipping and delivery.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_CLOioFjTJj2abE0J",
+      "label": "Text",
+      "default": "<h3><strong>How can I track my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_9cmYzj3zYlYSFvOk",
+      "label": "Text",
+      "default": "<p>To track your order, simply visit Grest and check its status. We send you regular updates through Email/SMS, notifying you about order confirmation, processing, and shipping, and delivery. You can use the tracking number provided in your registered email/contact number to track your shipment on the courier company's website.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_pX8W0F1wECh6ac5A",
+      "label": "Text",
+      "default": "<h3><strong>What courier services do you use?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ueXdyGMy1uCMw23E",
+      "label": "Text",
+      "default": "<p>We partner with reliable courier services to ensure your orders are delivered safely and on time.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_HxnMwJbHEde04rsX",
+      "label": "Text",
+      "default": "<h3><strong>How long will it take to get my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_7Y2N7K7bpfeCUmB3",
+      "label": "Text",
+      "default": "<p>Typically, it takes 3 to 5 business days for your order to be delivered after dispatch. We’ll keep you informed with a tracking number via Email/SMS and provide courier/delivery partner details. If your order is not confirmed over the phone, it may be cancelled.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_BpgIfNMemTsrDenm",
+      "label": "Text",
+      "default": "<h3><strong>Do you ship all over India?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_sTz3DkvI7YFEkZQC",
+      "label": "Text",
+      "default": "<p>Yes, we ship all over India, making sure you can get your favorite products delivered no matter where you are.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_QbdznbAHIFd7iFpZ",
+      "label": "Text",
+      "default": "<h3><strong>Can I change the Shipping Address?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_m7sqGOITL3qRU2JA",
+      "label": "Text",
+      "default": "<p>You can request a change of address as long as your order hasn’t been handed over to our courier partner. If your order hasn’t reached the shipment stage, you can easily change your shipping address in the ‘My Account’ section on Grest’s website. For shipped orders, you can still update your Grest Address Book for future deliveries.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_J7uZBwZmAyLebF4I",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if my product is delivered to the wrong address?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_0JXE1cn7zNUS51cc",
+      "label": "Text",
+      "default": "<p>If you find out that your package was delivered to the wrong address, contact us immediately at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. We’ll work with our courier partner to resolve the issue and keep you updated throughout the process. Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_nYXY0nIDrcZigKL6",
+      "label": "Text",
+      "default": "<h3><strong>Why is my order delayed beyond the expected delivery date?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_aJ1BChi7tODYgJAz",
+      "label": "Text",
+      "default": "<p>Delays in order delivery can occur due to varioous factors, including your shipping address, courier services, and unfavorable weather conditions. To get real-time updates on your shipment, use the tracking number sent to your registered email or contact number and check the courier company’s website.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_xpv1AD0OSSjPyx6m",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if there is no update in the shipment after the expected delivery date?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_FCCFDi829nM3ia0T",
+      "label": "Text",
+      "default": "<p>If there’s no update in the shipment status, we recommend waiting for an additional 48 hours. Sometimes, delays can be temporary and may resolve within this timeframe. If the issue persists, or if you have concerns about your order, feel free to reach out to our customer support team for assistance. We are here to help and ensure your satisfaction with your order.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_sMhDadRZNXGrjNxb",
+      "label": "Text",
+      "default": "<h3><strong>Can I schedule the delivery based on my availability?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_8dOKM3LMTIRE4Gt1",
+      "label": "Text",
+      "default": "<p>To schedule the day of delivery: If your order has not yet been shipped, we can arrange the shipment to align with your preferred date. To schedule the time of delivery: If your order has already been dispatched, you can track its status on the courier partner’s website and coordinate with them directly to see a convenient delivery time.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ohcyqaD9ZEE4AwYL",
+      "label": "Text",
+      "default": "<h3><strong>2. Buying a refurbished phone</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_85XG3HBqMeGkrmDp",
+      "label": "Text",
+      "default": "<h3><strong>What phones do you sell?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_3j38M0m1ooeaa7OI",
+      "label": "Text",
+      "default": "<p>Currently, we exclusively offer premium certified refurbished iPhones. Our selection spans from iPhone X and SE to the latest models like iPhone 15 and 15 Pro Max.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_RcijH03p7DuurncO",
+      "label": "Text",
+      "default": "<h3><strong>What comes in the box?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_MVE9g5UqD2pWI56R",
+      "label": "Text",
+      "default": "<p>Our refurbished iPhones come with everything you’d expect from a new phone and more. In the box, you’ll find a charging cable, a charger, a warranty card, and an invoice.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_iJT90owHK5gn4XQr",
+      "label": "Text",
+      "default": "<h3><strong>Do you offer a warranty?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_07XLeaCwAfGtzC9J",
+      "label": "Text",
+      "default": "<p>Absolutely, Every phone you purchase from us comes with up to 12 months warranty*. The warranty period begins from the date of the invoice.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_8EAN4S3CYrj5Fe76",
+      "label": "Text",
+      "default": "<h3><strong>What payment options are available?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_C92GT7ZQp8PaG1tO",
+      "label": "Text",
+      "default": "<p>We offer various payment methods to cater to your convenience:</p><ul><li><p>Credit/Debit card </p></li><li><p>UPI/Wallet </p></li><li><p>Net Banking</p></li></ul>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Yv6t7ntrB7P1ZlpX",
+      "label": "Text",
+      "default": "<h3><strong>3. Returns and warranty</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ajTsrIn6jJHkDoXG",
+      "label": "Text",
+      "default": "<h3><strong>Do your phones come with a warranty?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_c2pUKAG7pziDsGiv",
+      "label": "Text",
+      "default": "<p>Certainly. Every phone we sell is backed by up to 12 months warranty*.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_hLdcnkk0O6jzzAUn",
+      "label": "Text",
+      "default": "<h3><strong>What the warranty covers?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_TUMg6h037RDiiQKh",
+      "label": "Text",
+      "default": "<p>The warranty covers technical defects and faults caused by parts or materials.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_JB8hEsIbyu7HI0Ei",
+      "label": "Text",
+      "default": "<h3><strong>What it doesn’t cover?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_x0WN2s0AHddUamkt",
+      "label": "Text",
+      "default": "<p>However, the warranty does not cover accidental damage, cracked screens or cases, liquid damage, software defects, or the replacement of any parts.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_MJZfQCrCYZz33trQ",
+      "label": "Text",
+      "default": "<h3><strong>How do I make a claim?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_jC50y5tL21m266c8",
+      "label": "Text",
+      "default": "<p>If your phone is not functioning as expected, reach out to us for support. You can email us at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\">care@grest.in</a> or call us at +91 9818 925 900. We’re here to assist you.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_eHO7ieOC4NglGm56",
+      "label": "Text",
+      "default": "<h3><strong>How do I return my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_YdbTAEf61ts2Mrta",
+      "label": "Text",
+      "default": "<p>Returning your phone is a straightforward process. If you’re dissatisfied with your phone or wish to return it, simply send it back within 7 days of the delivery date. Ensure you return the entire package within this 7-day window. Just place everything back in the box and send it back to us.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_oiGvnqfBwDf4Mznu",
+      "label": "Text",
+      "default": "<h3><strong>What&apos;s your return policy?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_DLzu0LNKmKTynly4",
+      "label": "Text",
+      "default": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you’re not entirely satisfied, feel free to return it. You can find all the details about our return policy links in Return and Return policy. Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_0cNR9umksrY9HnfI",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if my product is delivered to the wrong address?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_jhMKweQ67aHkEpU1",
+      "label": "Text",
+      "default": "<p>If you find out that your package was delivered to the wrong address, contact us immediately at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. We’ll work with our courier partner to resolve the issue and keep you updated throughout the process. Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_IiJ3zFDwlznFyCYF",
+      "label": "Text",
+      "default": "<h3><strong>Why is my order delayed beyond the expected delivery date?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_uNUswv7l2n3f2HRW",
+      "label": "Text",
+      "default": "<p>Delays in order delivery can occur due to varioous factors, including your shipping address, courier services, and unfavorable weather conditions. To get real-time updates on your shipment, use the tracking number sent to your registered email or contact number and check the courier company’s website.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_0CQAtv8WID8NA7ZQ",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if there is no update in the shipment after the expected delivery date?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_OeuaHBWmc2d1ZSuQ",
+      "label": "Text",
+      "default": "<p>If there’s no update in the shipment status, we recommend waiting for an additional 48 hours. Sometimes, delays can be temporary and may resolve within this timeframe. If the issue persists, or if you have concerns about your order, feel free to reach out to our customer support team for assistance. We are here to help and ensure your satisfaction with your order.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ptEzBGPNvAFkyuRs",
+      "label": "Text",
+      "default": "<h3><strong>Can I schedule the delivery based on my availability?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_cEbUvkohKoNC0kNR",
+      "label": "Text",
+      "default": "<p>To schedule the day of delivery: If your order has not yet been shipped, we can arrange the shipment to align with your preferred date. To schedule the time of delivery: If your order has already been dispatched, you can track its status on the courier partner’s website and coordinate with them directly to see a convenient delivery time.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_kCZgNqjFDgnNWF5m",
+      "label": "Text",
+      "default": "<h3><strong>4. Orders</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_dZEYfLVtyW0EXlhP",
+      "label": "Text",
+      "default": "<h3><strong>Is Cash on Delivery (COD) available as a payment option?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_16X1bCZ8585MU5RV",
+      "label": "Text",
+      "default": "<p>Partial COD is available.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_fAQ7Ykq6SqwZpHae",
+      "label": "Text",
+      "default": "<h3><strong>Can I modify the quantity of my prepaid order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_zvP3LQ0y78wmXxFt",
+      "label": "Text",
+      "default": "<p>If you wish to adjust the quantity of a prepaid order, please contact us at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. Important Note: For prepaid orders, the refunded amount will be processed withing 10woring days in accordance with our policy, Please note that cancellation requests cannot be accommodated for prepaid orders.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_qs8H3Xiy1k8Bil2U",
+      "label": "Text",
+      "default": "<h3><strong>How can I cancel my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_J9w5jmYP5eSvTYx4",
+      "label": "Text",
+      "default": "<p>You can cancel your order as long as it hs not been shipped. To initiate the cancellation process, please log in to your Grest account and follow these steps:</p><p><strong>Sign-In > My Account > Order History > Cancellation Request.</strong></p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_Qrx3bVvOuVVzTo9U",
+      "label": "Text",
+      "default": "<h3><strong>How do I make a claim?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_jVtHrCKCWd09OMLj",
+      "label": "Text",
+      "default": "<p>If your phone is not functioning as expected, reach out to us for support. You can email us at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"mailto:care@grest.in\">care@grest.in</a> or call us at +91 9818 925 900. We’re here to assist you.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_6Gvj7OjEhgB9e5JV",
+      "label": "Text",
+      "default": "<h3><strong>How do I return my order?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_lWbEozqJV96kc6EE",
+      "label": "Text",
+      "default": "<p>Returning your phone is a straightforward process. If you’re dissatisfied with your phone or wish to return it, simply send it back within 7 days of the delivery date. Ensure you return the entire package within this 7-day window. Just place everything back in the box and send it back to us.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_gb0MIDBEyQs7IeiX",
+      "label": "Text",
+      "default": "<h3><strong>What&apos;s your return policy?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_v4SLdu5OsnvHgMjH",
+      "label": "Text",
+      "default": "<p>Our return policy allows for a 7-day money-back guarantee, provided the phone is in the same condition as when you purchased it. If you’re not entirely satisfied, feel free to return it. You can find all the details about our return policy links in Return and Return policy. Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_QtcXIR7bTm43sS7o",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if my product is delivered to the wrong address?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_iokdrzVSX5kaQs7d",
+      "label": "Text",
+      "default": "<p>If you find out that your package was delivered to the wrong address, contact us immediately at <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://Grest.in/Contact\">Grest.in/Contact</a>. We’ll work with our courier partner to resolve the issue and keep you updated throughout the process. Your satisfaction is our priority.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_xgrAsjx3h5A6bZ5N",
+      "label": "Text",
+      "default": "<h3><strong>Why is my order delayed beyond the expected delivery date?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_azqNntb3xk1xmlJd",
+      "label": "Text",
+      "default": "<p>Delays in order delivery can occur due to varioous factors, including your shipping address, courier services, and unfavorable weather conditions. To get real-time updates on your shipment, use the tracking number sent to your registered email or contact number and check the courier company’s website.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_FVUtzDCusp3KELGw",
+      "label": "Text",
+      "default": "<h3><strong>What should I do if there is no update in the shipment after the expected delivery date?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_NR3L0rZQ9b1oxZHk",
+      "label": "Text",
+      "default": "<p>If there’s no update in the shipment status, we recommend waiting for an additional 48 hours. Sometimes, delays can be temporary and may resolve within this timeframe. If the issue persists, or if you have concerns about your order, feel free to reach out to our customer support team for assistance. We are here to help and ensure your satisfaction with your order.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_ELdutDlWyNH8HxqU",
+      "label": "Text",
+      "default": "<h3><strong>Can I schedule the delivery based on my availability?</strong></h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_k3HvzXC9KYG9Q9hY",
+      "label": "Text",
+      "default": "<p>To schedule the day of delivery: If your order has not yet been shipped, we can arrange the shipment to align with your preferred date. To schedule the time of delivery: If your order has already been dispatched, you can track its status on the courier partner’s website and coordinate with them directly to see a convenient delivery time.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Faq"
+    }
+  ]
+}
+{% endschema %}

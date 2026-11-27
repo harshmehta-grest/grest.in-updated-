@@ -1,0 +1,58 @@
+<!-- sections/video-shorts.liquid -->
+
+{% schema %}
+{
+  "name": "SaleAssist Video Shorts",
+  "settings": [
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Widget ID",
+      "default": "0a88bda5-1edb-4e05-9efa-1eba1096df5d"
+    },
+    {
+      "type": "text",
+      "id": "width",
+      "label": "Width",
+      "default": "225px"
+    },
+    {
+      "type": "text",
+      "id": "height",
+      "label": "Height",
+      "default": "400px"
+    },
+    {
+      "type": "select",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "options": [
+        { "value": "rounded", "label": "Rounded" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "rounded"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SaleAssist Video Shorts",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<div id="video-shorts-{{ section.settings.widget_id }}"></div>
+
+<script src="https://static.saleassist.ai/vtiles/swidget.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const widget = saleassistVideoTiles.mountWidget({
+      id: "{{ section.settings.widget_id }}",
+      width: "{{ section.settings.width }}",
+      height: "{{ section.settings.height }}",
+      borderRadius: "{{ section.settings.border_radius }}",
+      type: "tile"
+    });
+  });
+</script>

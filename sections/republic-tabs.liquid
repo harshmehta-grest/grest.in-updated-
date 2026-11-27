@@ -1,0 +1,445 @@
+{% comment %}
+  Apple-style product tabs section
+{% endcomment %}
+
+<section
+  class="apple-tabs-section"
+  style="--bg-opacity: 26%;"
+>
+  <div
+    class="apple-section-bg"
+    style="background-image: url({{ section.settings.section_bg | image_url }});"
+  ></div>
+
+  <div class="page-width apple-content">
+
+
+    <!-- TABS -->
+    <div class="apple-tabs">
+      {% for block in section.blocks %}
+        <button
+          class="apple-tab {% if forloop.first %}active{% endif %}"
+          data-tab="tab-{{ block.id }}"
+        >
+          {% if block.settings.tab_icon %}
+          <div class="tab-bg">  <img
+              src="{{ block.settings.tab_icon | image_url: width: 120 }}"
+              alt="{{ block.settings.tab_title }}"
+            ></div>
+          {% endif %}
+          <span>{{ block.settings.tab_title }}</span>
+        </button>
+      {% endfor %}
+
+        {% if section.settings.tabs_right_image %}
+    <img
+      class="tabs-right-deco"
+      src="{{ section.settings.tabs_right_image | image_url: width: 160 }}"
+      alt=""
+      loading="lazy"
+    >
+  {% endif %}
+    </div>
+
+    <!-- TAB CONTENT -->
+    {% for block in section.blocks %}
+      {% assign collection = collections[block.settings.collection] %}
+
+      <div
+        class="apple-tab-content {% if forloop.first %}active{% endif %}"
+        id="tab-{{ block.id }}"
+      >
+        <h2 class="section-heading">{{ block.settings.heading }}</h2>
+
+        <div class="product-grid4">
+          {% for product in collection.products limit: section.settings.products_limit %}
+            <div
+              class="product-card4"
+              style="background-image: url({{ section.settings.card_bg | image_url }}) !important"
+            >
+                <div class="product-bg">
+              <a href="{{ product.url }}">
+                <img
+                  src="{{ product.featured_image | image_url: width: 400 }}"
+                  alt="{{ product.title }}"
+                >
+              </a></div>
+ <div class="out-wrap">
+                <div class="title-price-wrap">
+              <h3>{{ product.title }}</h3>
+             
+              {% if product.price_varies %}
+                <p class="price">Starting from {{ product.price_min | money }}</p>
+              {% else %}
+                <p class="price">{{ product.price | money }}</p>
+              {% endif %}
+              </div>
+              <a href="{{ product.url }}" class="buy-btn">Buy</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if block.settings.view_more_link != blank %}
+          <div class="view-more-wrap">
+            <a href="{{ block.settings.view_more_link }}" class="view-more-btn">
+              {{ section.settings.view_more_text }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+  </div>
+
+
+    <!-- Bottom decorative images -->
+  {% if section.settings.bottom_left_img %}
+    <img
+      class="apple-deco apple-deco-left"
+      src="{{ section.settings.bottom_left_img | image_url: width: 300 }}"
+      alt=""
+      loading="lazy"
+    >
+  {% endif %}
+
+  {% if section.settings.bottom_right_img %}
+    <img
+      class="apple-deco apple-deco-right"
+      src="{{ section.settings.bottom_right_img | image_url: width: 300 }}"
+      alt=""
+      loading="lazy"
+    >
+  {% endif %}
+
+</section>
+
+<style>
+
+.apple-deco {
+  position: absolute;
+  bottom: 0;
+  z-index: 1; /* above background, below content */
+  pointer-events: none;
+}
+
+.apple-deco-left {
+  left: 79%;
+  max-width: 130px;
+  z-index:10;
+  bottom:-23px;
+}
+
+.apple-deco-right {
+  right: 3%;
+  max-width: 170px;
+  z-index:5;
+  bottom:-8px;
+}
+
+/* Mobile tuning */
+@media (max-width: 768px) {
+  .apple-deco {
+    max-width: 140px;
+  }
+}
+
+
+
+.apple-tabs-section {
+  background-size: cover;
+  background-position: top;
+  padding: 60px 0 100px;
+  margin-top:-2%;
+}
+
+.apple-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 40px;
+  
+}
+
+.title-price-wrap{
+    text-align:left;
+}
+
+.out-wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+}
+
+.tab-bg{
+    background:white;
+    border-radius: 12.7px;
+}
+
+.product-bg{
+   background:white;
+    border-radius: 24px; 
+}
+
+.apple-tab {
+  border: 3px solid #2e3192;
+  border-radius: 12.7px;
+  padding: 7.5px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  min-width:210px;
+}
+
+.apple-tab.active {
+  background: #2e3192;
+  color: #fff;
+}
+
+.apple-tab img {
+  display: block;
+  margin: 0 auto 6px;
+  max-width: 90px;
+  min-height:100px;
+}
+
+.apple-tab-content {
+  display: none;
+}
+
+.apple-tab-content.active {
+  display: block;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.product-grid4 {
+ display: grid;
+    max-width: 1230px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 42px;
+    margin:0 auto;
+}
+
+.product-card4 {
+  background-size: cover;
+  background-position: center;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.product-card4 img {
+  max-width: 100%;
+  margin-bottom: 10px;
+  max-height:221px;
+}
+
+.product-card4 h3 {
+  font-size: 19px;
+  margin: 8px 0;
+  min-height:35px;
+}
+
+.price {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.buy-btn {
+  background: #2e3192;
+  color: #fff;
+  padding: 7px 25px;
+  border-radius: 11.5px;
+  display: inline-block;
+  font-size: 14px;
+}
+
+.view-more-wrap {
+  text-align: center;
+  margin-top: 5%;
+}
+
+.view-more-btn {
+  background: #e91e63;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 16.5px;
+  font-weight:700;
+}
+.apple-tabs-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-section-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: top;
+  opacity: var(--bg-opacity, 0.25);
+  z-index: 0;
+}
+
+.apple-content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tabs-right-deco {
+  margin-left: 20px;
+  max-width: 90px;
+  height: auto;
+  pointer-events: none;
+  position:absolute;
+  right:22%;
+}
+
+
+@media(max-width:600px)
+{
+    .product-grid4{
+        grid-template-columns: repeat(2, 1fr);
+        gap:18px;
+        padding:15px;
+    }
+    .out-wrap{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+    .apple-deco-left{
+    left:0;}
+    .apple-tab img{
+    min-height:70px;
+max-width:64px;}
+    .apple-tab{
+    min-width:100px;}
+    .tabs-right-deco{
+    right:4%;
+top:6.5%;
+max-width:55px;}
+.price{
+font-size:10px;}
+.product-card4{
+padding:10px;}
+.product-card4 h3{
+font-size:16px;}
+.buy-btn{
+font-size:12px;
+padding:2px 14px;}
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const tabs = document.querySelectorAll('.apple-tab');
+  const contents = document.querySelectorAll('.apple-tab-content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function () {
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Tabs Products Republic",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "section_bg",
+      "label": "Section background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_bg",
+      "label": "Product card background image"
+    },
+    {
+      "type": "number",
+      "id": "products_limit",
+      "label": "Products per tab",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "view_more_text",
+      "label": "View more button text",
+      "default": "View More"
+    },
+    {
+  "type": "image_picker",
+  "id": "bottom_left_img",
+  "label": "Bottom left decorative image"
+},
+{
+  "type": "image_picker",
+  "id": "bottom_right_img",
+  "label": "Bottom right decorative image"
+},
+{
+  "type": "image_picker",
+  "id": "tabs_right_image",
+  "label": "Tabs right decorative image"
+}
+
+
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab title"
+        },
+        {
+          "type": "image_picker",
+          "id": "tab_icon",
+          "label": "Tab icon image"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Section heading"
+        },
+        {
+          "type": "url",
+          "id": "view_more_link",
+          "label": "View more link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Apple Tabs Products Republic"
+    }
+  ]
+}
+{% endschema %}

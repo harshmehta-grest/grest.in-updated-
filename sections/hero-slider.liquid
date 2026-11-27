@@ -1,0 +1,484 @@
+{% liquid
+  assign loading = 'eager'
+  assign fetchpriority = 'auto'
+  if section.location == 'footer'
+    assign loading = 'lazy'
+  elsif section.location == 'header'
+    assign fetchpriority = 'high'
+  elsif section.location == 'template'
+    if section.index == 1
+      assign fetchpriority = 'high'
+    elsif section.index > 2
+      assign loading = 'lazy'
+    endif
+  endif
+%}
+
+<style>
+  #section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    background:
+      radial-gradient(circle at top left, rgba(235, 38, 82, 0.16), transparent 30%),
+      linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%);
+    color: #0f172a;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  @media screen and (min-width: 769px) {
+    #section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #section-{{ section.id }} .hero-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  #section-{{ section.id }} .hero-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+    background: #0b1020;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.18);
+  }
+
+  #section-{{ section.id }} .hero-media,
+  #section-{{ section.id }} .hero-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #section-{{ section.id }} .hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    align-items: center;
+    gap: 32px;
+    padding: clamp(24px, 4vw, 56px);
+    background: linear-gradient(90deg, rgba(7, 10, 25, 0.88) 0%, rgba(7, 10, 25, 0.52) 56%, rgba(7, 10, 25, 0.15) 100%);
+  }
+
+  #section-{{ section.id }} .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 680px;
+  }
+
+  #section-{{ section.id }} .hero-eyebrow {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  #section-{{ section.id }} .hero-title {
+    color: #ffffff;
+    font-size: clamp(2.3rem, 5vw, 5.4rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  #section-{{ section.id }} .hero-subtitle {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(1rem, 1.5vw, 1.22rem);
+    line-height: 1.7;
+    max-width: 56ch;
+  }
+
+  #section-{{ section.id }} .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  #section-{{ section.id }} .hero-button,
+  #section-{{ section.id }} .hero-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #section-{{ section.id }} .hero-button {
+    background: #eb2652;
+    color: #fff;
+    border: 1px solid #eb2652;
+  }
+
+  #section-{{ section.id }} .hero-button-secondary {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+
+  #section-{{ section.id }} .hero-button:hover,
+  #section-{{ section.id }} .hero-button-secondary:hover {
+    transform: translateY(-1px);
+  }
+
+  #section-{{ section.id }} .hero-panels {
+    display: grid;
+    gap: 16px;
+    align-self: stretch;
+    justify-self: end;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  #section-{{ section.id }} .hero-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    min-height: 180px;
+    padding: 18px;
+  }
+
+  #section-{{ section.id }} .hero-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+  }
+
+  #section-{{ section.id }} .hero-panel-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  #section-{{ section.id }} .hero-kicker {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  #section-{{ section.id }} .hero-panel-title {
+    font-size: clamp(1.4rem, 2.1vw, 2.2rem);
+    line-height: 1.05;
+    font-weight: 800;
+  }
+
+  #section-{{ section.id }} .hero-panel-copy {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  #section-{{ section.id }} .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  #section-{{ section.id }} .hero-metric {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  #section-{{ section.id }} .hero-metric strong {
+    display: block;
+    color: #fff;
+    font-size: 1.55rem;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  #section-{{ section.id }} .hero-metric span {
+    display: block;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 1024px) {
+    #section-{{ section.id }} .hero-overlay {
+      grid-template-columns: 1fr;
+    }
+
+    #section-{{ section.id }} .hero-panels {
+      justify-self: stretch;
+      max-width: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    #section-{{ section.id }} .hero-section {
+      padding: 0 16px;
+    }
+
+    #section-{{ section.id }} .hero-stage {
+      border-radius: 24px;
+    }
+
+    #section-{{ section.id }} .hero-overlay {
+      position: relative;
+      background: linear-gradient(180deg, rgba(7, 10, 25, 0.92) 0%, rgba(7, 10, 25, 0.82) 100%);
+    }
+
+    #section-{{ section.id }} .hero-panels {
+      grid-template-columns: 1fr;
+    }
+
+    #section-{{ section.id }} .hero-metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="section-{{ section.id }}">
+  <div class="hero-section">
+    <div class="hero-stage">
+      <div class="hero-media">
+        {%- if section.settings.image_7PxlRkIVNFXI6v8C_laptop and section.settings.image_7PxlRkIVNFXI6v8C_laptop != blank -%}
+          {{ section.settings.image_7PxlRkIVNFXI6v8C_laptop | image_url: width: 1600 | image_tag: class: 'hero-background hero-background--desktop', alt: section.settings.image_7PxlRkIVNFXI6v8C_laptop.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+        {%- elsif section.settings.image_7PxlRkIVNFXI6v8C_tablet and section.settings.image_7PxlRkIVNFXI6v8C_tablet != blank -%}
+          {{ section.settings.image_7PxlRkIVNFXI6v8C_tablet | image_url: width: 1600 | image_tag: class: 'hero-background hero-background--desktop', alt: section.settings.image_7PxlRkIVNFXI6v8C_tablet.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+        {%- else -%}
+          <img alt="" src="https://cdn.shopify.com/s/files/1/0639/4576/9191/files/Download_Free_Vectors_Images_Photos_Videos___Vecteezy_1_1_1280x.png?v=1759612021" width="1600" height="536" class="hero-background hero-background--desktop" decoding="async" fetchpriority="{{ fetchpriority }}" loading="{{ loading }}">
+        {%- endif -%}
+      </div>
+
+      <div class="hero-overlay">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">{{ section.settings.text_XOViHm2HcIFS4RrN }}</div>
+          <div class="hero-title">{{ section.settings.text_1wPeaorlB7awEHvl }}</div>
+          <div class="hero-subtitle">{{ section.settings.text_X4Iq2VKwxWD9OPtZ }}</div>
+          <div class="hero-actions">
+            <a class="hero-button" href="{{ section.settings.url_GpkWqfU7oljcrdEA | default: '#' }}">{{ section.settings.text_BXsIXvoKq05fqxdv }}</a>
+            <a class="hero-button-secondary" href="{{ section.settings.url_0grhQX53XiWmdSuN | default: '#' }}">{{ section.settings.text_xhl2YbHGzjbN8tiU }}</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>{{ section.settings.text_aTDLdGvKUzuBZ1sD }}</strong>
+              <span>{{ section.settings.text_cAl84WRcHDFnEU8W }}</span>
+            </div>
+            <div class="hero-metric">
+              <strong>{{ section.settings.text_EMlLDbeq9s5utkQf }}</strong>
+              <span>{{ section.settings.text_XR57GSe9gAB2DWzL }}</span>
+            </div>
+            <div class="hero-metric">
+              <strong>7 Days</strong>
+              <span>Easy returns and support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panels">
+          <div class="hero-panel">
+            {%- if section.settings.image_eGVlmKegeEyEDgDE and section.settings.image_eGVlmKegeEyEDgDE != blank -%}
+              {{ section.settings.image_eGVlmKegeEyEDgDE | image_url: width: 900 | image_tag: class: 'hero-panel-image', alt: section.settings.image_eGVlmKegeEyEDgDE.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- endif -%}
+            <div class="hero-panel-content">
+              <div class="hero-kicker">Major Milestone</div>
+              <div class="hero-panel-title">{{ section.settings.text_aTDLdGvKUzuBZ1sD }}</div>
+              <div class="hero-panel-copy">{{ section.settings.text_cAl84WRcHDFnEU8W }}</div>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            {%- if section.settings.image_P9lkLeezq3NvqZZ4 and section.settings.image_P9lkLeezq3NvqZZ4 != blank -%}
+              {{ section.settings.image_P9lkLeezq3NvqZZ4 | image_url: width: 900 | image_tag: class: 'hero-panel-image', alt: section.settings.image_P9lkLeezq3NvqZZ4.alt, fetchpriority: fetchpriority, loading: loading, decoding: 'async' }}
+            {%- endif -%}
+            <div class="hero-panel-content">
+              <div class="hero-kicker">Bestsellers</div>
+              <div class="hero-panel-title">{{ section.settings.text_EMlLDbeq9s5utkQf }}</div>
+              <div class="hero-panel-copy">{{ section.settings.text_XR57GSe9gAB2DWzL }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_7PxlRkIVNFXI6v8C_laptop",
+      "label": "Hero laptop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7PxlRkIVNFXI6v8C_tablet",
+      "label": "Hero tablet"
+    },
+    {
+      "type": "richtext",
+      "id": "text_cqJFffvJRygwQqRL",
+      "label": "Text",
+      "default": "<h3>Hello Legend.</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_1wPeaorlB7awEHvl",
+      "label": "Text",
+      "default": "<h3>Your Smart Choice Starts Here</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_BXsIXvoKq05fqxdv",
+      "label": "Text",
+      "default": "<p>Buy Now</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_eGVlmKegeEyEDgDE",
+      "label": "Product vendor"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_hpqbms0pmVz1QinD",
+      "label": "Slide"
+    },
+    {
+      "type": "url",
+      "id": "url_GpkWqfU7oljcrdEA",
+      "label": "Button URL"
+    },
+    {
+      "type": "richtext",
+      "id": "text_XOViHm2HcIFS4RrN",
+      "label": "Text",
+      "default": "<p>Major Milestones</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_aTDLdGvKUzuBZ1sD",
+      "label": "Text",
+      "default": "<h3>₹ 16  CRORE</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_cAl84WRcHDFnEU8W",
+      "label": "Text",
+      "default": "<p>Funding Secured</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_X4Iq2VKwxWD9OPtZ",
+      "label": "Text",
+      "default": "<p></p><p>Empowering the next generation of innovation at Grest. This investment accelerates our mission to transform the refurbished tech industry.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_P9lkLeezq3NvqZZ4",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3oGRdMhXt5p4kUcj",
+      "label": "Slide"
+    },
+    {
+      "type": "richtext",
+      "id": "text_EMlLDbeq9s5utkQf",
+      "label": "Text",
+      "default": "<h3>Bestsellers</h3>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_XR57GSe9gAB2DWzL",
+      "label": "Text",
+      "default": "<p>Discover the bestsellers that have captured the hearts of our customers with their perfect blend of functionality and style.</p>"
+    },
+    {
+      "type": "url",
+      "id": "url_0grhQX53XiWmdSuN",
+      "label": "Button URL"
+    },
+    {
+      "type": "richtext",
+      "id": "text_xhl2YbHGzjbN8tiU",
+      "label": "Text",
+      "default": "<p>Shop Now</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_a9iKmOX2XdpwrKXx",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_a9iKmOX2XdpwrKXx_mobile",
+      "label": "Image mobile"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "settings": {
+        "text_cqJFffvJRygwQqRL": "<h3>Hello Legend.</h3>",
+        "text_1wPeaorlB7awEHvl": "<h3>Your Smart Choice Starts Here</h3>",
+        "text_BXsIXvoKq05fqxdv": "<p>Buy Now</p>",
+        "text_XOViHm2HcIFS4RrN": "<p>Major Milestones</p>",
+        "text_aTDLdGvKUzuBZ1sD": "<h3>₹ 16  CRORE</h3>",
+        "text_cAl84WRcHDFnEU8W": "<p>Funding Secured</p>",
+        "text_X4Iq2VKwxWD9OPtZ": "<p></p><p>Empowering the next generation of innovation at Grest. This investment accelerates our mission to transform the refurbished tech industry.</p>",
+        "text_EMlLDbeq9s5utkQf": "<h3>Bestsellers</h3>",
+        "text_XR57GSe9gAB2DWzL": "<p>Discover the bestsellers that have captured the hearts of our customers with their perfect blend of functionality and style.</p>",
+        "text_xhl2YbHGzjbN8tiU": "<p>Shop Now</p>"
+      }
+    }
+  ]
+}
+{% endschema %}

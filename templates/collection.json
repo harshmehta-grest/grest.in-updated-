@@ -1,0 +1,193 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "section": {
+      "type": "section",
+      "disabled": true,
+      "name": "Collection heading",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "custom_css": [],
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "product_grid_width": "centered",
+        "full_width_on_mobile": true,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 70
+      }
+    },
+    "instant_2_bkm_tas9wie_db5_gu_NxBGAx": {
+      "type": "why-grest",
+      "disabled": true,
+      "name": "Why Grest",
+      "settings": {
+        "text_oMyZPkKa0zc7j11J": "<h3>Why Grest ?</h3>",
+        "text_dVnGuHJ8QBDbIqKe": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable. This is mainly due to the grading systems used by most dealers, which are broad, lack specificity, and often rely on personal opinions rather than concrete data. Recognizing the need for a more secure and scientific approach, we set out to redefine the entire process of making used and refurbished phones more accessible to everyone, making it safer, smarter, and more scientific.</h3>",
+        "image_Ode7TsRfeqpiQRUo": "shopify://shop_images/award.png",
+        "text_oyIYKqp2JAiivghB": "<p><strong>12 Month Warranty*</strong></p>",
+        "text_GyD6T74Qt0RtHiJo": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>",
+        "image_UkxrM4HF1t0BsPKI": "shopify://shop_images/archive.png",
+        "text_DbN6ntAzP5zkhe7M": "<h3>50+ QualityChecks</h3>",
+        "text_XOXrWDjKdluUWDea": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>",
+        "image_pdWVYuVgs8edUuou": "shopify://shop_images/repeat.png",
+        "text_R3fD8KCglc0MmuJB": "<h3>7 DaysEasy Returns</h3>",
+        "text_sny2HEM2u3NYCOTa": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>",
+        "image_pHiAcCLX46rPg3qg": "shopify://shop_images/check-circle.png",
+        "text_ZzXRKFjBzVy1olsR": "<h3>Tested and Certified by Experts</h3>",
+        "text_jcaeGAp01HebNSf2": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>",
+        "image_sXLmGAZZkg4CQKuX": "shopify://shop_images/Mask_group_2.png",
+        "text_8VnnKlHX4cPN6KaQ": "<h3>FreeShipping</h3>",
+        "text_WHn08m4CN4EViw4n": "<h3>When it comes to purchasing pre-owned tech, the experience can be unpredictable.</h3>",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "video_shorts_JnYjNp": {
+      "type": "video-shorts",
+      "disabled": true,
+      "custom_css": [
+        ".saleassist-video-shorts-root-container {width: 1200px; margin: 30px auto;}",
+        "@media screen and (max-width: 768px) and (min-width: 1px) {.saleassist-video-shorts-root-container {width: 100%; }}"
+      ],
+      "name": "SaleAssist Video Shorts",
+      "settings": {
+        "widget_id": "0a88bda5-1edb-4e05-9efa-1eba1096df5d",
+        "width": "225px",
+        "height": "400px",
+        "border_radius": "rounded"
+      }
+    },
+    "collection_tabs_FYRh8b": {
+      "type": "collection-tabs",
+      "blocks": {
+        "collection_tab_PWRdf4": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "best-selling-products",
+            "title": "Collection"
+          }
+        },
+        "collection_tab_xcNq7Q": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "iphone-16",
+            "title": "Collection"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tab_PWRdf4",
+        "collection_tab_xcNq7Q"
+      ],
+      "disabled": true,
+      "name": "Collection tabs",
+      "settings": {
+        "limit_products": 24,
+        "desktop_columns": "4",
+        "mobile_columns": "2",
+        "empty_text": "No products found in this collection."
+      }
+    },
+    "trending_egN7hG": {
+      "type": "trending",
+      "blocks": {
+        "video_card_R4Lnhy": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Premium Apple Deals! - VEED Export.mp4",
+            "views_count": "4.7K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_Un3d9P": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Nikhil grest 3 reel final.mp4",
+            "views_count": "1.2K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_WUYWYi": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Grest Reel 2_9.mp4",
+            "views_count": "4.1K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_C6wGeU": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Grest reel 1_7.mp4",
+            "views_count": "2.3K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_FmAcrU": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Grest 4_6.mp4",
+            "views_count": "1.5K",
+            "title": "",
+            "caption": ""
+          }
+        },
+        "video_card_yXkNYR": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/What’s up New Delhi .mp4",
+            "views_count": "1.4K",
+            "title": "",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_R4Lnhy",
+        "video_card_Un3d9P",
+        "video_card_WUYWYi",
+        "video_card_C6wGeU",
+        "video_card_FmAcrU",
+        "video_card_yXkNYR"
+      ],
+      "name": "Video Reel Carousel",
+      "settings": {
+        "title": "Our Reels",
+        "subtitle": "",
+        "background_color": "#ffffff",
+        "title_color": "#111111",
+        "subtitle_color": "#888888",
+        "accent_color": "#111111",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "section",
+    "main",
+    "instant_2_bkm_tas9wie_db5_gu_NxBGAx",
+    "video_shorts_JnYjNp",
+    "collection_tabs_FYRh8b",
+    "trending_egN7hG"
+  ]
+}

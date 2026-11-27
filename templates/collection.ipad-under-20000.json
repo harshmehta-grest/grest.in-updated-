@@ -1,0 +1,222 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "seo_header": {
+      "type": "collection-seo-header",
+      "settings": {
+        "show_breadcrumb": true,
+        "parent_label": "iPads",
+        "parent_url": "/collections/ipads",
+        "current_label": "iPad Under ₹20,000",
+        "heading": "Refurbished iPads Under ₹20,000",
+        "intro": "Certified refurbished iPads under ₹20,000 — 50+ point quality checks, genuine Apple hardware and warranty* on every tablet."
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "background_color": "{{ settings.color_palette.background }}"
+      }
+    },
+    "seo_content": {
+      "type": "collection-seo-content",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "🔍",
+            "title": "50+ Quality Checks",
+            "subtitle": "Every iPad inspected"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "🛡️",
+            "title": "Up to 12 Months Warranty*",
+            "subtitle": "Peace of mind included"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "🔋",
+            "title": "Assured Battery Health",
+            "subtitle": "Tested & verified"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "↩️",
+            "title": "7 Days Replacement*",
+            "subtitle": "Easy returns"
+          }
+        },
+        "content_1": {
+          "type": "content",
+          "settings": {
+            "heading": "Best iPads Available Under ₹20,000",
+            "body": "<p>Shopping for an <strong>ipad under 20000</strong>? Refurbished models make an Apple tablet genuinely affordable. In this budget you'll typically find the <strong>iPad 8th generation</strong>, <strong>iPad 9th generation</strong> and the <strong>iPad Mini</strong> (earlier generations), depending on storage and condition. These iPads are ideal for students taking notes, streaming, browsing, casual gaming and everyday productivity. If you've been waiting for the right time to buy an <strong>ipad under 20000</strong>, a certified refurbished unit gives you the most storage and performance for your money.</p>"
+          }
+        },
+        "table_1": {
+          "type": "table",
+          "settings": {
+            "heading": "iPad Models Under ₹20,000 — Quick Comparison",
+            "col1": "Model",
+            "col2": "Starting Price",
+            "col3": "Storage",
+            "col4": "Best For",
+            "rows": "iPad 8th Gen | ₹16,999 | 32GB | Students & notes\niPad 9th Gen | ₹19,499 | 64GB | Streaming & study\niPad Mini (5th Gen) | ₹18,999 | 64GB | Reading & portability\niPad Air (3rd Gen) | ₹19,999 | 64GB | Light productivity"
+          }
+        },
+        "content_2": {
+          "type": "content",
+          "settings": {
+            "heading": "Refurbished vs New iPad — What You Should Know",
+            "body": "<p>A brand-new iPad in this segment often means less storage and older stock, whereas a refurbished iPad gives you a higher configuration for the same money. Every refurbished <strong>ipad under 20000</strong> at Grest is professionally restored, graded for condition and tested end-to-end. You get genuine Apple hardware, the latest supported iPadOS and warranty* protection — the practical benefits of a certified refurbished iPad without the new-device price tag.</p>"
+          }
+        },
+        "content_3": {
+          "type": "content",
+          "settings": {
+            "heading": "How Grest Certifies Every iPad",
+            "body": "<p>Before any iPad is listed, our technicians run 50+ quality checks covering the display, touch response, battery, cameras, speakers, charging and Wi-Fi. Devices are cleaned, data-wiped and certified, then backed by up to 12 months warranty* and a 7-day replacement policy*. No-cost EMI options are available so you can own the best <strong>ipad under 20000</strong> comfortably.</p>"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I buy an iPad under ₹20,000?",
+            "answer": "Yes, refurbished iPads can be available under ₹20,000. The models and configurations available depend on current stock, condition, storage, and specifications."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Which iPad is best under ₹20,000?",
+            "answer": "The best iPad under ₹20,000 depends on your needs. Consider the processor, display size, storage, battery condition, iPadOS support, and intended use."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Are refurbished iPads under ₹20,000 worth buying?",
+            "answer": "A quality-tested refurbished iPad can be a good option for buyers looking for Apple's tablet experience at a lower price. Always check warranty and device condition."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I buy an iPad under ₹20,000 online?",
+            "answer": "You can browse available refurbished iPads under ₹20,000 through GREST and compare the available models, specifications, condition, and pricing."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Which iPad under ₹20,000 is good for students?",
+            "answer": "An iPad with adequate storage, good battery health, and compatible iPadOS support can work well for students using it for notes, online classes, reading, and productivity."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use an iPad under ₹20,000 for online classes?",
+            "answer": "Yes. A compatible iPad under ₹20,000 can be suitable for video classes, browsing, document viewing, note-taking, and other everyday educational tasks."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What should I check before buying an iPad under ₹20,000?",
+            "answer": "Check the iPad model, processor, storage, display condition, battery health, charging port, Wi-Fi or cellular connectivity, iPadOS compatibility, warranty, and other policies."
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "Do refurbished iPads under ₹20,000 come with a warranty?",
+            "answer": "Warranty terms vary by product. Check the specific GREST product listing for warranty coverage and other purchase terms before placing your order."
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I get an iPad with good performance under ₹20,000?",
+            "answer": "Yes, depending on available refurbished models. Compare the processor, storage, software compatibility, and condition to find an iPad suited to your requirements."
+          }
+        },
+        "faq_10": {
+          "type": "faq",
+          "settings": {
+            "question": "Does GREST sell refurbished iPads under ₹20,000?",
+            "answer": "GREST offers refurbished Apple devices, including iPads, subject to availability. You can check the iPad collection for currently available models and prices."
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "All Refurbished iPads",
+            "url": "/collections/ipads"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "iPhone Under ₹20,000",
+            "url": "/collections/iphones-under-20000"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "iPhone Under ₹25,000",
+            "url": "/collections/iphones-under-25000"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4",
+        "content_1",
+        "table_1",
+        "content_2",
+        "content_3",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "faq_10",
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "faq_heading": "Frequently Asked Questions",
+        "links_label": "Explore more"
+      }
+    }
+  },
+  "order": [
+    "seo_header",
+    "main",
+    "seo_content"
+  ]
+}

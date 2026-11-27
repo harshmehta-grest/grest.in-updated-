@@ -1,0 +1,1330 @@
+{{- '' -}}
+{%- comment -%}
+  Shared product grid layout.
+  Parameters:
+    products           — array of products to display
+    my_section         — the calling section object
+    context            — 'collection' | 'search'
+    search_terms       — (search only) raw search query string
+    current_sort_by    — current sort value
+    collection_url     — (collection only) collection.url
+    collection_sort_options — (collection only) collection.sort_options
+    collection_id      — (collection only) collection.id for active tab
+    clear_url          — URL to redirect to when all filters are cleared
+{%- endcomment -%}
+
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --card-image-height: {{ my_section.settings.card_image_height | default: 204 }}px;
+    --sidebar-width: {{ my_section.settings.sidebar_width | default: 220 }}px;
+    --main-gap: {{ my_section.settings.main_gap | default: 24 }}px;
+    --card-gap: {{ my_section.settings.card_gap | default: 14 }}px;
+    --featured-image-size: {{ my_section.settings.featured_image_size | default: 220 }}px;
+
+    /* Base colors */
+    --color-black: #111; --color-white: #e0e0e0; --color-blue: #3b5bdb;
+    --color-red: #e03131; --color-green: #2d9e6b; --color-gold: #d4a017;
+    --color-silver: #c0c0c0; --color-purple: #7c3aed; --color-pink: #e6a4b4;
+    --color-yellow: #fab005; --color-gray: #808080; --color-grey: #808080;
+    --color-orange: #f4823c; --color-brown: #8b4513; --color-navy: #1f3a5f;
+    --color-teal: #6fb0a6; --color-olive: #808000; --color-bronze: #cd7f32;
+    --color-coral: #f4845f; --color-skyblue: #87ceeb; --color-azure: #007fff;
+    --color-oxford: #002147; --color-lavender: #c9b6e0; --color-lavendar: #c9b6e0;
+    --color-sage: #b2c2a8;
+    /* Apple / iPhone finishes */
+    --color-space-black: #1a1a1e; --color-space-gray: #52555a; --color-space-grey: #52555a;
+    --color-graphite: #52504c; --color-midnight: #1c1f28; --color-midnight-green: #16342c;
+    --color-midnight-black: #1a1a2e; --color-starlight: #f5efe6; --color-star-light: #f5efe6;
+    --color-sierra-blue: #a7c1d9; --color-pacific-blue: #2e4a5e; --color-deep-blue: #2b3a67;
+    --color-deep-purple: #4a2060; --color-alpine-green: #4a7c59; --color-ultramarine: #5b6bd6;
+    --color-mist-blue: #b8ccd6; --color-rose-gold: #e0b0a0;
+    --color-product-red: #c41e3a; --color-productred: #c41e3a;
+    --color-matte-black: #2c2c2c; --color-matte-gold: #c8a96e; --color-light-green: #a8d8a8;
+    /* Titanium finishes */
+    --color-titanium: #b0aca4; --color-natural-titanium: #c2bcb2; --color-desert-titanium: #b89d7e;
+    --color-blue-titanium: #5f6b7a; --color-white-titanium: #e8e6e0; --color-black-titanium: #3a3a3c;
+    --color-green-titanium: #6b8e7f;
+  }
+
+  .grest-collection {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: {{ my_section.settings.padding-block-start | default: 24 }}px {{ my_section.settings.padding-inline-end | default: 20 }}px {{ my_section.settings.padding-block-end | default: 60 }}px {{ my_section.settings.padding-inline-start | default: 20 }}px;
+    box-sizing: border-box;
+    overflow-x: visible;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* ── SEARCH HEADER ── */
+  .grest-search-header { margin-bottom: 20px; }
+  .grest-search-header h1 { font-size: 22px; font-weight: 800; color: #111; margin: 0 0 4px; }
+  .grest-search-header p { font-size: 13px; color: #888; margin: 0; }
+
+  /* ── CAROUSEL ── */
+  .grest-carousel-wrapper { position: relative; width: 100%; border-radius: 16px; margin-bottom: 24px; overflow: hidden; background: #f5f5f5; }
+  .grest-carousel { position: relative; width: 100%; height: {{ my_section.settings.carousel_height | default: 360 }}px; overflow: hidden; border-radius: 16px; }
+  .grest-carousel__slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease-in-out; top: 0; left: 0; }
+  .grest-carousel__slide.active { opacity: 1; z-index: 1; }
+  .grest-carousel__link { display: block; width: 100%; height: 100%; text-decoration: none; }
+  .grest-carousel__image { width: 100%; height: 100%; object-fit: contain; display: none; }
+  .grest-carousel__image--desktop { display: block; }
+  .grest-carousel__image--mobile { display: none; }
+  .grest-carousel__arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; background: rgba(0,0,0,0.5); border: none; color: white; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease; }
+  .grest-carousel__arrow:hover { background: rgba(0,0,0,0.8); }
+  .grest-carousel__arrow svg { width: 24px; height: 24px; }
+  .grest-carousel__arrow--prev { left: 20px; }
+  .grest-carousel__arrow--next { right: 20px; }
+  .grest-carousel__dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 12px; }
+  .grest-carousel__dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.8); background: transparent; cursor: pointer; transition: all 0.3s ease; }
+  .grest-carousel__dot.active { background: black; border-color: black; }
+
+  /* ── BANNER ── */
+  .grest-banner { width: 100%; height: {{ my_section.settings.banner_height | default: 300 }}px; background-size: cover; background-position: center; border-radius: 16px; margin-bottom: 24px; overflow: hidden; }
+  .grest-banner img { width: 100%; height: 100%; object-fit: contain; }
+  .grest-banner-mobile { display: none; }
+  .grest-banner-desktop { display: block; }
+
+  /* ── SORT BAR ── */
+  .grest-sort-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding: 0 0 12px; border-bottom: 1px solid #eee; }
+  .grest-sort-select { padding: 8px 36px 8px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #111; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; -webkit-appearance: none; appearance: none; cursor: pointer; }
+
+  /* ── BODY ── */
+  .grest-body { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); gap: var(--main-gap); align-items: start; width: 100%; overflow: visible; }
+  .grest-main { min-width: 0; width: 100%; overflow: visible; }
+
+  /* ── SIDEBAR ── */
+  .grest-sidebar { background: #fff; border: 1px solid #e8e8e8; border-radius: 16px; padding: 20px; position: sticky; top: 110px; width: var(--sidebar-width); }
+  .grest-sidebar__featured { width: 100%; height: var(--featured-image-size); border-radius: 12px; overflow: hidden; margin-bottom: 20px; background: #f0f0f0; }
+  .grest-sidebar__featured img { width: 100%; height: 100%; object-fit: cover; }
+  .grest-filter-title { font-size: 16px; font-weight: 700; color: #111; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; }
+  .grest-clear-all-btn { font-size: 12px; font-weight: 600; color: #EB2652; background: none; border: none; cursor: pointer; padding: 0; text-decoration: underline; display: none; }
+  .grest-clear-all-btn.visible { display: inline; }
+  .grest-filter-group { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #f0f0f0; }
+  .grest-filter-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .grest-filter-group__title { font-size: 14px; font-weight: 700; color: #e92751; margin: 0 0 12px; }
+  .grest-filter-option { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer; }
+  .grest-filter-option input[type="checkbox"] { width: 16px; height: 16px; accent-color: #2E2F81; cursor: pointer; flex-shrink: 0; }
+  .grest-filter-option__label { font-size: 13px; color: #333; cursor: pointer; }
+
+  /* Price */
+  .grest-price-box { background: #f7f8ff; border: 1.5px solid #d0d5f5; border-radius: 10px; padding: 12px; margin-bottom: 4px; }
+  .grest-price-display { font-size: 12px; font-weight: 600; color: #2E2F81; margin-bottom: 10px; display: block; }
+  .grest-range-slider { width: 100%; accent-color: #2E2F81; cursor: pointer; height: 4px; }
+
+  /* Color swatches */
+  .grest-color-list { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: #ddd transparent; }
+  .grest-color-list.vertical { flex-direction: column; overflow-x: visible; overflow-y: auto; max-height: 300px; padding-right: 8px; }
+  .grest-color-swatch { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; color: #333; font-weight: 500; padding: 6px 10px; border-radius: 8px; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; background: #f5f5f5; border: 1px solid #e8e8e8; }
+  .grest-color-swatch:hover { transform: translateY(-2px); box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-color: #ddd; }
+  .grest-color-swatch.active { background: #2E2F81; color: #fff; border-color: #2E2F81; box-shadow: 0 4px 8px rgba(46,47,129,0.3); }
+  .grest-color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.25); flex-shrink: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+  /* ── TABS ── */
+  .grest-tabs { display: flex; gap: var(--card-gap); margin-bottom: 24px; flex-wrap: wrap; overflow: visible; padding-top: 4px; padding-bottom: 8px; max-width: 1200px; }
+  .grest-tab { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 20px; background: #f7f7f7; border: 1px solid #ddd; border-radius: 14px; cursor: pointer; min-width: 130px; transition: all 0.3s ease; text-decoration: none; flex: 1; max-width: 200px; transform: perspective(600px) translateZ(0); }
+  .grest-tab:hover { border-color: #EB2652; transform: perspective(600px) translateY(-6px) translateZ(10px); box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.1), 0 15px 30px rgba(46,47,129,0.1); }
+  .grest-tab.active { background: #fff; border-color: #EB2652; border-width: 1px; transform: perspective(600px) translateY(-6px) translateZ(10px); box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 10px 20px rgba(235,38,82,0.15), 0 15px 30px rgba(46,47,129,0.2); }
+  .grest-tab__icon { font-size: 36px; line-height: 1; display: flex; align-items: center; justify-content: center; height: 80px; width: 80px; }
+  .grest-tab__label { font-size: 14px; font-weight: 500; color: #333; text-align: center; white-space: normal; line-height: 1.2; }
+  .grest-tab.active .grest-tab__label { color: #000; font-weight: 700; }
+
+  /* ── GRID ── */
+  .grest-featured-grid { display: grid; grid-template-columns: repeat({{ my_section.settings.columns_default | default: 4 }}, minmax(0, 1fr)); gap: var(--card-gap); width: 100%; margin-bottom: 32px; }
+  .grest-grid { display: grid; grid-template-columns: repeat({{ my_section.settings.columns_default | default: 4 }}, minmax(0, 1fr)); gap: var(--card-gap); width: 100%; position: relative; transition: opacity 0.2s ease; }
+  .grest-grid.loading { display: none; }
+
+  /* ── CARD ── */
+  .grest-card { background: #fff; border: 1.5px solid #ebebeb; border-radius: 14px; padding: 12px 12px 14px; display: flex; flex-direction: column; position: relative; text-decoration: none; color: inherit; transition: box-shadow 0.2s ease, border-color 0.2s ease; overflow: visible; min-width: 0; width: 100%; }
+  .grest-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); border-color: #EB2652; }
+  .grest-card__wishlist { position: absolute; top: 10px; right: 10px; z-index: 4; width: 28px; height: 28px; background: rgba(255,255,255,0.9); border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s; padding: 0; }
+  .grest-card__wishlist:hover { transform: scale(1.2); }
+  .grest-card__wishlist svg { width: 15px; height: 15px; fill: none; stroke: #bbb; stroke-width: 2; transition: fill 0.2s, stroke 0.2s; }
+  .grest-card__wishlist.wished svg { fill: #EB2652; stroke: #EB2652; }
+  .grest-card__img-wrap { position: relative; width: 100%; height: var(--card-image-height); background: #f7f7f7; border-radius: 10px; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .grest-card__img { width: 100%; height: 300px; margin-top: 30px; object-fit: cover; padding: 8px; box-sizing: border-box; opacity: 0; transition: opacity 0.3s ease-in; }
+  .grest-card__img.loaded { opacity: 1; }
+  .grest-card__variants { display: none; align-items: center; gap: 6px; margin-bottom: 0; padding-left: 45px; }
+  .grest-card__color-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.25); flex-shrink: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .grest-card__color-name { font-size: 12px; font-weight: 600; color: #333; }
+  .grest-card__color-select-row { display: none; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .grest-card__color-select-btn { transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .grest-card__color-select-btn:hover { transform: scale(1.2); box-shadow: 0 2px 6px rgba(0,0,0,0.2); border-color: #111 !important; }
+  .grest-card__title-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+  .grest-card__title { font-size: 18px; font-weight: 700; color: #111; line-height: 1.3; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grest-card__storage { display: none; background: #f0f0f0; color: #555; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; align-self: flex-start; }
+  .grest-card__condition { font-size: 12px; color: #555; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; font-weight: 500; }
+  .grest-card__condition span { font-weight: 700; color: #2E2F81; background: #f0f4ff; padding: 2px 8px; border-radius: 4px; }
+  .grest-card__inventory { font-size: 11px; color: #2d9e6b; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+  .grest-card__inventory--low { color: #e03131; }
+  .grest-card__bottom { margin-top: auto; }
+  .grest-card__compare-price { display: block; font-size: 11px; color: #999; text-decoration: line-through; font-weight: 500; line-height: 1.3; }
+  .grest-card__price-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+  .grest-card__price { font-size: 15px; font-weight: 800; color: #111; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
+  .grest-card__discount-badge { font-size: 10px; font-weight: 700; color: #079C45; background: #e8f7ef; border-radius: 4px; padding: 1px 5px; white-space: nowrap; flex-shrink: 0; }
+  .emi-text { display: block; font-size: 11px; color: #2E2F81; margin-top: 2px; }
+  .grest-card__buy { padding: 7px 12px; background: #2E2F81; color: #fff; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0; }
+  .grest-card__buy:hover { background: #EB2652; }
+  .grest-card__buy--soldout { background: #aaa; pointer-events: none; font-size: 11px; }
+  .grest-card.out-of-stock { opacity: 0.6; pointer-events: none; }
+  .grest-card.out-of-stock::after { content: 'Out of Stock'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(224,49,49,0.95); color: white; padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; z-index: 5; }
+  .grest-card p { margin: 0; }
+  .grest-card__inventory, .grest-card__condition { margin: 0 !important; }
+
+  /* Featured card */
+  .grest-featured-card { transition: all 0.3s ease; border: 2px solid transparent; }
+  .grest-featured-card:hover { border-color: #EB2652; transform: translateY(-2px); }
+  .grest-featured-card.active { background: #EB2652; border-color: #2E2F81; }
+  .grest-featured-card.active .grest-card__title,
+  .grest-featured-card.active .grest-card__color-name,
+  .grest-featured-card.active .grest-card__storage,
+  .grest-featured-card.active .grest-card__condition,
+  .grest-featured-card.active .grest-card__price { color: rgb(219,219,219); }
+
+  /* ── PAGINATION ── */
+  .grest-pagination { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 40px; flex-wrap: wrap; }
+  .grest-pagination__prev, .grest-pagination__next { padding: 10px 28px; background: #EB2652; color: #fff; border-radius: 50px; font-size: 14px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s; }
+  .grest-pagination__prev:hover, .grest-pagination__next:hover { background: #c01f44; }
+  .grest-pagination__num { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.2s, color 0.2s; border: 1.5px solid #ddd; background: #fff; color: #333; }
+  .grest-pagination__num:hover { border-color: #EB2652; color: #EB2652; }
+  .grest-pagination__num--active { background: #fff; border: 2px solid #EB2652; color: #EB2652; font-weight: 800; }
+
+  /* ── SKELETON ── */
+  .grest-skeleton-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width, 160px), 1fr)); gap: 16px; }
+  .grest-skeleton-grid.active { display: grid; }
+  .grest-skeleton-card { background: #fff; border: 1.5px solid #ebebeb; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .grest-skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; border-radius: 8px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .grest-skeleton-image { width: 100%; height: var(--card-image-height, 204px); border-radius: 10px; }
+  .grest-skeleton-title { width: 80%; height: 14px; }
+  .grest-skeleton-text { width: 55%; height: 12px; }
+  .grest-skeleton-button { width: 100%; height: 36px; border-radius: 6px; margin-top: 4px; }
+
+  /* Mobile filter button */
+  .grest-mobile-filter-btn { display: none; align-items: center; gap: 6px; padding: 8px 16px; background: #2E2F81; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 14px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .grest-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grest-card__img-wrap { height: 180px; }
+  }
+  @media (max-width: 900px) {
+    .grest-body { grid-template-columns: 200px minmax(0, 1fr); gap: 18px; }
+    .grest-grid, .grest-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 768px) {
+    .grest-collection { padding: 16px 12px 40px; }
+    .grest-body { grid-template-columns: 1fr; }
+    .grest-sidebar { position: static; display: none; }
+    .grest-sidebar.open { display: block; }
+    .grest-mobile-filter-btn { display: flex !important; }
+    .grest-grid, .grest-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grest-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: visible; padding-bottom: 12px; scrollbar-width: none; gap: 8px; }
+    .grest-tabs::-webkit-scrollbar { display: none; }
+    .grest-tab { min-width: 80px; padding: 8px 10px; }
+    .grest-tab__icon { font-size: 18px; }
+    .grest-tab__label { font-size: 11px; }
+    .grest-card__img-wrap { height: 150px; }
+    .grest-card__img { height: 200px; object-fit: contain; }
+    .grest-card__price { font-size: 13px; }
+    .grest-card__buy { padding: 6px 10px; font-size: 12px; }
+    .grest-card__title { font-size: 12px; }
+    .grest-banner { border-radius: 0; height: {{ my_section.settings.banner_mobile_height | default: 180 }}px; box-shadow: none; }
+    .grest-banner-desktop { display: none; }
+    .grest-banner-mobile { display: block; }
+    .grest-carousel-wrapper { border-radius: 0; background: transparent; box-shadow: none; }
+    .grest-carousel { height: {{ my_section.settings.carousel_mobile_height | default: 190 }}px; border-radius: 0; }
+    .grest-carousel__image--desktop { display: none; }
+    .grest-carousel__image--mobile { display: block; }
+    .grest-carousel__arrow { width: 40px; height: 40px; }
+    .grest-carousel__arrow--prev { left: 12px; }
+    .grest-carousel__arrow--next { right: 12px; }
+  }
+  @media (max-width: 480px) {
+    .grest-grid, .grest-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grest-card { padding: 8px 8px 10px; }
+    .grest-card__img-wrap { height: 120px; }
+    .grest-card__price { font-size: 12px; }
+    .grest-card__buy { padding: 5px 8px; font-size: 11px; }
+    .grest-card__storage { font-size: 9px; }
+    .grest-pagination__prev, .grest-pagination__next { padding: 8px 18px; font-size: 13px; }
+    .grest-pagination__num { width: 32px; height: 32px; font-size: 13px; }
+  }
+</style>
+
+<div class="grest-collection" data-section-id="{{ my_section.id }}">
+
+  {%- comment -%} SEARCH HEADER {%- endcomment -%}
+  {% if context == 'search' and search_terms != blank %}
+    <div class="grest-search-header">
+      <h1>Results for "<span style="color:#2E2F81;">{{ search_terms | escape }}</span>"</h1>
+      <p>{{ products.size }} product{% if products.size != 1 %}s{% endif %} found</p>
+    </div>
+  {% endif %}
+
+  {%- comment -%} CAROUSEL {%- endcomment -%}
+  {% if my_section.settings.enable_carousel and my_section.blocks.size > 0 %}
+    <div class="grest-carousel-wrapper">
+      <div class="grest-carousel" id="grest-carousel" data-autoplay="{{ my_section.settings.carousel_autoplay }}" data-speed="{{ my_section.settings.carousel_autoplay_speed }}">
+        {% for block in my_section.blocks %}
+          {% if block.type == 'carousel_slide' %}
+            <div class="grest-carousel__slide" data-slide-index="{{ forloop.index0 }}">
+              {% if block.settings.slide_link %}<a href="{{ block.settings.slide_link }}" class="grest-carousel__link">{% endif %}
+              {% if block.settings.mobile_image %}
+                <img class="grest-carousel__image grest-carousel__image--mobile" src="{{ block.settings.mobile_image | image_url: width: 800 }}" alt="{{ block.settings.slide_alt_text }}" loading="lazy">
+              {% endif %}
+              {% if block.settings.desktop_image %}
+                <img class="grest-carousel__image grest-carousel__image--desktop" src="{{ block.settings.desktop_image | image_url: width: 1600 }}" alt="{{ block.settings.slide_alt_text }}" loading="lazy">
+              {% endif %}
+              {% if block.settings.slide_link %}</a>{% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if my_section.settings.carousel_show_arrows and my_section.blocks.size > 1 %}
+        <button class="grest-carousel__arrow grest-carousel__arrow--prev" aria-label="Previous Slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button class="grest-carousel__arrow grest-carousel__arrow--next" aria-label="Next Slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      {% endif %}
+      {% if my_section.settings.carousel_show_dots and my_section.blocks.size > 1 %}
+        <div class="grest-carousel__dots">
+          {% for block in my_section.blocks %}
+            {% if block.type == 'carousel_slide' %}
+              <button class="grest-carousel__dot {% if forloop.first %}active{% endif %}" data-slide-index="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% elsif my_section.settings.banner_image %}
+    <div class="grest-banner">
+      {% if my_section.settings.mobile_banner_image %}
+        <img class="grest-banner-mobile" src="{{ my_section.settings.mobile_banner_image | image_url: width: 800 }}" alt="Mobile Banner" loading="lazy">
+      {% endif %}
+      <img class="grest-banner-desktop" src="{{ my_section.settings.banner_image | image_url: width: 1400 }}" alt="Banner" loading="lazy">
+    </div>
+  {% endif %}
+
+  {%- comment -%} SORT BAR {%- endcomment -%}
+  <div class="grest-sort-bar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="font-size:14px;font-weight:600;color:#111;">Sort by</span>
+      <select class="grest-sort-select" onchange="window.location=this.value">
+        {% if context == 'search' %}
+          {% assign q_enc = search_terms | url_encode %}
+          <option value="/search?q={{ q_enc }}&type=product&sort_by=relevance" {% if current_sort_by == 'relevance' or current_sort_by == blank %}selected{% endif %}>Relevance</option>
+          <option value="/search?q={{ q_enc }}&type=product&sort_by=title-ascending" {% if current_sort_by == 'title-ascending' %}selected{% endif %}>Title A–Z</option>
+          <option value="/search?q={{ q_enc }}&type=product&sort_by=title-descending" {% if current_sort_by == 'title-descending' %}selected{% endif %}>Title Z–A</option>
+          <option value="/search?q={{ q_enc }}&type=product&sort_by=price-ascending" {% if current_sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+          <option value="/search?q={{ q_enc }}&type=product&sort_by=price-descending" {% if current_sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+          <option value="/search?q={{ q_enc }}&type=product&sort_by=created-descending" {% if current_sort_by == 'created-descending' %}selected{% endif %}>Newest First</option>
+        {% else %}
+          {% for option in collection_sort_options %}
+            <option value="{{ collection_url }}?sort_by={{ option.value }}" {% if current_sort_by == option.value %}selected{% endif %}>{{ option.name }}</option>
+          {% endfor %}
+        {% endif %}
+      </select>
+    </div>
+  </div>
+
+  {%- comment -%} FEATURED PRODUCTS {%- endcomment -%}
+  {% if my_section.settings.featured_products_collection and my_section.settings.featured_products_collection.products.size > 0 %}
+    <div style="margin-bottom:32px;" id="grest-featured-products" class="grest-featured-section">
+      <h2 style="font-size:18px;font-weight:700;color:#111;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+        <span style="color:#2E2F81;font-weight:800;">{{ my_section.settings.featured_products_collection.title }}</span>
+      </h2>
+      <div class="grest-grid grest-featured-grid">
+        {% for product in my_section.settings.featured_products_collection.products %}
+          {% assign variant = product.selected_or_first_available_variant %}
+          {% assign price = product.price %}
+          {% assign color_idx = -1 %}{% assign storage_idx = -1 %}{% assign condition_idx = -1 %}
+          {% for option in product.options %}
+            {% if option == 'Color' or option == 'colour' or option == 'Colour' %}{% assign color_idx = forloop.index0 %}{% endif %}
+            {% if option == 'Storage' or option == 'storage' or option == 'Storage Capacity' %}{% assign storage_idx = forloop.index0 %}{% endif %}
+            {% if option == 'Condition' or option == 'condition' %}{% assign condition_idx = forloop.index0 %}{% endif %}
+          {% endfor %}
+          {% assign current_color = '' %}{% assign storage_label = '' %}{% assign condition_label = '' %}
+          {% if color_idx >= 0 and variant %}{% assign current_color = variant.options[color_idx] %}{% endif %}
+          {% if storage_idx >= 0 and variant %}{% assign storage_label = variant.options[storage_idx] %}{% endif %}
+          {% if condition_idx >= 0 and variant %}{% assign condition_label = variant.options[condition_idx] %}{% endif %}
+          {% assign featured_img = product.featured_image %}
+          <div class="grest-card grest-featured-card" data-product-id="{{ product.id }}" data-featured-product-id="{{ product.id }}" data-collection-id="{{ my_section.settings.featured_products_collection.id }}" onclick="selectFeaturedProduct(event, this)" style="cursor:pointer;">
+            <button class="grest-card__wishlist" aria-label="Wishlist" onclick="event.preventDefault();event.stopPropagation();this.classList.toggle('wished');">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="grest-card__img-wrap">
+              {% render 'product-aogrs-badge', product: product %}
+              {% if featured_img %}<img class="grest-card__img" src="{{ featured_img | image_url: width: 300 }}" alt="{{ product.title | escape }}" loading="lazy">{% endif %}
+            </div>
+            <div class="grest-card__variants">
+              <span class="grest-card__color-dot" style="background:var(--color-{{ current_color | downcase | replace: ' ', '-' | replace: '(', '' | replace: ')', '' }}, #888);"></span>
+              <span class="grest-card__color-name">{{ current_color }}</span>
+            </div>
+            <div class="grest-card__title-row">
+              <span class="grest-card__title">{{ product.title }}</span>
+              {% if storage_label != blank %}<span class="grest-card__storage">{{ storage_label | replace: ' ', '' | upcase }}</span>{% endif %}
+            </div>
+            {% if variant.inventory_quantity > 0 %}
+              <p class="grest-card__inventory" style="font-size:11px;color:#2d9e6b;font-weight:600;margin-bottom:4px;">✓In Stock</p>
+            {% else %}
+              <p class="grest-card__inventory grest-card__inventory--low" style="font-size:11px;color:#e03131;font-weight:600;margin-bottom:4px;">Stock Out</p>
+            {% endif %}
+            <p class="grest-card__condition">Condition - <span>{% if condition_label != blank %}{{ condition_label }}{% else %}Very Good{% endif %}</span></p>
+            <div class="grest-card__bottom">
+              <span class="grest-card__price">₹{{ price | money_without_currency }}</span>
+              <span class="emi-text">₹{{ price | divided_by: 12 | money_without_currency }}/mo</span>
+              {% if product.available %}
+                <button type="button" class="grest-card__buy" onclick="window.location.href='{{ product.url }}?variant={{ variant.id }}'">Buy</button>
+              {% else %}
+                <button type="button" class="grest-card__buy grest-card__buy--soldout">Sold Out</button>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {%- comment -%} MOBILE FILTER BUTTON {%- endcomment -%}
+  <button class="grest-mobile-filter-btn" onclick="document.querySelector('.grest-sidebar').classList.toggle('open')">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+    </svg>
+    Filters
+  </button>
+
+  <div class="grest-body">
+
+    {%- comment -%} ═══ SIDEBAR ═══ {%- endcomment -%}
+    <aside class="grest-sidebar">
+      {% if my_section.settings.featured_collection_image %}
+        <div class="grest-sidebar__featured">
+          <img src="{{ my_section.settings.featured_collection_image | image_url: width: 400 }}" alt="Featured" loading="lazy">
+        </div>
+      {% endif %}
+
+      <p class="grest-filter-title">
+        <span>Filter by</span>
+        <button class="grest-clear-all-btn" id="grest-clear-all-btn" onclick="clearAllFilters()">Clear All</button>
+      </p>
+
+      <!-- Availability -->
+      <div class="grest-filter-group">
+        <p class="grest-filter-group__title">Availability</p>
+        <label class="grest-filter-option">
+          <input type="checkbox" name="filter.p.available" value="1" onchange="applyFilter(this, 'available', '1')">
+          <span class="grest-filter-option__label">In stock</span>
+        </label>
+      </div>
+
+      <!-- Price -->
+      <div class="grest-filter-group">
+        <p class="grest-filter-group__title">Price</p>
+        {%- liquid
+          assign all_prices = products | map: 'price' | sort
+          assign price_min = all_prices | first | default: 0
+          assign price_max = all_prices | last | default: 130999
+        -%}
+        <div class="grest-price-box">
+          <span class="grest-price-display" id="grest-price-label">Price Range</span>
+          <input type="range" class="grest-range-slider" id="grest-price-slider" min="0" max="130999" value="130999"
+            oninput="activeFilters.priceMax=parseInt(this.value);activeFilters.page=1;document.getElementById('grest-price-max-input').value=parseInt(this.value);document.getElementById('grest-price-label').textContent='Rs. '+(document.getElementById('grest-price-min-input').value||'0').toLocaleString('en-IN')+' – Rs. '+parseInt(this.value).toLocaleString('en-IN');updateQueryParams(activeFilters);updateProductDisplay();updatePaginationDisplay();">
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input type="number" id="grest-price-min-input" placeholder="Min" min="0" max="130999" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;"
+              onchange="var val=Math.max(0,parseInt(this.value)||0);activeFilters.priceMin=val;activeFilters.page=1;document.getElementById('grest-price-label').textContent='Rs. '+val.toLocaleString('en-IN')+' – Rs. '+(document.getElementById('grest-price-max-input').value||'130999').toLocaleString('en-IN');updateQueryParams(activeFilters);updateProductDisplay();updatePaginationDisplay();">
+            <input type="number" id="grest-price-max-input" placeholder="Max" min="0" max="130999" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;"
+              onchange="var val=Math.min(parseInt(this.value)||130999,130999);activeFilters.priceMax=val;activeFilters.page=1;document.getElementById('grest-price-slider').value=val;document.getElementById('grest-price-label').textContent='Rs. '+(document.getElementById('grest-price-min-input').value||'0').toLocaleString('en-IN')+' – Rs. '+val.toLocaleString('en-IN');updateQueryParams(activeFilters);updateProductDisplay();updatePaginationDisplay();">
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand -->
+      <div class="grest-filter-group">
+        <p class="grest-filter-group__title">Brand</p>
+        {% assign brands = products | map: 'vendor' | uniq | sort %}
+        {% for brand in brands %}
+          <label class="grest-filter-option">
+            <input type="checkbox" data-filter-type="brands" onchange="applyTagFilter(this, '{{ brand | downcase }}')">
+            <span class="grest-filter-option__label">{{ brand }}</span>
+          </label>
+        {% endfor %}
+        {% if brands.size == 0 %}
+          <label class="grest-filter-option">
+            <input type="checkbox" checked>
+            <span class="grest-filter-option__label">Apple</span>
+          </label>
+        {% endif %}
+      </div>
+
+      <!-- Color -->
+      <div class="grest-filter-group">
+        <p class="grest-filter-group__title">Color</p>
+        <div class="grest-color-list vertical" id="grest-color-list">
+          {% assign color_list_array = '' %}
+          {% for product in products %}
+            {% for option in product.options %}
+              {% if option == 'Color' or option == 'colour' or option == 'Colour' %}
+                {% assign color_idx = forloop.index0 %}
+                {% for variant in product.variants %}
+                  {% assign color_value = variant.options[color_idx] %}
+                  {% if color_value != blank %}{% assign color_list_array = color_list_array | append: color_value | append: ',' %}{% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+          {% assign unique_colors = color_list_array | split: ',' | uniq %}
+          {% for color in unique_colors %}
+            {% if color != blank and color != '' %}
+              <div class="grest-color-swatch" onclick="applyColorFilter(event, '{{ color | downcase }}')" data-color-name="{{ color | downcase | replace: ' ', '-' }}">
+                <span class="grest-color-dot" style="background:var(--color-{{ color | downcase | replace: ' ', '-' | replace: '(', '' | replace: ')', '' }}, #888);"></span>
+                <span>{{ color }}</span>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Storage -->
+      <div class="grest-filter-group">
+        <p class="grest-filter-group__title">Storage</p>
+        {% assign storage_list_array = '' %}
+        {% for product in products %}
+          {% for option in product.options %}
+            {% if option == 'Storage' or option == 'storage' or option == 'Storage Capacity' %}
+              {% assign storage_idx = forloop.index0 %}
+              {% for variant in product.variants %}
+                {% assign storage_value = variant.options[storage_idx] %}
+                {% if storage_value != blank %}{% assign storage_list_array = storage_list_array | append: storage_value | append: ',' %}{% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+        {% assign unique_storage = storage_list_array | split: ',' | uniq | sort %}
+        {% for storage in unique_storage %}
+          {% if storage != blank and storage != '' %}
+            <label class="grest-filter-option">
+              <input type="checkbox" data-filter-type="storage" onchange="applyTagFilter(this, '{{ storage | upcase }}')">
+              <span class="grest-filter-option__label">{{ storage }}</span>
+            </label>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Condition -->
+      <div class="grest-filter-group">
+        <p class="grest-filter-group__title">Condition</p>
+        {% assign all_condition = '' %}{% assign condition_list_array = '' %}
+        {% for product in products %}
+          {% for variant in product.variants %}
+            {% if variant.available %}
+              {% for option in product.options %}
+                {% if option == 'Condition' or option == 'condition' %}
+                  {% assign condition_idx = forloop.index0 %}
+                  {% assign condition_value = variant.options[condition_idx] %}
+                  {% if condition_value and condition_value != blank %}
+                    {% unless all_condition contains condition_value %}
+                      {% assign all_condition = all_condition | append: '|' | append: condition_value %}
+                      {% assign condition_list_array = condition_list_array | append: condition_value | append: ',' %}
+                    {% endunless %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+        {% assign unique_condition = condition_list_array | split: ',' | uniq %}
+        {% for condition in unique_condition %}
+          {% if condition != blank and condition != '' %}
+            <label class="grest-filter-option">
+              <input type="checkbox" data-filter-type="condition" onchange="applyTagFilter(this, '{{ condition | downcase }}')">
+              <span class="grest-filter-option__label">{{ condition }}</span>
+            </label>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </aside>
+
+    {%- comment -%} ═══ MAIN CONTENT ═══ {%- endcomment -%}
+    <div class="grest-main">
+
+      <!-- CATEGORY TABS -->
+      {% assign has_tabs = false %}
+      {% for block in my_section.blocks %}{% if block.type == 'category_tab' %}{% assign has_tabs = true %}{% endif %}{% endfor %}
+      {% if has_tabs %}
+        <div class="grest-tabs" id="grest-tabs">
+          {% for block in my_section.blocks %}
+            {% if block.type == 'category_tab' %}
+              {% assign tab_is_active = false %}
+              {% if context == 'collection' and collection_id and block.settings.tab_collection and block.settings.tab_collection.id == collection_id %}
+                {% assign tab_is_active = true %}
+              {% endif %}
+              <a
+                href="{% if block.settings.tab_collection %}{{ block.settings.tab_collection.url }}{% else %}#{% endif %}"
+                class="grest-tab{% if tab_is_active %} active{% endif %}"
+                data-collection-id="{% if block.settings.tab_collection %}{{ block.settings.tab_collection.id }}{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                <span class="grest-tab__icon">
+                  {% if block.settings.tab_icon %}
+                    <img src="{{ block.settings.tab_icon | image_url: width: 320 }}" alt="{{ block.settings.tab_label }}" style="width:80px;height:80px;object-fit:contain;">
+                  {% else %}🏆{% endif %}
+                </span>
+                <span class="grest-tab__label">{{ block.settings.tab_label }}</span>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- SKELETON -->
+      <div class="grest-skeleton-grid" id="grest-skeleton-grid">
+        {% for i in (1..12) %}
+          <div class="grest-skeleton-card">
+            <div class="grest-skeleton grest-skeleton-image"></div>
+            <div class="grest-skeleton grest-skeleton-title"></div>
+            <div class="grest-skeleton grest-skeleton-text"></div>
+            <div class="grest-skeleton grest-skeleton-text" style="width:40%;"></div>
+            <div class="grest-skeleton grest-skeleton-button"></div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="grest-grid" id="grest-product-grid" data-loading="false">
+        {% assign rendered_count = 0 %}
+        {% for product in products %}
+          {% if product.tags contains 'hide-from-search' %}{% continue %}{% endif %}
+          {% assign rendered_count = rendered_count | plus: 1 %}
+          {% assign variant = product.selected_or_first_available_variant %}
+          {% assign color_idx = -1 %}{% assign storage_idx = -1 %}{% assign condition_idx = -1 %}
+          {% for option in product.options %}
+            {% if option == 'Color' or option == 'colour' or option == 'Colour' %}{% assign color_idx = forloop.index0 %}{% endif %}
+            {% if option == 'Storage' or option == 'storage' or option == 'Storage Capacity' %}{% assign storage_idx = forloop.index0 %}{% endif %}
+            {% if option == 'Condition' or option == 'condition' %}{% assign condition_idx = forloop.index0 %}{% endif %}
+          {% endfor %}
+          {% assign current_color = '' %}{% assign storage_label = '' %}{% assign condition_label = '' %}
+          {% if color_idx >= 0 and variant %}{% assign current_color = variant.options[color_idx] %}{% endif %}
+          {% if storage_idx >= 0 and variant %}{% assign storage_label = variant.options[storage_idx] %}{% endif %}
+          {% if condition_idx >= 0 and variant %}{% assign condition_label = variant.options[condition_idx] %}{% endif %}
+          {% assign featured_img = product.featured_image %}
+          {% for v in product.variants %}
+            {% if v.available and featured_img == blank %}{% if v.featured_image %}{% assign featured_img = v.featured_image %}{% endif %}{% endif %}
+          {% endfor %}
+          {% assign all_variant_colors_csv = '' %}{% assign all_variant_conditions_csv = '' %}{% assign all_variant_storages_csv = '' %}
+          {% for v in product.variants %}
+            {% if color_idx >= 0 %}{% assign vc = v.options[color_idx] | downcase %}{% assign all_variant_colors_csv = all_variant_colors_csv | append: vc | append: '|' %}{% endif %}
+            {% if condition_idx >= 0 %}{% assign vcon = v.options[condition_idx] | downcase %}{% assign all_variant_conditions_csv = all_variant_conditions_csv | append: vcon | append: '|' %}{% endif %}
+            {% if storage_idx >= 0 %}{% assign vst = v.options[storage_idx] | upcase | replace: ' ', '' %}{% assign all_variant_storages_csv = all_variant_storages_csv | append: vst | append: '|' %}{% endif %}
+          {% endfor %}
+          <a
+            href="{{ product.url }}?variant={{ variant.id }}"
+            class="grest-card"
+            id="{{ my_section.id }}-{{ product.id }}"
+            data-product-id="{{ product.id }}"
+            data-loaded="true"
+            data-color="{{ current_color | downcase }}"
+            data-storage="{{ storage_label | upcase }}"
+            data-condition="{{ condition_label | downcase }}"
+            data-vendor="{{ product.vendor | downcase }}"
+            data-all-colors="{{ all_variant_colors_csv }}"
+            data-all-conditions="{{ all_variant_conditions_csv }}"
+            data-all-storages="{{ all_variant_storages_csv }}"
+            data-color-idx="{{ color_idx }}"
+            data-storage-idx="{{ storage_idx }}"
+            data-condition-idx="{{ condition_idx }}"
+            data-variants="{{ product.variants | json | escape }}"
+          >
+            <button class="grest-card__wishlist" aria-label="Wishlist" onclick="event.preventDefault();event.stopPropagation();this.classList.toggle('wished');">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="grest-card__img-wrap">
+              {% render 'product-aogrs-badge', product: product %}
+              {% if featured_img %}
+                <img class="grest-card__img" src="{{ featured_img | image_url: width: 400 }}" alt="{{ product.title | escape }}" loading="lazy" data-default-src="{{ featured_img | image_url: width: 400 }}">
+              {% endif %}
+            </div>
+            <div class="grest-card__variants">
+              <span class="grest-card__color-dot" style="background:var(--color-{{ current_color | downcase | replace: ' ', '-' | replace: '(', '' | replace: ')', '' }}, #888);"></span>
+              <span class="grest-card__color-name">{{ current_color }}</span>
+            </div>
+            {% if color_idx >= 0 %}
+              <div class="grest-card__color-select-row">
+                {% assign shown_colors = '' %}
+                {% for variant in product.variants limit: 8 %}
+                  {% if variant.available %}
+                    {% assign variant_color = variant.options[color_idx] %}
+                    {% unless shown_colors contains variant_color %}
+                      {% assign shown_colors = shown_colors | append: variant_color | append: ',' %}
+                      {% assign variant_storage = '' %}{% assign variant_condition = '' %}
+                      {% if storage_idx >= 0 %}{% assign variant_storage = variant.options[storage_idx] %}{% endif %}
+                      {% if condition_idx >= 0 %}{% assign variant_condition = variant.options[condition_idx] %}{% endif %}
+                      {% if variant.featured_image %}{% assign variant_img = variant.featured_image | image_url: width: 400 %}{% else %}{% assign variant_img = product.featured_image | image_url: width: 400 %}{% endif %}
+                      <button
+                        class="grest-card__color-select-btn"
+                        onclick="event.preventDefault();event.stopPropagation();changeVariantImage(this,'{{ variant.id }}','{{ variant_img }}','{{ variant_color }}','{{ variant_storage }}','{{ variant_condition }}',{{ variant.price }},{{ variant.compare_at_price | default: 0 }})"
+                        title="{{ variant_color }}"
+                        style="background:var(--color-{{ variant_color | downcase | replace: ' ', '-' | replace: '(', '' | replace: ')', '' }}, #888);width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;margin:0;"
+                      ></button>
+                    {% endunless %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+            <div class="grest-card__title-row">
+              <span class="grest-card__title">{{ product.title }}</span>
+              {% if storage_label != blank %}<span class="grest-card__storage">{{ storage_label | replace: ' ', '' | upcase }}</span>{% endif %}
+            </div>
+            {% if variant.inventory_quantity > 0 %}
+              <p class="grest-card__inventory" style="font-size:11px;color:#2d9e6b;font-weight:600;margin-bottom:4px;">In Stock</p>
+            {% else %}
+              <p class="grest-card__inventory grest-card__inventory--low" style="font-size:11px;color:#e03131;font-weight:600;margin-bottom:4px;">Stock-Out</p>
+            {% endif %}
+            <p class="grest-card__condition">Condition - <span>{% if condition_label != blank %}{{ condition_label }}{% else %}Good{% endif %}</span></p>
+            <div class="grest-card__bottom">
+              {% if variant.compare_at_price > variant.price %}
+                {% assign discount_pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price %}
+                <span class="grest-card__compare-price">₹{{ variant.compare_at_price | money_without_currency }}</span>
+              {% endif %}
+              <div class="grest-card__price-row">
+                <span class="grest-card__price">
+                  ₹{{ variant.price | money_without_currency }}
+                  {% if variant.compare_at_price > variant.price %}<span class="grest-card__discount-badge">{{ discount_pct }}% off</span>{% endif %}
+                </span>
+                {% if product.available %}
+                  <button type="button" class="grest-card__buy" onclick="window.location.href='{{ product.url }}?variant={{ variant.id }}'">Buy</button>
+                {% else %}
+                  <button type="button" class="grest-card__buy grest-card__buy--soldout">Sold Out</button>
+                {% endif %}
+              </div>
+              <span class="emi-text">₹{{ variant.price | divided_by: 12 | money_without_currency }}/mo</span>
+            </div>
+          </a>
+        {% else %}
+          <p style="grid-column:1/-1;text-align:center;padding:40px;color:#888;">
+            {% if context == 'search' %}No products found{% if search_terms != blank %} for "{{ search_terms | escape }}"{% endif %}.{% else %}No products found.{% endif %}
+          </p>
+        {% endfor %}
+      </div>
+
+      <div class="grest-pagination"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var GREST_COLOR_MAP = {
+    'black':'#111','white':'#e0e0e0','blue':'#3b5bdb','red':'#e03131','green':'#2d9e6b',
+    'gold':'#d4a017','silver':'#c0c0c0','purple':'#7c3aed','pink':'#e6a4b4','yellow':'#fab005',
+    'gray':'#808080','grey':'#808080','orange':'#f4823c','brown':'#8b4513','navy':'#1f3a5f',
+    'teal':'#6fb0a6','olive':'#808000','bronze':'#cd7f32','coral':'#f4845f','skyblue':'#87ceeb',
+    'azure':'#007fff','oxford':'#002147','lavender':'#c9b6e0','lavendar':'#c9b6e0','sage':'#b2c2a8',
+    'space-black':'#1a1a1e','space-gray':'#52555a','space-grey':'#52555a','graphite':'#52504c',
+    'midnight':'#1c1f28','midnight-green':'#16342c','midnight-black':'#1a1a2e','starlight':'#f5efe6',
+    'star-light':'#f5efe6','sierra-blue':'#a7c1d9','pacific-blue':'#2e4a5e','deep-blue':'#2b3a67',
+    'deep-purple':'#4a2060','alpine-green':'#4a7c59','ultramarine':'#5b6bd6','mist-blue':'#b8ccd6',
+    'rose-gold':'#e0b0a0','product-red':'#c41e3a','productred':'#c41e3a','matte-black':'#2c2c2c',
+    'matte-gold':'#c8a96e','light-green':'#a8d8a8','titanium':'#b0aca4','natural-titanium':'#c2bcb2',
+    'desert-titanium':'#b89d7e','blue-titanium':'#5f6b7a','white-titanium':'#e8e6e0',
+    'black-titanium':'#3a3a3c','green-titanium':'#6b8e7f'
+  };
+
+  // Normalize a color label to a css-safe key: lowercase, spaces->dash, strip anything else.
+  function colorKey(colorName) {
+    return (colorName || '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+  }
+
+  // Best-effort hex for any color label. Exact match first, then keyword fallback so new
+  // product colors still resolve to a sensible hue instead of gray.
+  function generateColorHex(colorName) {
+    var key = colorKey(colorName);
+    if (GREST_COLOR_MAP[key]) return GREST_COLOR_MAP[key];
+    var n = key.replace(/-/g, ' ');
+    var rules = [
+      [/ultramarine|sapphire|cobalt/, '#4a52c4'], [/pacific|deep blue/, '#2e4a5e'],
+      [/sierra|mist|sky|ice/, '#a7c1d9'], [/midnight/, '#1c1f28'],
+      [/rose ?gold/, '#e0b0a0'], [/gold|champagne|sand|desert/, '#d4a017'],
+      [/graphite|space ?gr[ae]y|slate/, '#52555a'], [/space ?black|jet/, '#1a1a1e'],
+      [/starlight|natural|cream|ivory|pearl/, '#e8e6e0'], [/lav[ae]nd/, '#c9b6e0'],
+      [/sage|mint|alpine|forest/, '#7a9e7e'], [/coral|peach|salmon/, '#f4845f'],
+      [/titanium/, '#b0aca4'], [/product ?red|scarlet|crimson/, '#c41e3a'],
+      [/\bred\b/, '#e03131'], [/\bpink\b|blush/, '#e6a4b4'], [/purple|violet|plum/, '#7c3aed'],
+      [/\bteal\b/, '#6fb0a6'], [/\bgreen\b/, '#2d9e6b'], [/\bblue\b/, '#3b5bdb'],
+      [/\borange\b|amber/, '#f4823c'], [/\byellow\b/, '#fab005'], [/silver|platinum/, '#c0c0c0'],
+      [/\bgr[ae]y\b/, '#808080'], [/\bbrown\b|bronze|copper/, '#8b4513'],
+      [/\bblack\b|onyx/, '#111'], [/\bwhite\b|snow/, '#e0e0e0']
+    ];
+    for (var i = 0; i < rules.length; i++) { if (rules[i][0].test(n)) return rules[i][1]; }
+    return '#888';
+  }
+
+  function getColorCodeForName(colorName) {
+    if (!colorName) return '#888';
+    var cssVal = getComputedStyle(document.documentElement).getPropertyValue('--color-' + colorKey(colorName)).trim();
+    return cssVal || generateColorHex(colorName);
+  }
+
+  function formatPriceIN(paise) {
+    return (paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  var _userAppliedFilter = false;
+  var activeFilters = { colors: [], brands: [], storage: [], condition: [], priceMin: 0, priceMax: 9999999, available: false, page: 1 };
+  var PRODUCTS_PER_PAGE = 12;
+  var CLEAR_URL = '{{ clear_url | escape }}';
+
+  function getQueryParams() { return new URLSearchParams(window.location.search); }
+
+  function updateQueryParams(filterObj, returnUrlOnly) {
+    if (!returnUrlOnly) { _userAppliedFilter = true; }
+    var url = new URL(window.location);
+    var params = url.searchParams;
+    ['colors','brands','storage','condition','priceMin','priceMax','available','page',
+     'filter.v.option.color','filter.v.option.storage','filter.v.option.condition','filter.v.vendor','filter.v.price.gte','filter.v.price.lte'].forEach(function(k) { params.delete(k); });
+    if (filterObj.colors && filterObj.colors.length > 0) params.set('filter.v.option.color', filterObj.colors[0]);
+    if (filterObj.storage && filterObj.storage.length > 0) params.set('filter.v.option.storage', denormalizeStorage(filterObj.storage[0]));
+    if (filterObj.condition && filterObj.condition.length > 0) params.set('condition', filterObj.condition[0]);
+    if (filterObj.brands && filterObj.brands.length > 0) params.set('filter.v.vendor', filterObj.brands[0]);
+    if (filterObj.priceMin > 0) params.set('filter.v.price.gte', filterObj.priceMin);
+    if (filterObj.priceMax < 9999999) params.set('filter.v.price.lte', filterObj.priceMax);
+    if (filterObj.available) params.set('available', '1');
+    if (filterObj.page > 1) params.set('page', filterObj.page);
+    if (returnUrlOnly) return url.toString();
+    history.pushState({}, '', url);
+  }
+
+  function loadFiltersFromQuery() {
+    var params = getQueryParams();
+    function dec(s) { return decodeURIComponent(s.replace(/\+/g, ' ')); }
+    if (params.has('colors')) activeFilters.colors = params.get('colors').split(',').filter(function(c) { return c.trim(); });
+    else if (params.has('filter.v.option.color')) activeFilters.colors = [dec(params.get('filter.v.option.color'))];
+    if (params.has('storage')) activeFilters.storage = params.get('storage').split(',').filter(function(s) { return s.trim(); }).map(normalizeStorage);
+    else if (params.has('filter.v.option.storage')) activeFilters.storage = [normalizeStorage(dec(params.get('filter.v.option.storage')))];
+    if (params.has('condition')) activeFilters.condition = params.get('condition').split(',').filter(function(c) { return c.trim(); });
+    else if (params.has('filter.v.option.condition')) activeFilters.condition = [dec(params.get('filter.v.option.condition'))];
+    if (params.has('brands')) activeFilters.brands = params.get('brands').split(',').filter(function(b) { return b.trim(); });
+    else if (params.has('filter.v.vendor')) activeFilters.brands = [dec(params.get('filter.v.vendor'))];
+    if (params.has('priceMin')) activeFilters.priceMin = parseInt(params.get('priceMin'));
+    else if (params.has('filter.v.price.gte')) activeFilters.priceMin = parseInt(params.get('filter.v.price.gte'));
+    if (params.has('priceMax')) activeFilters.priceMax = parseInt(params.get('priceMax'));
+    else if (params.has('filter.v.price.lte')) activeFilters.priceMax = parseInt(params.get('filter.v.price.lte'));
+    activeFilters.available = params.has('available') && params.get('available') === '1';
+    activeFilters.page = params.has('page') ? (parseInt(params.get('page')) || 1) : 1;
+    updateUIFromFilters();
+    updateClearAllButton();
+    updateProductDisplay();
+    updatePaginationDisplay();
+  }
+
+  function updateUIFromFilters() {
+    document.querySelectorAll('.grest-color-swatch').forEach(function(swatch) {
+      var colorName = swatch.textContent.trim().toLowerCase();
+      swatch.classList.toggle('active', activeFilters.colors.some(function(c) { return c.toLowerCase().trim() === colorName; }));
+    });
+    var availCheckbox = document.querySelector('input[name="available"]');
+    if (availCheckbox) availCheckbox.checked = activeFilters.available;
+    var pMin = document.getElementById('grest-price-min-input');
+    var pMax = document.getElementById('grest-price-max-input');
+    var pSlider = document.getElementById('grest-price-slider');
+    if (pMin) pMin.value = activeFilters.priceMin || 0;
+    if (pMax) pMax.value = activeFilters.priceMax || 130999;
+    if (pSlider) pSlider.value = activeFilters.priceMax || 130999;
+    document.querySelectorAll('input[data-filter-type="brands"]').forEach(function(cb) {
+      var label = cb.closest('.grest-filter-option');
+      if (!label) return;
+      var text = (label.querySelector('.grest-filter-option__label') || {}).textContent || '';
+      cb.checked = activeFilters.brands.some(function(b) { return b.toLowerCase().trim() === text.toLowerCase().trim(); });
+    });
+    document.querySelectorAll('input[data-filter-type="storage"]').forEach(function(cb) {
+      var label = cb.closest('.grest-filter-option');
+      if (!label) return;
+      var text = (label.querySelector('.grest-filter-option__label') || {}).textContent || '';
+      cb.checked = activeFilters.storage && activeFilters.storage.some(function(s) { return normalizeStorage(s) === normalizeStorage(text); });
+    });
+    document.querySelectorAll('input[data-filter-type="condition"]').forEach(function(cb) {
+      var label = cb.closest('.grest-filter-option');
+      if (!label) return;
+      var text = (label.querySelector('.grest-filter-option__label') || {}).textContent || '';
+      cb.checked = activeFilters.condition.some(function(c) { return c.toLowerCase().trim() === text.toLowerCase().trim(); });
+    });
+  }
+
+  function normalizeStorage(str) { return (str || '').toUpperCase().replace(/\s/g, ''); }
+  function denormalizeStorage(str) {
+    var norm = normalizeStorage(str);
+    if (norm.includes('GB')) return norm.replace('GB', ' GB');
+    if (norm.includes('TB')) return norm.replace('TB', ' TB');
+    return norm;
+  }
+
+  function applyColorFilter(e, colorName) {
+    e.preventDefault(); e.stopPropagation();
+    var idx = activeFilters.colors.indexOf(colorName);
+    if (idx > -1) { activeFilters.colors.splice(idx, 1); e.currentTarget.classList.remove('active'); }
+    else { activeFilters.colors.push(colorName); e.currentTarget.classList.add('active'); }
+    activeFilters.page = 1;
+    updateQueryParams(activeFilters); updateClearAllButton(); updateProductDisplay(); updatePaginationDisplay(); scrollToGrid();
+  }
+
+  function applyTagFilter(el, tag) {
+    var filterType = el.getAttribute('data-filter-type') || detectFilterType(tag);
+    if (el.checked) {
+      if (!activeFilters[filterType]) activeFilters[filterType] = [];
+      var norm = filterType === 'storage' ? normalizeStorage(tag) : tag.toLowerCase().trim();
+      if (activeFilters[filterType].indexOf(norm) === -1) activeFilters[filterType].push(norm);
+    } else {
+      var norm = filterType === 'storage' ? normalizeStorage(tag) : tag.toLowerCase().trim();
+      var idx = activeFilters[filterType].findIndex(function(t) {
+        return filterType === 'storage' ? normalizeStorage(t) === norm : t.toLowerCase().trim() === norm;
+      });
+      if (idx > -1) activeFilters[filterType].splice(idx, 1);
+      var hasAny = ['storage','colors','condition','brands'].some(function(k) { return activeFilters[k] && activeFilters[k].length > 0; });
+      if (!hasAny) {
+        var params = new URLSearchParams(window.location.search);
+        if (params.has('filter.v.option.storage') || params.has('filter.v.option.color') || params.has('filter.v.option.condition') || params.has('filter.v.vendor')) {
+          window.location.href = CLEAR_URL; return;
+        }
+      }
+    }
+    activeFilters.page = 1;
+    updateQueryParams(activeFilters); updateClearAllButton(); updateProductDisplay(); updatePaginationDisplay(); scrollToGrid();
+  }
+
+  function applyFilter(el, key, val) {
+    if (key === 'available') activeFilters.available = el.checked;
+    activeFilters.page = 1;
+    updateQueryParams(activeFilters); updateClearAllButton(); updateProductDisplay(); updatePaginationDisplay(); scrollToGrid();
+  }
+
+  function clearAllFilters() {
+    activeFilters.colors = []; activeFilters.storage = []; activeFilters.condition = [];
+    activeFilters.brands = []; activeFilters.available = false;
+    activeFilters.priceMin = 0; activeFilters.priceMax = 130999; activeFilters.page = 1;
+    document.querySelectorAll('.grest-filter-option input[type="checkbox"]').forEach(function(cb) { cb.checked = false; });
+    document.querySelectorAll('.grest-color-swatch').forEach(function(sw) { sw.classList.remove('active'); });
+    var pMin = document.getElementById('grest-price-min-input');
+    var pMax = document.getElementById('grest-price-max-input');
+    var pSlider = document.getElementById('grest-price-slider');
+    if (pMin) pMin.value = 0;
+    if (pMax) pMax.value = 130999;
+    if (pSlider) pSlider.value = 130999;
+    var params = new URLSearchParams(window.location.search);
+    if (params.has('filter.v.option.color') || params.has('filter.v.vendor') || params.has('filter.v.option.storage') || params.has('filter.v.option.condition')) {
+      window.location.href = CLEAR_URL; return;
+    }
+    updateQueryParams(activeFilters); updateClearAllButton(); updateProductDisplay(); updatePaginationDisplay();
+  }
+
+  function updateClearAllButton() {
+    var btn = document.getElementById('grest-clear-all-btn');
+    if (!btn) return;
+    var hasActive = (activeFilters.colors && activeFilters.colors.length > 0) ||
+                    (activeFilters.storage && activeFilters.storage.length > 0) ||
+                    (activeFilters.condition && activeFilters.condition.length > 0) ||
+                    (activeFilters.brands && activeFilters.brands.length > 0) ||
+                    activeFilters.available || activeFilters.priceMin > 0 || activeFilters.priceMax < 130999;
+    btn.classList.toggle('visible', hasActive);
+  }
+
+  function detectFilterType(tag) {
+    tag = tag.toLowerCase();
+    if (tag.includes('gb') || tag.includes('tb')) return 'storage';
+    if (tag === 'fair' || tag === 'good' || tag === 'superb' || tag === 'very good') return 'condition';
+    return 'brands';
+  }
+
+  function scrollToGrid() {
+    var grid = document.getElementById('grest-product-grid');
+    if (grid) setTimeout(function() { grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+  }
+
+  function getBestVariant(card, targetColor) {
+    var allVariants = [];
+    try { allVariants = JSON.parse(card.getAttribute('data-variants') || '[]'); } catch(e) {}
+    if (!allVariants.length) return null;
+    var ci = parseInt(card.getAttribute('data-color-idx'));
+    var si = parseInt(card.getAttribute('data-storage-idx'));
+    var di = parseInt(card.getAttribute('data-condition-idx'));
+    var pool = allVariants;
+    if (targetColor && ci >= 0) {
+      var cp = pool.filter(function(v) { return (v.options[ci] || '').toLowerCase() === targetColor.toLowerCase(); });
+      if (cp.length) pool = cp;
+    }
+    if (activeFilters.storage && activeFilters.storage.length > 0 && si >= 0) {
+      var sp = pool.filter(function(v) { return activeFilters.storage.some(function(s) { return normalizeStorage(v.options[si]) === normalizeStorage(s); }); });
+      if (sp.length) pool = sp;
+    }
+    if (activeFilters.condition && activeFilters.condition.length > 0 && di >= 0) {
+      var dp = pool.filter(function(v) { return activeFilters.condition.some(function(c) { return (v.options[di] || '').toLowerCase() === c.toLowerCase().trim(); }); });
+      if (dp.length) pool = dp;
+    }
+    return pool.find(function(v) { return v.available; }) || pool[0] || null;
+  }
+
+  // Reflect a variant's stock state on the card's inventory line (keeps the "In stock"
+  // availability filter working since it reads this text).
+  function setCardStock(card, available) {
+    var invEl = card.querySelector('.grest-card__inventory');
+    if (!invEl) return;
+    if (available) {
+      invEl.textContent = 'In Stock';
+      invEl.classList.remove('grest-card__inventory--low');
+      invEl.style.color = '#2d9e6b';
+    } else {
+      invEl.textContent = 'Stock-Out';
+      invEl.classList.add('grest-card__inventory--low');
+      invEl.style.color = '#e03131';
+    }
+  }
+
+  function applyVariantToCard(card, v, si, di, ci, revealColor) {
+    if (!v) return;
+    setCardStock(card, v.available);
+    var bottom = card.querySelector('.grest-card__bottom');
+    if (bottom && v.price) {
+      var compareAt = v.compare_at_price;
+      var hasDiscount = compareAt && compareAt > v.price;
+      var pct = hasDiscount ? Math.round((compareAt - v.price) / compareAt * 100) : 0;
+      bottom.innerHTML =
+        (hasDiscount ? '<span class="grest-card__compare-price">₹' + formatPriceIN(compareAt) + '</span>' : '') +
+        '<div class="grest-card__price-row"><span class="grest-card__price">₹' + formatPriceIN(v.price) +
+        (hasDiscount ? ' <span class="grest-card__discount-badge">' + pct + '% off</span>' : '') + '</span>' +
+        (v.available ? '<button type="button" class="grest-card__buy" onclick="event.preventDefault();event.stopPropagation();addToCart(' + v.id + ',this)">Buy</button>' : '<button type="button" class="grest-card__buy grest-card__buy--soldout">Sold Out</button>') +
+        '</div><span class="emi-text">₹' + formatPriceIN(v.price / 12) + '/mo</span>';
+    }
+    if (si >= 0 && v.options[si]) { var sEl = card.querySelector('.grest-card__storage'); if (sEl) sEl.textContent = v.options[si].replace(/\s/g,'').toUpperCase(); }
+    if (di >= 0 && v.options[di]) { var dEl = card.querySelector('.grest-card__condition span'); if (dEl) dEl.textContent = v.options[di]; }
+    card.href = card.href.split('?')[0] + '?variant=' + v.id;
+    if (ci >= 0 && v.options[ci]) card.setAttribute('data-color', v.options[ci].toLowerCase());
+    if (si >= 0 && v.options[si]) card.setAttribute('data-storage', normalizeStorage(v.options[si]));
+    if (di >= 0 && v.options[di]) card.setAttribute('data-condition', v.options[di].toLowerCase());
+
+    // Assign the selected color's swatch + label to the card, and reveal the color row.
+    if (ci >= 0 && v.options[ci]) {
+      var cn = v.options[ci];
+      var dot = card.querySelector('.grest-card__color-dot');
+      var nameEl = card.querySelector('.grest-card__color-name');
+      if (dot) dot.style.background = getColorCodeForName(cn);
+      if (nameEl) nameEl.textContent = cn;
+      if (revealColor) { var row = card.querySelector('.grest-card__variants'); if (row) row.style.display = 'flex'; }
+    }
+    // Swap to the variant's own image when it has one (variants often share the product image).
+    var img = card.querySelector('.grest-card__img');
+    if (img && v.featured_image && v.featured_image.src) {
+      var nsrc = v.featured_image.src;
+      nsrc += (nsrc.indexOf('?') > -1 ? '&' : '?') + 'width=400';
+      if (img.getAttribute('src') !== nsrc) { img.classList.remove('loaded'); img.onload = function() { this.classList.add('loaded'); }; img.src = nsrc; }
+    }
+  }
+
+  function resetCardToDefault(card) {
+    var d = card._grestDefault;
+    if (!d) return;
+    var bottom = card.querySelector('.grest-card__bottom');
+    if (bottom && d.bottom != null) bottom.innerHTML = d.bottom;
+    if (d.href) card.setAttribute('href', d.href);
+    card.setAttribute('data-color', d.color);
+    card.setAttribute('data-storage', d.storage);
+    card.setAttribute('data-condition', d.condition);
+    var sEl = card.querySelector('.grest-card__storage'); if (sEl && d.storageText != null) sEl.textContent = d.storageText;
+    var dEl = card.querySelector('.grest-card__condition span'); if (dEl && d.conditionText != null) dEl.textContent = d.conditionText;
+    var dot = card.querySelector('.grest-card__color-dot'); if (dot) dot.style.background = getColorCodeForName(d.colorName);
+    var nameEl = card.querySelector('.grest-card__color-name'); if (nameEl) nameEl.textContent = d.colorName;
+    var img = card.querySelector('.grest-card__img'); if (img && d.imgSrc && img.getAttribute('src') !== d.imgSrc) { img.classList.remove('loaded'); img.onload = function() { this.classList.add('loaded'); }; img.src = d.imgSrc; }
+    var row = card.querySelector('.grest-card__variants'); if (row) row.style.display = 'none';
+    if (typeof d.available === 'boolean') setCardStock(card, d.available);
+  }
+
+  function syncCardVariants() {
+    var hasColor = activeFilters.colors && activeFilters.colors.length > 0;
+    var hasStorage = activeFilters.storage && activeFilters.storage.length > 0;
+    var hasCondition = activeFilters.condition && activeFilters.condition.length > 0;
+    var hasFilter = hasColor || hasStorage || hasCondition;
+    document.querySelectorAll('.grest-card:not(.grest-featured-card)').forEach(function(card) {
+      if (card.style.display === 'none') return;
+      if (!hasFilter) { resetCardToDefault(card); return; }
+      var ci = parseInt(card.getAttribute('data-color-idx'));
+      var si = parseInt(card.getAttribute('data-storage-idx'));
+      var di = parseInt(card.getAttribute('data-condition-idx'));
+      // When a color is selected, target the first selected color this card actually offers,
+      // so the card shows the available variant for that color.
+      var targetColor = null;
+      if (hasColor && ci >= 0) {
+        var cardColors = (card.getAttribute('data-all-colors') || '').split('|');
+        targetColor = activeFilters.colors.find(function(c) {
+          var cl = c.toLowerCase().trim();
+          return cardColors.some(function(x) { return x.trim() === cl; });
+        }) || null;
+      }
+      if (!targetColor && ci >= 0) targetColor = card.getAttribute('data-color') || null;
+      applyVariantToCard(card, getBestVariant(card, targetColor), si, di, ci, hasColor);
+    });
+  }
+
+  function changeVariantImage(btn, variantId, imageUrl, colorName, storageLabel, conditionLabel, variantPrice, variantCompareAt) {
+    var card = btn.closest('.grest-card');
+    if (!card) return;
+    var ci = parseInt(card.getAttribute('data-color-idx'));
+    var si = parseInt(card.getAttribute('data-storage-idx'));
+    var di = parseInt(card.getAttribute('data-condition-idx'));
+    var v = getBestVariant(card, colorName);
+    if (v) { applyVariantToCard(card, v, si, di, ci, true); } else {
+      card.href = card.href.split('?')[0] + '?variant=' + variantId;
+    }
+    var colorHex = getColorCodeForName(colorName);
+    var colorDot = card.querySelector('.grest-card__color-dot');
+    var colorNameEl = card.querySelector('.grest-card__color-name');
+    if (colorDot) colorDot.style.background = colorHex;
+    if (colorNameEl) colorNameEl.textContent = colorName || 'Color';
+    card.querySelectorAll('.grest-card__color-select-btn').forEach(function(b) { b.style.borderColor = 'transparent'; });
+    btn.style.borderColor = '#333';
+  }
+
+  function updateProductDisplay() {
+    var _wasUserAction = _userAppliedFilter;
+    _userAppliedFilter = false;
+    var skeleton = document.getElementById('grest-skeleton-grid');
+    var grid = document.getElementById('grest-product-grid');
+    if (skeleton) skeleton.classList.add('active');
+    if (grid) grid.classList.add('loading');
+    setTimeout(function() {
+      var cards = document.querySelectorAll('.grest-card:not(.grest-featured-card)');
+      var visibleCards = [];
+      cards.forEach(function(card) {
+        var shouldShow = true;
+        var currentColor = card.getAttribute('data-color') || '';
+        var storage = card.getAttribute('data-storage') || '';
+        var condition = card.getAttribute('data-condition') || '';
+        var priceText = card.querySelector('.grest-card__price');
+        var inventoryEl = card.querySelector('.grest-card__inventory');
+        var price = 0;
+        if (priceText) { var m = priceText.textContent.match(/₹?\s*([\d,]+)/); price = m ? parseInt(m[1].replace(/,/g, '')) : 0; }
+        var inStock = inventoryEl && inventoryEl.textContent.includes('In Stock');
+        if (activeFilters.colors.length > 0) {
+          var ac = (card.getAttribute('data-all-colors') || '').split('|');
+          shouldShow = shouldShow && activeFilters.colors.some(function(c) { var cl = c.toLowerCase().trim(); return ac.some(function(x) { return x.trim() === cl; }) || currentColor === cl; });
+        }
+        if (activeFilters.brands && activeFilters.brands.length > 0) {
+          var cv = (card.getAttribute('data-vendor') || '').toLowerCase();
+          shouldShow = shouldShow && activeFilters.brands.some(function(b) { return cv === b.toLowerCase().trim(); });
+        }
+        if (activeFilters.storage && activeFilters.storage.length > 0) {
+          var as = (card.getAttribute('data-all-storages') || '').split('|');
+          shouldShow = shouldShow && activeFilters.storage.some(function(s) { var fn = normalizeStorage(s); return as.some(function(x) { return normalizeStorage(x) === fn; }) || normalizeStorage(storage) === fn; });
+        }
+        if (activeFilters.condition && activeFilters.condition.length > 0) {
+          var acd = (card.getAttribute('data-all-conditions') || '').split('|');
+          shouldShow = shouldShow && activeFilters.condition.some(function(c) { var cl = c.toLowerCase().trim(); return acd.some(function(x) { return x.trim() === cl; }) || condition === cl; });
+        }
+        shouldShow = shouldShow && (price >= activeFilters.priceMin && price <= activeFilters.priceMax);
+        if (activeFilters.available) shouldShow = shouldShow && inStock;
+        if (shouldShow) visibleCards.push(card);
+      });
+      cards.forEach(function(card) { card.style.display = 'none'; });
+      var startIdx = (activeFilters.page - 1) * PRODUCTS_PER_PAGE;
+      for (var i = startIdx; i < startIdx + PRODUCTS_PER_PAGE && i < visibleCards.length; i++) { visibleCards[i].style.display = 'block'; }
+      var messageDiv = document.getElementById('grest-no-products-message');
+      if (visibleCards.length === 0) {
+        var hasActiveFilters = ['storage','colors','condition','brands'].some(function(k) { return activeFilters[k] && activeFilters[k].length > 0; });
+        var currentParams = new URLSearchParams(window.location.search);
+        var alreadyServerFiltered = !_wasUserAction && (currentParams.has('filter.v.option.color') || currentParams.has('filter.v.vendor') || currentParams.has('filter.v.option.storage') || currentParams.has('filter.v.option.condition') || currentParams.has('condition'));
+        if (hasActiveFilters && !alreadyServerFiltered) { var newUrl = updateQueryParams(activeFilters, true); if (newUrl) { window.location.href = newUrl; return; } }
+        if (!messageDiv) { messageDiv = document.createElement('div'); messageDiv.id = 'grest-no-products-message'; messageDiv.style.cssText = 'grid-column:1/-1;text-align:center;padding:60px 20px;color:#888;font-size:16px;margin:40px 0;'; if (grid) grid.appendChild(messageDiv); }
+        messageDiv.textContent = 'No products found matching your filters.';
+        messageDiv.style.display = '';
+      } else if (messageDiv) { messageDiv.style.display = 'none'; }
+      syncCardVariants();
+      if (skeleton) skeleton.classList.remove('active');
+      if (grid) grid.classList.remove('loading');
+    }, 300);
+  }
+
+  function updatePaginationDisplay() {
+    var cards = document.querySelectorAll('.grest-card:not(.grest-featured-card)');
+    var filteredCount = 0;
+    cards.forEach(function(card) {
+      var shouldShow = true;
+      var currentColor = card.getAttribute('data-color') || '';
+      var storage = card.getAttribute('data-storage') || '';
+      var condition = card.getAttribute('data-condition') || '';
+      var priceText = card.querySelector('.grest-card__price');
+      var inventoryEl = card.querySelector('.grest-card__inventory');
+      var price = 0;
+      if (priceText) { var m = priceText.textContent.match(/₹?\s*([\d,]+)/); price = m ? parseInt(m[1].replace(/,/g, '')) : 0; }
+      var inStock = inventoryEl && inventoryEl.textContent.includes('In Stock');
+      if (activeFilters.colors.length > 0) { var ac = (card.getAttribute('data-all-colors') || '').split('|'); shouldShow = shouldShow && activeFilters.colors.some(function(c) { var cl = c.toLowerCase().trim(); return ac.some(function(x) { return x.trim() === cl; }) || currentColor === cl; }); }
+      if (activeFilters.brands && activeFilters.brands.length > 0) { var cv = (card.getAttribute('data-vendor') || '').toLowerCase(); shouldShow = shouldShow && activeFilters.brands.some(function(b) { return cv === b.toLowerCase().trim(); }); }
+      if (activeFilters.storage && activeFilters.storage.length > 0) { var as = (card.getAttribute('data-all-storages') || '').split('|'); shouldShow = shouldShow && activeFilters.storage.some(function(s) { var fn = normalizeStorage(s); return as.some(function(x) { return normalizeStorage(x) === fn; }) || normalizeStorage(storage) === fn; }); }
+      if (activeFilters.condition && activeFilters.condition.length > 0) { var acd = (card.getAttribute('data-all-conditions') || '').split('|'); shouldShow = shouldShow && activeFilters.condition.some(function(c) { var cl = c.toLowerCase().trim(); return acd.some(function(x) { return x.trim() === cl; }) || condition === cl; }); }
+      if (activeFilters.available) shouldShow = shouldShow && inStock;
+      shouldShow = shouldShow && (price >= activeFilters.priceMin && price <= activeFilters.priceMax);
+      if (shouldShow) filteredCount++;
+    });
+    var totalPages = Math.max(1, Math.ceil(filteredCount / PRODUCTS_PER_PAGE));
+    if (activeFilters.page > totalPages) activeFilters.page = totalPages;
+    var paginationDiv = document.querySelector('.grest-pagination');
+    if (!paginationDiv) return;
+    paginationDiv.innerHTML = '';
+    if (totalPages > 1) {
+      if (activeFilters.page > 1) {
+        var prevBtn = document.createElement('a'); prevBtn.href = '#'; prevBtn.className = 'grest-pagination__prev'; prevBtn.textContent = 'Previous';
+        prevBtn.onclick = function(e) { e.preventDefault(); activeFilters.page--; updateQueryParams(activeFilters); updateProductDisplay(); updatePaginationDisplay(); scrollToGrid(); };
+        paginationDiv.appendChild(prevBtn);
+      }
+      for (var p = 1; p <= totalPages; p++) {
+        if (p === activeFilters.page) {
+          var sp = document.createElement('span'); sp.className = 'grest-pagination__num grest-pagination__num--active'; sp.textContent = p; paginationDiv.appendChild(sp);
+        } else {
+          (function(pageNum) {
+            var lnk = document.createElement('a'); lnk.href = '#'; lnk.className = 'grest-pagination__num'; lnk.textContent = pageNum;
+            lnk.onclick = function(e) { e.preventDefault(); activeFilters.page = pageNum; updateQueryParams(activeFilters); updateProductDisplay(); updatePaginationDisplay(); scrollToGrid(); };
+            paginationDiv.appendChild(lnk);
+          })(p);
+        }
+      }
+      if (activeFilters.page < totalPages) {
+        var nextBtn = document.createElement('a'); nextBtn.href = '#'; nextBtn.className = 'grest-pagination__next'; nextBtn.textContent = 'Next';
+        nextBtn.onclick = function(e) { e.preventDefault(); activeFilters.page++; updateQueryParams(activeFilters); updateProductDisplay(); updatePaginationDisplay(); scrollToGrid(); };
+        paginationDiv.appendChild(nextBtn);
+      }
+    }
+  }
+
+  function addToCart(variantId, btn) {
+    var orig = btn.textContent; btn.textContent = '...'; btn.disabled = true;
+    fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: variantId, quantity: 1 }) })
+      .then(function(r) { return r.json(); })
+      .then(function() {
+        btn.textContent = '✓'; btn.style.background = '#2d9e6b';
+        setTimeout(function() { btn.textContent = orig; btn.style.background = ''; btn.disabled = false; }, 1200);
+      })
+      .catch(function() { btn.textContent = orig; btn.disabled = false; });
+  }
+
+  var activeFeaturedProductId = null;
+  var activeFeaturedCollectionId = null;
+  function selectFeaturedProduct(e, el) {
+    e.stopPropagation(); e.preventDefault();
+    var isActive = el.classList.contains('active');
+    document.querySelectorAll('.grest-featured-card').forEach(function(card) { card.classList.remove('active'); });
+    if (!isActive) { el.classList.add('active'); activeFeaturedProductId = el.getAttribute('data-featured-product-id'); activeFeaturedCollectionId = el.getAttribute('data-collection-id'); }
+    else { activeFeaturedProductId = null; activeFeaturedCollectionId = null; }
+    updateProductDisplay();
+  }
+
+  class CarouselSlider {
+    constructor(el) {
+      this.carousel = el; if (!el) return;
+      this.slides = el.querySelectorAll('.grest-carousel__slide');
+      this.dots = document.querySelectorAll('.grest-carousel__dot');
+      this.currentIndex = 0;
+      this.autoplay = el.dataset.autoplay === 'true';
+      this.speed = parseInt(el.dataset.speed) || 5;
+      this.autoplayInterval = null;
+      if (!this.slides.length) return;
+      this.init();
+    }
+    init() {
+      this.showSlide(0);
+      var prev = document.querySelector('.grest-carousel__arrow--prev');
+      var next = document.querySelector('.grest-carousel__arrow--next');
+      if (prev) prev.addEventListener('click', () => this.prevSlide());
+      if (next) next.addEventListener('click', () => this.nextSlide());
+      this.dots.forEach((dot, i) => dot.addEventListener('click', () => this.showSlide(i)));
+      if (this.autoplay) this.startAutoplay();
+      this.carousel.addEventListener('mouseenter', () => { if (this.autoplayInterval) clearInterval(this.autoplayInterval); });
+      this.carousel.addEventListener('mouseleave', () => { if (this.autoplay) this.startAutoplay(); });
+    }
+    showSlide(index) {
+      if (index < 0) index = this.slides.length - 1;
+      if (index >= this.slides.length) index = 0;
+      this.slides.forEach((s, i) => { s.classList.remove('active'); if (i === index) s.classList.add('active'); });
+      this.dots.forEach((d, i) => { d.classList.remove('active'); if (i === index) d.classList.add('active'); });
+      this.currentIndex = index;
+    }
+    nextSlide() { this.showSlide(this.currentIndex + 1); if (this.autoplay) { clearInterval(this.autoplayInterval); this.startAutoplay(); } }
+    prevSlide() { this.showSlide(this.currentIndex - 1); if (this.autoplay) { clearInterval(this.autoplayInterval); this.startAutoplay(); } }
+    startAutoplay() { this.autoplayInterval = setInterval(() => this.nextSlide(), this.speed * 1000); }
+  }
+
+  window.addEventListener('pageshow', function(e) { if (e.persisted) loadFiltersFromQuery(); });
+  window.addEventListener('popstate', function() { loadFiltersFromQuery(); });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Snapshot each card's default (unfiltered) state so it can be restored when filters clear.
+    document.querySelectorAll('.grest-card:not(.grest-featured-card)').forEach(function(card) {
+      var bottom = card.querySelector('.grest-card__bottom');
+      var img = card.querySelector('.grest-card__img');
+      var sEl = card.querySelector('.grest-card__storage');
+      var dEl = card.querySelector('.grest-card__condition span');
+      var nameEl = card.querySelector('.grest-card__color-name');
+      var invEl = card.querySelector('.grest-card__inventory');
+      card._grestDefault = {
+        bottom: bottom ? bottom.innerHTML : null,
+        href: card.getAttribute('href'),
+        color: card.getAttribute('data-color') || '',
+        storage: card.getAttribute('data-storage') || '',
+        condition: card.getAttribute('data-condition') || '',
+        storageText: sEl ? sEl.textContent : null,
+        conditionText: dEl ? dEl.textContent : null,
+        colorName: nameEl ? nameEl.textContent : '',
+        imgSrc: img ? img.getAttribute('src') : null,
+        available: invEl ? invEl.textContent.indexOf('In Stock') > -1 : true
+      };
+    });
+
+    loadFiltersFromQuery();
+
+    var carouselEl = document.getElementById('grest-carousel');
+    if (carouselEl) new CarouselSlider(carouselEl);
+
+    var root = document.documentElement;
+    // Ensure every color used on the page has a resolvable --color-* var (covers swatches
+    // and card dots). Missing/unmapped names get a fuzzy-matched hex instead of gray.
+    document.querySelectorAll('.grest-color-swatch span:last-child, .grest-card__color-name').forEach(function(el) {
+      var colorName = el.textContent;
+      if (!colorName) return;
+      var varName = '--color-' + colorKey(colorName);
+      if (!getComputedStyle(root).getPropertyValue(varName).trim()) root.style.setProperty(varName, generateColorHex(colorName));
+    });
+
+    document.querySelectorAll('.grest-card__img').forEach(function(img) {
+      if (img.complete) img.classList.add('loaded');
+      img.onload = function() { this.classList.add('loaded'); };
+    });
+
+    document.querySelectorAll('.grest-card__color-select-btn').forEach(function(btn) {
+      if (btn === btn.closest('.grest-card__color-select-row').querySelector('.grest-card__color-select-btn:first-child')) {
+        btn.style.borderColor = '#333';
+      }
+    });
+
+    var saved = JSON.parse(localStorage.getItem('grest_wishlist') || '[]');
+    document.querySelectorAll('.grest-card').forEach(function(card) {
+      var id = card.href && card.href.match(/products\/([^?]+)/);
+      if (id && saved.indexOf(id[1]) > -1) { var wl = card.querySelector('.grest-card__wishlist'); if (wl) wl.classList.add('wished'); }
+    });
+    document.querySelectorAll('.grest-card__wishlist').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var card = btn.closest('.grest-card');
+        var id = card && card.href && card.href.match(/products\/([^?]+)/);
+        if (!id) return;
+        var list = JSON.parse(localStorage.getItem('grest_wishlist') || '[]');
+        var idx = list.indexOf(id[1]);
+        if (idx > -1) list.splice(idx, 1); else list.push(id[1]);
+        localStorage.setItem('grest_wishlist', JSON.stringify(list));
+      });
+    });
+
+    var currentPath = window.location.pathname;
+    document.querySelectorAll('.grest-tab').forEach(function(tab) {
+      tab.classList.remove('active');
+      try { var tabPath = new URL(tab.href, window.location.origin).pathname; if (currentPath === tabPath) tab.classList.add('active'); } catch(e) {}
+    });
+
+    document.getElementById('grest-product-grid').setAttribute('data-loading', 'false');
+  });
+</script>
